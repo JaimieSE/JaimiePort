@@ -174,8 +174,8 @@ const design = {
     experienceLabel: "WORK · TEAMS · EXCHANGES",
     skillsTitle: "Toolboxes",
     skillsLabel: "SKILLS · OPEN A BOX, PICK A TOOL",
-    toolboxHint: "▶ HOVER A TOOLBOX TO OPEN IT · CLICK TO KEEP IT OPEN",
-    toolboxHintTouch: "▶ TAP A TOOLBOX TO OPEN IT",
+    toolboxHint: "▶ HOVER TO PEEK INSIDE · CLICK FOR THE FULL INVENTORY",
+    toolboxHintTouch: "▶ TAP A TOOLBOX TO OPEN THE INVENTORY",
     contactLabel: "J1 · USB-C"
   }
 };

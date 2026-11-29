@@ -414,47 +414,110 @@ document.getElementById("skills").innerHTML = `
     <aside class="breakout is-blue inspector" id="inspector" aria-label="Selected part" aria-live="polite"></aside>
   </div>`;
 
-/* Open on hover or keyboard focus; a click pins one box open (handy on touch screens). */
-{
+/* Hover or keyboard focus peeks inside a box; a click (or tap) opens the full inventory. */
+const toolboxes = (() => {
   const boxes = [...document.querySelectorAll(".tbox")];
   const opened = new Set();
   const score = document.querySelector(".tb-score");
-  const setOpen = (box, open) => {
-    box.classList.toggle("is-open", open);
-    box.querySelector(".tbox-btn").setAttribute("aria-expanded", String(open));
-    if (!open) return;
+  const markFound = (box) => {
     opened.add(box);
     box.classList.add("is-found");
     score.querySelector("b").textContent = opened.size;
     if (opened.size === boxes.length) score.classList.add("is-complete");
   };
-  const unpinOthers = (keep) =>
-    boxes.forEach((b) => b !== keep && b.classList.contains("is-pinned") && (b.classList.remove("is-pinned"), setOpen(b, false)));
-  boxes.forEach((box) => {
+  const setOpen = (box, open) => {
+    box.classList.toggle("is-open", open);
+    box.querySelector(".tbox-btn").setAttribute("aria-expanded", String(open));
+    if (open) markFound(box);
+  };
+  boxes.forEach((box, i) => {
     const btn = box.querySelector(".tbox-btn");
     box.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && setOpen(box, true));
-    box.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !box.classList.contains("is-pinned") && setOpen(box, false));
+    box.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && setOpen(box, false));
     box.addEventListener("focusin", () => setOpen(box, true));
-    box.addEventListener("focusout", (e) => !box.contains(e.relatedTarget) && !box.classList.contains("is-pinned") && setOpen(box, false));
-    btn.addEventListener("click", () => {
-      const pin = !box.classList.contains("is-pinned");
-      unpinOthers(box);
-      box.classList.toggle("is-pinned", pin);
-      setOpen(box, pin || box.matches(":hover"));
-    });
+    box.addEventListener("focusout", (e) => !box.contains(e.relatedTarget) && setOpen(box, false));
+    btn.addEventListener("click", () => openInventory(categories[i], btn));
     box.addEventListener("keydown", (e) => {
       if (e.key !== "Escape" || !box.classList.contains("is-open")) return;
-      box.classList.remove("is-pinned");
-      setOpen(box, false);
       btn.focus();
       setOpen(box, false);
     });
   });
+  return { markFound: (cat) => boxes[categories.indexOf(cat)] && markFound(boxes[categories.indexOf(cat)]) };
+})();
+
+/* ---------- inventory: every skill, grouped by type ---------- */
+const inventory = document.getElementById("inventory");
+const ALL = "__all__";
+
+function inventorySlots(cat) {
+  const w = categoryWire(cat);
+  const tools = p.skills.filter((s) => s.category === cat);
+  return `
+    <section class="inv-group" style="--c:${w.color};--c-dark:${w.header || w.color};--c-ink:${w.ink}" aria-label="${esc(cat)}">
+      <h3 class="inv-group-head">${pixelIcon((D.categoryWire || {})[cat], w.color)}<span>${esc(cat)}</span><span class="inv-count">×${tools.length}</span></h3>
+      ${categoryNotes[cat] ? `<p class="inv-note">${esc(categoryNotes[cat])}</p>` : ""}
+      <ul class="inv-slots">${tools
+        .map(
+          (s, j) => `
+          <li class="inv-slot" style="--i:${j}">
+            <h4>${esc(s.name)}${s.learning ? ` <span class="tag">learning</span>` : ""}</h4>
+            <p class="silk">Used in</p>
+            <ul class="used">${usedPills(s)}</ul>
+            <p class="silk">Applied to</p>
+            <ul class="applied">${s.appliedTo.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+          </li>`
+        )
+        .join("")}</ul>
+    </section>`;
 }
 
-function renderInspector(skill) {
-  const w = categoryWire(skill.category);
-  const used = skill.projects
+function showInventoryTab(cat) {
+  inventory.querySelectorAll("[data-inv-tab]").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.invTab === cat)));
+  const panel = inventory.querySelector(".inv-panel");
+  panel.innerHTML = cat === ALL ? categories.map(inventorySlots).join("") : inventorySlots(cat);
+  panel.scrollTop = 0;
+  const tab = inventory.querySelector('[aria-pressed="true"]');
+  if (tab) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (cat === ALL) categories.forEach(toolboxes.markFound);
+  else toolboxes.markFound(cat);
+}
+
+function openInventory(cat, opener) {
+  inventory.innerHTML = `
+    <div class="inv-sheet">
+      <div class="sheet-bar">
+        <span><span class="ref">INVENTORY</span> · ${categories.length} BOXES · ${p.skills.length} TOOLS</span>
+        <button type="button" class="sheet-close" data-close>Close ✕</button>
+      </div>
+      <div class="inv-body">
+        <nav class="inv-tabs" aria-label="Skill types">
+          <h2 id="inv-title" class="visually-hidden">Skills inventory</h2>
+          <button type="button" class="inv-tab" data-inv-tab="${ALL}" aria-pressed="false"><span class="inv-tab-all" aria-hidden="true">★</span><span class="inv-tab-label">All skills</span><span class="inv-count">×${p.skills.length}</span></button>
+          ${categories
+            .map((c) => {
+              const w = categoryWire(c);
+              return `<button type="button" class="inv-tab" style="--c:${w.color}" data-inv-tab="${esc(c)}" aria-pressed="false">${pixelIcon(
+                (D.categoryWire || {})[c],
+                w.color
+              )}<span class="inv-tab-label">${esc(c)}</span><span class="inv-count">×${p.skills.filter((s) => s.category === c).length}</span></button>`;
+            })
+            .join("")}
+        </nav>
+        <div class="inv-panel" tabindex="-1"></div>
+      </div>
+    </div>`;
+  showInventoryTab(cat);
+  openDialog(inventory, opener, inventory.querySelector(`[data-inv-tab="${CSS.escape(cat)}"]`));
+}
+inventory.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-inv-tab]");
+  if (t) showInventoryTab(t.dataset.invTab);
+});
+
+/** "Used in" pills for a skill: case-study button, repo/demo link, or plain label. */
+const usedPills = (skill) =>
+  skill.projects
     .map((name) => {
       const pr = projectByName(name);
       if (pr && pr.caseStudy) return `<li>${caseButton(pr, name, "pill is-xs")}</li>`;
@@ -464,6 +527,10 @@ function renderInspector(skill) {
         : `<li><span class="pill is-xs" style="cursor:default">${esc(name)}</span></li>`;
     })
     .join("");
+
+function renderInspector(skill) {
+  const w = categoryWire(skill.category);
+  const used = usedPills(skill);
   document.getElementById("inspector").innerHTML = `
     ${pins()}
     <div class="lcd">&gt; ${esc(skill.name)}</div>
