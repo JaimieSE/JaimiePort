@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaimie Ngu | Product Engineering Portfolio</title>
+  <meta name="description" content="Jaimie Ngu: Electrical Engineering undergraduate working on automation, robotics and embedded systems.">
+  <meta name="theme-color" content="#2b2d31">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%237bd389%27 stroke=%27%231b1b1b%27 stroke-width=%274%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rubik:wght@400;500;700;800&family=VT323&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Words live in content.js, design dressing in design.js; app.js renders both into the slots below. -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="board">
+    <header class="rail">
+      <a class="rail-id" href="#top">
+        <span class="power" aria-hidden="true"></span>
+        <span class="name" id="rail-name"></span>
+        <span class="silk" id="rail-tagline"></span>
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a class="pill" href="#projects">Projects</a></li>
+          <li><a class="pill" href="#experience">Experience</a></li>
+          <li><a class="pill" href="#skills">Skills</a></li>
+          <li><a class="pill is-primary" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="top" class="hero" aria-label="Introduction"></section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title"></section>
+
+      <section id="experience" class="section" aria-labelledby="experience-title"></section>
+
+      <section id="skills" class="section" aria-labelledby="skills-title"></section>
+    </main>
+
+    <footer id="contact" class="footer" aria-labelledby="contact-title"></footer>
+  </div>
+
+  <dialog id="case-study" class="case-dialog" aria-labelledby="case-title"></dialog>
+  <dialog id="viewer" class="viewer" aria-label="Image viewer"></dialog>
+
+  <noscript><p style="color:#fff;text-align:center">This page needs JavaScript to show its content.</p></noscript>
+  <script src="content.js"></script>
+  <script src="design.js"></script>
+  <script src="assets/resized/manifest.js" onerror="void 0"></script>
+  <script src="app.js"></script>
+</body>
+</html>
