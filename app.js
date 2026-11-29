@@ -362,32 +362,95 @@ document.getElementById("experience").innerHTML = `
     </div>
   </div>`;
 
-/* ---------- parts drawer ---------- */
+/* ---------- toolboxes (skills) ---------- */
 const categoryNotes = page.skillCategoryNotes || {};
+
+/** Pixel-art icon from design.js: rows of chars, "#" = ink, "o" = light, "c" = box colour. */
+function pixelIcon(name, color) {
+  const rows = (D.pixelIcons || {})[name];
+  if (!rows) return "";
+  const fill = { "#": "#1b1b1b", o: "#ffffff", c: color };
+  const rects = rows
+    .flatMap((row, y) => [...row].map((ch, x) => (fill[ch] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill[ch]}"/>` : "")))
+    .join("");
+  return `<svg class="px-icon" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+
 document.getElementById("skills").innerHTML = `
   ${sectionHead("skills-title", text("skillsTitle"), text("skillsLabel"), page.skillsSubtitle)}
   <div class="drawer">
-    <div class="bins">${categories
-      .map((cat) => {
-        const w = categoryWire(cat);
-        return `
-        <section class="bin" aria-label="${esc(cat)}">
-          <h3 style="background:${w.header || w.color};color:${w.ink}">${esc(cat)}</h3>
-          ${categoryNotes[cat] ? `<p class="note">${esc(categoryNotes[cat])}</p>` : ""}
-          <ul>${p.skills
-            .filter((s) => s.category === cat)
-            .map(
-              (s) =>
-                `<li><button type="button" class="pill is-sm" data-skill="${esc(s.name)}" aria-pressed="false" aria-controls="inspector">${esc(s.name)}${
-                  s.learning ? ` <span class="tag">learning</span>` : ""
-                }</button></li>`
-            )
-            .join("")}</ul>
-        </section>`;
-      })
-      .join("")}</div>
+    <div class="bins">
+      <p class="tb-hud" aria-live="polite"><span class="tb-hint">${esc(text(matchMedia("(hover: none)").matches ? "toolboxHintTouch" : "toolboxHint"))}</span><span class="tb-score">OPENED <b>0</b>/${categories.length}</span></p>
+      <div class="tb-grid">${categories
+        .map((cat, i) => {
+          const wireName = (D.categoryWire || {})[cat];
+          const w = categoryWire(cat);
+          const tools = p.skills.filter((s) => s.category === cat);
+          return `
+          <section class="tbox" style="--d:${(i * 0.7).toFixed(1)};--c:${w.color};--c-dark:${w.header || w.color};--c-ink:${w.ink}" aria-label="${esc(cat)}">
+            <button type="button" class="tbox-btn" aria-expanded="false" aria-controls="tray-${i}">
+              <span class="tbox-lid" aria-hidden="true"><span class="tbox-handle"></span></span>
+              <span class="tbox-body">
+                <span class="tbox-latch is-l" aria-hidden="true"></span><span class="tbox-latch is-r" aria-hidden="true"></span>
+                <span class="tbox-plate">${pixelIcon(wireName, w.color)}<span class="tbox-name">${esc(cat)}</span></span>
+                <span class="tbox-count">×${tools.length} tools</span>
+              </span>
+            </button>
+            <div class="tbox-tray" id="tray-${i}">
+              ${categoryNotes[cat] ? `<p class="note">${esc(categoryNotes[cat])}</p>` : ""}
+              <ul>${tools
+                .map(
+                  (s, j) =>
+                    `<li style="--i:${j}"><button type="button" class="tool" data-skill="${esc(s.name)}" aria-pressed="false" aria-controls="inspector">${esc(s.name)}${
+                      s.learning ? ` <span class="tag">learning</span>` : ""
+                    }</button></li>`
+                )
+                .join("")}</ul>
+            </div>
+          </section>`;
+        })
+        .join("")}</div>
+    </div>
     <aside class="breakout is-blue inspector" id="inspector" aria-label="Selected part" aria-live="polite"></aside>
   </div>`;
+
+/* Open on hover or keyboard focus; a click pins one box open (handy on touch screens). */
+{
+  const boxes = [...document.querySelectorAll(".tbox")];
+  const opened = new Set();
+  const score = document.querySelector(".tb-score");
+  const setOpen = (box, open) => {
+    box.classList.toggle("is-open", open);
+    box.querySelector(".tbox-btn").setAttribute("aria-expanded", String(open));
+    if (!open) return;
+    opened.add(box);
+    box.classList.add("is-found");
+    score.querySelector("b").textContent = opened.size;
+    if (opened.size === boxes.length) score.classList.add("is-complete");
+  };
+  const unpinOthers = (keep) =>
+    boxes.forEach((b) => b !== keep && b.classList.contains("is-pinned") && (b.classList.remove("is-pinned"), setOpen(b, false)));
+  boxes.forEach((box) => {
+    const btn = box.querySelector(".tbox-btn");
+    box.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && setOpen(box, true));
+    box.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !box.classList.contains("is-pinned") && setOpen(box, false));
+    box.addEventListener("focusin", () => setOpen(box, true));
+    box.addEventListener("focusout", (e) => !box.contains(e.relatedTarget) && !box.classList.contains("is-pinned") && setOpen(box, false));
+    btn.addEventListener("click", () => {
+      const pin = !box.classList.contains("is-pinned");
+      unpinOthers(box);
+      box.classList.toggle("is-pinned", pin);
+      setOpen(box, pin || box.matches(":hover"));
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !box.classList.contains("is-open")) return;
+      box.classList.remove("is-pinned");
+      setOpen(box, false);
+      btn.focus();
+      setOpen(box, false);
+    });
+  });
+}
 
 function renderInspector(skill) {
   const w = categoryWire(skill.category);
@@ -419,7 +482,7 @@ function selectSkill(name) {
   document.querySelectorAll("[data-skill]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.skill === skill.name)));
   renderInspector(skill);
 }
-document.querySelector(".bins").addEventListener("click", (e) => {
+document.querySelector(".tb-grid").addEventListener("click", (e) => {
   const b = e.target.closest("[data-skill]");
   if (b) selectSkill(b.dataset.skill);
 });
