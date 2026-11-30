@@ -65,6 +65,95 @@ const design = {
   // Title, place and detail come from the project in content.js; only the date is here.
   logFromProjects: [{ id: "lite3", when: "Nov 2026", start: "2026-11" }],
 
+  // 10x10 pixel-art icons on each toolbox's name plate, keyed by wire name.
+  // "#" = ink, "o" = white, "c" = the box colour, anything else = transparent.
+  pixelIcons: {
+    robotics: [
+      "....##....",
+      "....##....",
+      ".########.",
+      ".#oooooo#.",
+      ".#o#oo#o#.",
+      ".#oooooo#.",
+      ".#o####o#.",
+      ".########.",
+      "..#....#..",
+      ".###..###."
+    ],
+    firmware: [
+      ".#.#.#.#..",
+      "#########.",
+      ".#ccccc#..",
+      "##c###c##.",
+      ".#c#o#c#..",
+      "##c###c##.",
+      ".#ccccc#..",
+      "#########.",
+      ".#.#.#.#..",
+      ".........."
+    ],
+    electrical: [
+      ".....####.",
+      "....#cc#..",
+      "...#cc#...",
+      "..#cc####.",
+      ".#cccccc#.",
+      ".####cc#..",
+      "...#cc#...",
+      "..#cc#....",
+      ".#c#......",
+      ".##......."
+    ],
+    mech: [
+      ".......##.",
+      "......#o#.",
+      ".....#o#..",
+      "....#o#...",
+      "...#o#....",
+      "..#o#.....",
+      ".##o##....",
+      "#ooooo#...",
+      "#o###o#...",
+      ".#...#...."
+    ],
+    ai: [
+      "..........",
+      "...####...",
+      ".##oooo##.",
+      "#oo#cc#oo#",
+      "#o#c##c#o#",
+      "#oo#cc#oo#",
+      ".##oooo##.",
+      "...####...",
+      "..........",
+      ".........."
+    ],
+    llm: [
+      "##########",
+      "#oooooooo#",
+      "#o#o#o#oo#",
+      "#oooooooo#",
+      "#o###o##o#",
+      "#oooooooo#",
+      "####o#####",
+      "...#o#....",
+      "...##.....",
+      ".........."
+    ],
+    web: [
+      "##########",
+      "#cccccccc#",
+      "#c#cccc#c#",
+      "##ccc#cc##",
+      "#c#cc#c#c#",
+      "#ccc#cccc#",
+      "##########",
+      "....##....",
+      "..######..",
+      ".........."
+    ]
+  },
+
   // Skill selected in the parts drawer on load (falls back to the first skill).
   defaultSkill: "ESP32",
 
@@ -83,8 +172,10 @@ const design = {
     projectsLabel: "PROJECTS",
     experienceTitle: "Experience log",
     experienceLabel: "WORK · TEAMS · EXCHANGES",
-    skillsTitle: "Parts drawer",
-    skillsLabel: "SKILLS · PULL A PART TO SEE WHERE IT WAS USED",
+    skillsTitle: "Toolboxes",
+    skillsLabel: "SKILLS · OPEN A BOX, PICK A TOOL",
+    toolboxHint: "▶ HOVER TO PEEK INSIDE · CLICK FOR THE FULL INVENTORY",
+    toolboxHintTouch: "▶ TAP A TOOLBOX TO OPEN THE INVENTORY",
     contactLabel: "J1 · USB-C"
   }
 };

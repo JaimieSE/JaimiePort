@@ -362,36 +362,162 @@ document.getElementById("experience").innerHTML = `
     </div>
   </div>`;
 
-/* ---------- parts drawer ---------- */
+/* ---------- toolboxes (skills) ---------- */
 const categoryNotes = page.skillCategoryNotes || {};
+
+/** Pixel-art icon from design.js: rows of chars, "#" = ink, "o" = light, "c" = box colour. */
+function pixelIcon(name, color) {
+  const rows = (D.pixelIcons || {})[name];
+  if (!rows) return "";
+  const fill = { "#": "#1b1b1b", o: "#ffffff", c: color };
+  const rects = rows
+    .flatMap((row, y) => [...row].map((ch, x) => (fill[ch] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill[ch]}"/>` : "")))
+    .join("");
+  return `<svg class="px-icon" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+
 document.getElementById("skills").innerHTML = `
   ${sectionHead("skills-title", text("skillsTitle"), text("skillsLabel"), page.skillsSubtitle)}
   <div class="drawer">
-    <div class="bins">${categories
-      .map((cat) => {
-        const w = categoryWire(cat);
-        return `
-        <section class="bin" aria-label="${esc(cat)}">
-          <h3 style="background:${w.header || w.color};color:${w.ink}">${esc(cat)}</h3>
-          ${categoryNotes[cat] ? `<p class="note">${esc(categoryNotes[cat])}</p>` : ""}
-          <ul>${p.skills
-            .filter((s) => s.category === cat)
-            .map(
-              (s) =>
-                `<li><button type="button" class="pill is-sm" data-skill="${esc(s.name)}" aria-pressed="false" aria-controls="inspector">${esc(s.name)}${
-                  s.learning ? ` <span class="tag">learning</span>` : ""
-                }</button></li>`
-            )
-            .join("")}</ul>
-        </section>`;
-      })
-      .join("")}</div>
+    <div class="bins">
+      <p class="tb-hud" aria-live="polite"><span class="tb-hint">${esc(text(matchMedia("(hover: none)").matches ? "toolboxHintTouch" : "toolboxHint"))}</span><span class="tb-score">OPENED <b>0</b>/${categories.length}</span></p>
+      <div class="tb-grid">${categories
+        .map((cat, i) => {
+          const wireName = (D.categoryWire || {})[cat];
+          const w = categoryWire(cat);
+          const tools = p.skills.filter((s) => s.category === cat);
+          return `
+          <section class="tbox" style="--d:${(i * 0.7).toFixed(1)};--c:${w.color};--c-dark:${w.header || w.color};--c-ink:${w.ink}" aria-label="${esc(cat)}">
+            <button type="button" class="tbox-btn" aria-expanded="false" aria-controls="tray-${i}">
+              <span class="tbox-lid" aria-hidden="true"><span class="tbox-handle"></span></span>
+              <span class="tbox-body">
+                <span class="tbox-latch is-l" aria-hidden="true"></span><span class="tbox-latch is-r" aria-hidden="true"></span>
+                <span class="tbox-plate">${pixelIcon(wireName, w.color)}<span class="tbox-name">${esc(cat)}</span></span>
+                <span class="tbox-count">×${tools.length} tools</span>
+              </span>
+            </button>
+            <div class="tbox-tray" id="tray-${i}">
+              ${categoryNotes[cat] ? `<p class="note">${esc(categoryNotes[cat])}</p>` : ""}
+              <ul>${tools
+                .map(
+                  (s, j) =>
+                    `<li style="--i:${j}"><button type="button" class="tool" data-skill="${esc(s.name)}" aria-pressed="false" aria-controls="inspector">${esc(s.name)}${
+                      s.learning ? ` <span class="tag">learning</span>` : ""
+                    }</button></li>`
+                )
+                .join("")}</ul>
+            </div>
+          </section>`;
+        })
+        .join("")}</div>
+    </div>
     <aside class="breakout is-blue inspector" id="inspector" aria-label="Selected part" aria-live="polite"></aside>
   </div>`;
 
-function renderInspector(skill) {
-  const w = categoryWire(skill.category);
-  const used = skill.projects
+/* Hover or keyboard focus peeks inside a box; a click (or tap) opens the full inventory. */
+const toolboxes = (() => {
+  const boxes = [...document.querySelectorAll(".tbox")];
+  const opened = new Set();
+  const score = document.querySelector(".tb-score");
+  const markFound = (box) => {
+    opened.add(box);
+    box.classList.add("is-found");
+    score.querySelector("b").textContent = opened.size;
+    if (opened.size === boxes.length) score.classList.add("is-complete");
+  };
+  const setOpen = (box, open) => {
+    box.classList.toggle("is-open", open);
+    box.querySelector(".tbox-btn").setAttribute("aria-expanded", String(open));
+    if (open) markFound(box);
+  };
+  boxes.forEach((box, i) => {
+    const btn = box.querySelector(".tbox-btn");
+    box.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && setOpen(box, true));
+    box.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && setOpen(box, false));
+    box.addEventListener("focusin", () => setOpen(box, true));
+    box.addEventListener("focusout", (e) => !box.contains(e.relatedTarget) && setOpen(box, false));
+    btn.addEventListener("click", () => openInventory(categories[i], btn));
+    box.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !box.classList.contains("is-open")) return;
+      btn.focus();
+      setOpen(box, false);
+    });
+  });
+  return { markFound: (cat) => boxes[categories.indexOf(cat)] && markFound(boxes[categories.indexOf(cat)]) };
+})();
+
+/* ---------- inventory: every skill, grouped by type ---------- */
+const inventory = document.getElementById("inventory");
+const ALL = "__all__";
+
+function inventorySlots(cat) {
+  const w = categoryWire(cat);
+  const tools = p.skills.filter((s) => s.category === cat);
+  return `
+    <section class="inv-group" style="--c:${w.color};--c-dark:${w.header || w.color};--c-ink:${w.ink}" aria-label="${esc(cat)}">
+      <h3 class="inv-group-head">${pixelIcon((D.categoryWire || {})[cat], w.color)}<span>${esc(cat)}</span><span class="inv-count">×${tools.length}</span></h3>
+      ${categoryNotes[cat] ? `<p class="inv-note">${esc(categoryNotes[cat])}</p>` : ""}
+      <ul class="inv-slots">${tools
+        .map(
+          (s, j) => `
+          <li class="inv-slot" style="--i:${j}">
+            <h4>${esc(s.name)}${s.learning ? ` <span class="tag">learning</span>` : ""}</h4>
+            <p class="silk">Used in</p>
+            <ul class="used">${usedPills(s)}</ul>
+            <p class="silk">Applied to</p>
+            <ul class="applied">${s.appliedTo.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+          </li>`
+        )
+        .join("")}</ul>
+    </section>`;
+}
+
+function showInventoryTab(cat) {
+  inventory.querySelectorAll("[data-inv-tab]").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.invTab === cat)));
+  const panel = inventory.querySelector(".inv-panel");
+  panel.innerHTML = cat === ALL ? categories.map(inventorySlots).join("") : inventorySlots(cat);
+  panel.scrollTop = 0;
+  const tab = inventory.querySelector('[aria-pressed="true"]');
+  if (tab) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (cat === ALL) categories.forEach(toolboxes.markFound);
+  else toolboxes.markFound(cat);
+}
+
+function openInventory(cat, opener) {
+  inventory.innerHTML = `
+    <div class="inv-sheet">
+      <div class="sheet-bar">
+        <span><span class="ref">INVENTORY</span> · ${categories.length} BOXES · ${p.skills.length} TOOLS</span>
+        <button type="button" class="sheet-close" data-close>Close ✕</button>
+      </div>
+      <div class="inv-body">
+        <nav class="inv-tabs" aria-label="Skill types">
+          <h2 id="inv-title" class="visually-hidden">Skills inventory</h2>
+          <button type="button" class="inv-tab" data-inv-tab="${ALL}" aria-pressed="false"><span class="inv-tab-all" aria-hidden="true">★</span><span class="inv-tab-label">All skills</span><span class="inv-count">×${p.skills.length}</span></button>
+          ${categories
+            .map((c) => {
+              const w = categoryWire(c);
+              return `<button type="button" class="inv-tab" style="--c:${w.color}" data-inv-tab="${esc(c)}" aria-pressed="false">${pixelIcon(
+                (D.categoryWire || {})[c],
+                w.color
+              )}<span class="inv-tab-label">${esc(c)}</span><span class="inv-count">×${p.skills.filter((s) => s.category === c).length}</span></button>`;
+            })
+            .join("")}
+        </nav>
+        <div class="inv-panel" tabindex="-1"></div>
+      </div>
+    </div>`;
+  showInventoryTab(cat);
+  openDialog(inventory, opener, inventory.querySelector(`[data-inv-tab="${CSS.escape(cat)}"]`));
+}
+inventory.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-inv-tab]");
+  if (t) showInventoryTab(t.dataset.invTab);
+});
+
+/** "Used in" pills for a skill: case-study button, repo/demo link, or plain label. */
+const usedPills = (skill) =>
+  skill.projects
     .map((name) => {
       const pr = projectByName(name);
       if (pr && pr.caseStudy) return `<li>${caseButton(pr, name, "pill is-xs")}</li>`;
@@ -401,6 +527,10 @@ function renderInspector(skill) {
         : `<li><span class="pill is-xs" style="cursor:default">${esc(name)}</span></li>`;
     })
     .join("");
+
+function renderInspector(skill) {
+  const w = categoryWire(skill.category);
+  const used = usedPills(skill);
   document.getElementById("inspector").innerHTML = `
     ${pins()}
     <div class="lcd">&gt; ${esc(skill.name)}</div>
@@ -419,7 +549,7 @@ function selectSkill(name) {
   document.querySelectorAll("[data-skill]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.skill === skill.name)));
   renderInspector(skill);
 }
-document.querySelector(".bins").addEventListener("click", (e) => {
+document.querySelector(".tb-grid").addEventListener("click", (e) => {
   const b = e.target.closest("[data-skill]");
   if (b) selectSkill(b.dataset.skill);
 });
