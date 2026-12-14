@@ -15,7 +15,7 @@ const portfolio = {
     {
       value: "55/100",
       label: "Legged Robot Challenge",
-      detail: "Ground score with zero manual interventions (SUTD, Nov 2026)"
+      detail: "Ground score with fully autonomous locomotion, no teleoperation (SUTD, Nov 2026)"
     },
     {
       value: "6",
@@ -61,7 +61,6 @@ const portfolio = {
     { name: "Circuit Wiring", category: "Electrical & Simulation", projects: ["DalLegs", "The Hive"], appliedTo: ["System wiring", "Controller integration", "Hardware troubleshooting"] },
     { name: "MATLAB", image: "assets/Matlab.png", category: "Electrical & Simulation", projects: ["The Hive"], appliedTo: ["Engineering calculations", "System analysis"] },
     { name: "Power electronics", category: "Electrical & Simulation", projects: ["Induction Motor Speed Control"], appliedTo: ["Rectifier and inverter stages", "Gate drivers", "Dead-time protection"] },
-    { name: "FEA / CFD", category: "Electrical & Simulation", projects: ["DalLegs"], appliedTo: ["Structural feasibility", "Stress and strain analysis", "Body integrity"] },
 
     { name: "Fusion 360", image: "assets/fusion.png", category: "Mechanical & CAD", projects: ["DalLegs", "The Hive"], appliedTo: ["Mechanical CAD", "Engineering drawings", "Prototype assemblies"] },
     { name: "3D Printing", category: "Mechanical & CAD", projects: ["DalLegs", "The Hive"], appliedTo: ["Rapid prototyping", "Replacement parts", "Material testing"] },
@@ -276,7 +275,7 @@ const portfolio = {
       canvaLink: "https://canva.link/projectview",
       technologies: {
         languages: ["C++", "Arduino", "Python", "HTML", "CSS", "JavaScript", "G-code"],
-        software: ["CFD", "Fusion 360", "Arduino IDE", "VS Code", "Computer Vision"],
+        software: ["Fusion 360", "Arduino IDE", "VS Code", "Computer Vision"],
         firmware: ["GRBL", "Marlin", "ESP32", "Raspberry Pi"]
       },
       components: [
@@ -497,7 +496,7 @@ const portfolio = {
         "A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.",
       highlights: [
         { value: "55 / 100", label: "Best ground score" },
-        { value: "0", label: "Manual interventions" },
+        { value: "0", label: "Teleoperated moves" },
         { value: "100 °C", label: "NUC peak temp we worked around" }
       ],
       skillTags: ["ROS 2", "Nav2", "LiDAR SLAM", "RViz2", "Python", "TypeScript", "Raspberry Pi", "YOLO"],
@@ -540,7 +539,7 @@ const portfolio = {
         ],
         results: [
           { value: "55 / 100", label: "Best ground score" },
-          { value: "0", label: "Manual interventions in the scoring run" },
+          { value: "0", label: "Teleoperated moves in the scoring run" },
           { value: "1", label: "Restart" },
           { value: "All", label: "Terrain obstacles crossed autonomously" },
           { value: "M01", label: "Found and located the hand tools" },
@@ -556,7 +555,7 @@ const portfolio = {
           }
         ],
         outcome: [
-          "On competition day the robot crossed the terrain obstacles autonomously with no manual interventions and one restart, scoring 55 of 100 ground points. It completed one scene-understanding task, finding the hand tools and reporting their location; a second was needed to qualify for the autonomy bonus, so that is where the remaining points went."
+          "On competition day the robot crossed the terrain obstacles autonomously with no teleoperation and one navigation restart, scoring 55 of 100 ground points. It completed one scene-understanding task, finding the hand tools and reporting their location; a second was needed to qualify for the autonomy bonus, so that is where the remaining points went."
         ],
         learnings: [
           "Measure before you trust the setup. The delay was worst on the robot's own system computer, against what everyone expected; running SLAM locally fixed what tuning could not.",
