@@ -4,7 +4,7 @@
 const portfolio = {
   name: "Jaimie Ngu",
   summary:
-    "Electrical Engineering student at SUTD (Minor in AI) who builds robots end to end: the wiring and firmware, the navigation and mapping, and the tools that show what the robot is thinking. Most recently, autonomous navigation for a quadruped rescue robot whose onboard computer was overheating to 100 °C.",
+    "Engineering Product Development student at SUTD, specialising in Robotics with a Minor in AI, who builds robots end to end: the wiring and firmware, the navigation and mapping, and the tools that show what the robot is thinking. Most recently, autonomous navigation for a quadruped rescue robot whose onboard computer was overheating to 100 °C.",
   contact: {
     email: "ngujaimie@gmail.com",
     linkedin: "https://www.linkedin.com/in/jaimie-ngu",
@@ -38,7 +38,7 @@ const portfolio = {
       title: "Bachelor of Engineering",
       date: "Sep 2023 — May 2027",
       detail:
-        'Engineering Product Development, specialising in <span class="education-specialisation">Electrical Engineering</span> with a <span class="education-specialisation education-ai">Minor in AI</span>'
+        'Engineering Product Development, specialising in <span class="education-specialisation">Robotics</span> with a <span class="education-specialisation education-ai">Minor in AI</span>'
     },
     {
       title: "A Levels",
