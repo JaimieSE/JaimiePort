@@ -5,15 +5,15 @@
 // Everything here is keyed by project `id`; app.js falls back gracefully when a key
 // is missing, so new content still renders (in the project index).
 const design = {
-  // The three stages under the hero follow the headline: wire it, program it, make it think.
+  // The three stages under the hero, flagship first: Lite3, then DalLegs, then the inverter board.
   // `project` is a project id from content.js; `title` is the stage heading.
   stages: [
-    { number: "1.0", title: "Wire it together", project: "motor-drive", kind: "power" },
+    { number: "1.0", title: "Make it think", project: "lite3", kind: "autonomy" },
     { number: "2.0", title: "Program it", project: "dallegs", kind: "firmware", photo: "assets/showcase.jpg" },
-    { number: "3.0", title: "Make it think", project: "lite3", kind: "autonomy" }
+    { number: "3.0", title: "Wire it together", project: "motor-drive", kind: "power" }
   ],
 
-  // The V/f relation drawn as a dimension string in stage 1.0 (values from the motor-drive project).
+  // The V/f relation drawn as a dimension string in stage 3.0 (values from the motor-drive project).
   powerDimension: { from: "10 Hz, 10 V", to: "60 Hz, 110 V", value: "V = 2f − 10", label: "Voltage scales with frequency across the speed range" },
 
   // The study period drawn as a dimension string in the hero (from content.js qualifications).
