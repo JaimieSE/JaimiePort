@@ -12,7 +12,7 @@
   --color-paper: oklch(14.5% 0.004 265); --color-paper-2: oklch(18.5% 0.005 265); --color-paper-3: oklch(22% 0.006 265);
   --color-ink: oklch(96.5% 0.002 265); --color-ink-2: oklch(82% 0.004 265); --color-muted: oklch(68% 0.005 265);
   --color-rule: oklch(96.5% 0.002 265 / 0.55); --color-rule-2: oklch(96.5% 0.002 265 / 0.16);
-  --color-accent: oklch(88% 0.006 265); --color-accent-ink: oklch(14.5% 0.004 265); --color-focus: oklch(96.5% 0.002 265);
+  --color-accent: oklch(69% 0.19 40); --color-accent-ink: oklch(14.5% 0.004 265); --color-focus: oklch(69% 0.19 40);
   --font-display: "Archivo", ui-sans-serif, sans-serif; --font-body: "Archivo", ui-sans-serif, sans-serif; --font-outlier: "Archivo", ui-sans-serif, sans-serif;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 2px; --shadow-card: none;
   --tracking-display: -0.032em; --display-weight: 600;
@@ -23,6 +23,6 @@
   --color-paper: oklch(94.5% 0.003 265); --color-paper-2: oklch(91% 0.004 265); --color-paper-3: oklch(87.5% 0.005 265);
   --color-ink: oklch(16% 0.004 265); --color-ink-2: oklch(33% 0.005 265); --color-muted: oklch(45% 0.005 265);
   --color-rule: oklch(16% 0.004 265 / 0.6); --color-rule-2: oklch(16% 0.004 265 / 0.16);
-  --color-accent: oklch(30% 0.006 265); --color-accent-ink: oklch(96.5% 0.002 265); --color-focus: oklch(16% 0.004 265);
+  --color-accent: oklch(65% 0.19 39); --color-accent-ink: oklch(14.5% 0.004 265); --color-focus: oklch(50% 0.17 38);
   background: var(--color-paper); color: var(--color-ink);
 }
