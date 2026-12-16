@@ -111,16 +111,32 @@ document.getElementById("nav").innerHTML = `
 /* ---------- hero ---------- */
 const headline = esc(text("heroHeadline").replace(/[{}]/g, ""));
 const lite3 = projectById("lite3");
+const machine = D.heroMachine && projectById(D.heroMachine.project);
+const machineCap = machine ? captionFor(D.heroMachine.image) : "";
 document.getElementById("top").innerHTML = `
   <div class="container hero-inner">
     <h1>${headline}</h1>
-    <p class="lead">${esc(text("heroSentence"))}</p>
-    <div class="actions">
-      ${email ? `<a class="btn" href="mailto:${esc(email)}">Email me</a>` : ""}
-      ${caseButton(lite3, "Read the Lite3 case study")}
+    <div class="hero-side">
+      <p class="lead">${esc(text("heroSentence"))}</p>
+      <div class="actions">
+        ${email ? `<a class="btn" href="mailto:${esc(email)}">Email me</a>` : ""}
+        ${caseButton(lite3, "Read the Lite3 case study")}
+      </div>
     </div>
-    ${dimension(D.heroDimension, "hero-dim")}
-  </div>`;
+  </div>
+  ${
+    machine
+      ? `<figure class="container hero-machine">
+          <div class="machine" data-slot="hero" data-kind="product" data-alt="${esc(firstClause(machineCap))}">${imgTag(D.heroMachine.image, firstClause(machineCap), 'fetchpriority="high"')}</div>
+          <figcaption class="caption">${esc(machine.name)}: ${esc((machineCap.split(/\s[-–—]\s/)[1] || "").replace(/^./, (c) => c.toLowerCase()))}.</figcaption>
+        </figure>`
+      : ""
+  }
+  ${
+    (D.heroSpecs || []).length
+      ? `<div class="container"><dl class="specs">${D.heroSpecs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>`
+      : ""
+  }`;
 
 /* ---------- the three stages ---------- */
 function stageHead(st, pr) {
@@ -264,7 +280,7 @@ function indexRow(pr) {
 
 document.getElementById("projects").innerHTML = `
   ${stages.map(({ st, pr }) => (stageRenderers[st.kind] || stageFirmware)(st, pr)).join("")}
-  <section class="index-section" aria-labelledby="index-title">
+  <section class="index-section ground-light" aria-labelledby="index-title">
     <div class="container">
       <div class="head-split">
         <h2 id="index-title">All ${countWord(p.projects.length).toLowerCase()} projects</h2>

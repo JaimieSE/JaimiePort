@@ -19,6 +19,15 @@ const design = {
   // The study period drawn as a dimension string in the hero (from content.js qualifications).
   heroDimension: { from: "Sep 2023", to: "May 2027", label: "B.Eng, Engineering Product Development, SUTD. Robotics, with a Minor in AI" },
 
+  // The machine shown full width under the hero headline, and the spec row beneath it (from content.js).
+  heroMachine: { project: "dallegs", image: "assets/DalLegsModel.png" },
+  heroSpecs: [
+    ["Degree", "B.Eng, Engineering Product Development, SUTD"],
+    ["Focus", "Robotics, with a Minor in AI"],
+    ["Study", "Sep 2023 to May 2027"],
+    ["Available", "Full-time, from May 2027"]
+  ],
+
   // Short status per project, shown in the project index. Keyed by project id.
   projects: {
     lite3: { status: "Competed, Nov 2026" },

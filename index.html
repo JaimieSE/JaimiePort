@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jaimie Ngu | Robotics engineering portfolio</title>
   <meta name="description" content="Jaimie Ngu builds robots end to end, from the wiring and firmware to navigation, mapping and the tools that show what a robot is thinking.">
-  <meta name="theme-color" content="#173a6b">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23173a6b%27/%3E%3Cpath d=%27M6 22h20M6 18v8M26 18v8%27 stroke=%27%23f3f7fb%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230b0c0e%27/%3E%3Cpath d=%27M6 22h20M6 18v8M26 18v8%27 stroke=%27%23f3f7fb%27 stroke-width=%272%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=JetBrains+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,18 +29,19 @@
   <main id="main" tabindex="-1">
     <section id="top" class="hero" aria-label="Introduction"><!--prerender:top--><div class="container hero-inner">
     <h1>I wire robots together, then make them think.</h1>
-    <p class="lead">Robotics engineering student at SUTD, looking for full-time roles from May 2027.</p>
-    <div class="actions">
-      <a class="btn" href="mailto:ngujaimie@gmail.com">Email me</a>
-      <button type="button" class="btn btn--quiet" data-open-case="lite3" aria-haspopup="dialog">Read the Lite3 case study</button>
+    <div class="hero-side">
+      <p class="lead">Robotics engineering student at SUTD, looking for full-time roles from May 2027.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:ngujaimie@gmail.com">Email me</a>
+        <button type="button" class="btn btn--quiet" data-open-case="lite3" aria-haspopup="dialog">Read the Lite3 case study</button>
+      </div>
     </div>
-    <figure class="dim-figure hero-dim">
-        
-        <div class="dim" aria-hidden="true"></div>
-        <div class="dim-ends"><span class="num">Sep 2023</span><span class="num">May 2027</span></div>
-        <figcaption>B.Eng, Engineering Product Development, SUTD. Robotics, with a Minor in AI</figcaption>
-      </figure>
-  </div><!--/prerender:top--></section>
+  </div>
+  <figure class="container hero-machine">
+          <div class="machine is-loaded" data-slot="hero" data-kind="product" data-alt="Main DalLegs Robot Model"><img src="assets/resized/DalLegsModel.png" alt="Main DalLegs Robot Model" width="1200" height="675" fetchpriority="high"></div>
+          <figcaption class="caption">DalLegs: the complete assembled robot with its cleaning mechanism.</figcaption>
+        </figure>
+  <div class="container"><dl class="specs"><div><dt>Degree</dt><dd>B.Eng, Engineering Product Development, SUTD</dd></div><div><dt>Focus</dt><dd>Robotics, with a Minor in AI</dd></div><div><dt>Study</dt><dd>Sep 2023 to May 2027</dd></div><div><dt>Available</dt><dd>Full-time, from May 2027</dd></div></dl></div><!--/prerender:top--></section>
 
     <div id="projects" class="work"><!--prerender:projects--><section class="stage stage--power" aria-labelledby="stage-1-0">
       <div class="container">
@@ -114,7 +115,7 @@
         </div>
       </div>
     </section>
-  <section class="index-section" aria-labelledby="index-title">
+  <section class="index-section ground-light" aria-labelledby="index-title">
     <div class="container">
       <div class="head-split">
         <h2 id="index-title">All six projects</h2>
@@ -132,7 +133,7 @@
       <td class="index-more"></td>
     </tr>
     <tr>
-      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-dallegs" data-alt="DalLegs"><img src="assets/resized/DalLegsModel.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></div></td>
+      <td class="index-thumb"><div class="photo photo--thumb is-loaded" data-slot="index-dallegs" data-alt="DalLegs"><img src="assets/resized/DalLegsModel.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></div></td>
       <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="dallegs" aria-haspopup="dialog">DalLegs<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A wall cleaning robot to automate the cleaning process in hard-to-reach areas of HDB flats.</span><span class="index-figs"><span><span class="num">26 Nm</span> winch torque</span><span><span class="num">63.6%</span> ai validation accuracy</span><span><span class="num">0.511</span> map@50</span></span></th>
       <td class="index-meta">SUTD Engineering Design Innovation, 30.007</td>
       <td class="index-status">Showcased</td>
@@ -171,7 +172,7 @@
     </div>
   </section><!--/prerender:projects--></div>
 
-    <section id="experience" class="experience" aria-labelledby="experience-title"><!--prerender:experience--><div class="container">
+    <section id="experience" class="experience ground-light" aria-labelledby="experience-title"><!--prerender:experience--><div class="container">
     <div class="head-split">
       <h2 id="experience-title">Work, teams and exchanges</h2>
       <p class="lead">Studied and competed in Singapore, China and Taiwan.</p>
@@ -279,7 +280,7 @@
     </div>
   </div><!--/prerender:experience--></section>
 
-    <section id="skills" class="skills" aria-labelledby="skills-title"><!--prerender:skills--><div class="container">
+    <section id="skills" class="skills ground-light" aria-labelledby="skills-title"><!--prerender:skills--><div class="container">
     <div class="head-split">
       <h2 id="skills-title">Bill of materials</h2>
       <p class="lead">The tools I build with, by area. Open a row to see where each one was used.</p>

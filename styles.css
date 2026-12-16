@@ -1,11 +1,12 @@
-/* Hallmark · shape: Narrative Workflow (draw 730956) · genre: modern-minimal · theme: Blueprint (deal 1/3, seed portfolio-robotics-electrical-engineering-5b45·be71a60c·2026-12-16·r0) · redesign: full
- * hero: Corridor · nav: edge-aligned · footer: statement · imagery: the owner's photographs 4 cyanotype, dashboard captures 4 (data-kind product) · signature: the headline built as three stages, wire it, program it, make it think, each drawn on the sheet · blueprint: cyanotype
- * axes: mid/geometric-sans/neutral · posture: drenched · contrast: pass · fold: pass · job: hire · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a portfolio argues little; the page argues that one person builds the whole robot, stage by stage, and shows each stage's real figure */
-/* Hallmark · dropped #inventory, the pixel toolboxes and the skill inspector · the owner asked for a full redesign; skills are now one bill of materials with every part, project and use kept */
-/* Hallmark · dropped #rail-name, #rail-tagline and the "On the bench", "Experience log" and "Parts drawer" heads · the breadboard chrome is gone; its sections are now the three stages, "All six projects", "Work, teams and exchanges" and "Bill of materials" */
+/* Hallmark · shape: Product Line (spec sheets, one machine per stage) · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "a hard-tech product catalogue for one engineer: each machine shown big on black, its spec sheet beneath, the record on steel-grey sheets" · vibe: "black, steel, machined, quiet, exact, product-led"
+ * paper: oklch(14.5% 0.004 265) · accent: oklch(96.5% 0.002 265) · display: Archivo 600 · body: Archivo · outlier: JetBrains Mono, figures and readouts only · hero: the headline set large and flush left, the DalLegs assembly render full width on black beneath it, then a four-cell spec row · nav: edge-aligned, expanded wordmark · footer: statement on black · imagery: the owner's CAD renders and photographs in true colour (the products carry the only colour), dashboard captures (data-kind product) · signature: the DalLegs render floating on the page's own black, lightened into the ground
+ * axes: dark/grotesk-sans/neutral · posture: monochrome, colour from the products only · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: P, a student portfolio argues little; the page argues one person builds the whole machine, shown as a product line with real figures */
+/* Hallmark · dropped the Blueprint system (Chakra Petch, Prussian blue, cyanotype duotone, dimension ticks, drafting grid) · the owner read it as AI-made and asked for hard-tech graphic design */
+/* Hallmark · dropped the hero study-period dimension string · its facts (B.Eng EPD SUTD, Robotics with a Minor in AI, Sep 2023 to May 2027) now sit in the hero spec row */
+/* Hallmark · waive 79 · the DalLegs assembly render fills the space from the actions to the fold, blended into the black ground · the linter reads the blended render pixels as empty; the hero visual is the machine itself */
+/* Hallmark · dismissed F15 · the three gaps are the hero grid, the stage splits and the close, each a different object; every section below the hero shares --gap-columns */
 /* Hallmark · dismissed 49 · the wrapping labels are project names set as titles in the index and the parts table, real phrases that cannot shorten; no button label wraps */
-/* Hallmark · reworded "Sep 2023 — May 2027" to "Sep 2023 to May 2027", and three more prose dashes in content.js · 19 names the dash */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -14,7 +15,11 @@ body { min-height: 100dvh; }
 .skip-link { position: absolute; left: var(--space-md); top: var(--space-md); z-index: var(--z-tooltip); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-accent-ink); transform: translateY(-200%); }
 .skip-link:focus-visible { transform: none; }
 main:focus { outline: none; }
-h1, h2 { text-transform: uppercase; line-height: 1.04; }
+h1, h2, h3 { font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
+h1 { max-width: 20ch; font-size: var(--text-display); line-height: 0.98; }
+h2 { max-width: 30ch; font-size: var(--text-section); line-height: 1.02; }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.018em; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
 h3 { font-weight: 600; }
 .lead { color: var(--color-ink-2); }
 .body-text { max-width: 62ch; color: var(--color-ink-2); }
@@ -56,49 +61,38 @@ a:hover { text-decoration-color: transparent; }
 a:active { color: var(--color-ink-2); }
 
 /* ---------- nav (edge-aligned) ---------- */
-.site-nav { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 72px; }
-.wordmark { font: 600 var(--text-lg)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
+.site-nav { background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 64px; }
+.wordmark { font: 600 var(--text-md)/1 var(--font-display); font-stretch: 125%; text-transform: uppercase; letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; }
 .nav-links { display: flex; align-items: center; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .nav-links a:not(.btn) { font-weight: 500; text-decoration: none; white-space: nowrap; padding-block: var(--space-xs); }
 .nav-links a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* ---------- hero (Corridor) ---------- */
-.hero { min-height: calc(100dvh - 73px); display: grid; align-items: center; padding-block: var(--space-2xl) var(--space-3xl); }
-.hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-lg); }
-.hero h1 { max-width: 17ch; font-size: clamp(2.75rem, 5.4vw + 0.5rem, 6rem); line-height: 1.02; }
-.hero .lead { max-width: 44ch; }
-.hero .actions { justify-content: center; margin-top: var(--space-xs); }
-.hero-dim { width: min(100%, 864px); margin-top: var(--space-xl); }
+/* ---------- hero: the headline, then the machine ---------- */
+.hero { padding-block: var(--space-2xl) var(--space-xl); }
+.hero-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.hero h1 { grid-column: 1 / 10; max-width: none; font-size: var(--text-display); }
+.hero-side { grid-column: 1 / 7; display: grid; gap: var(--space-lg); }
+.hero-machine { margin: var(--space-lg) auto 0; }
+.machine { aspect-ratio: 21 / 9; background: var(--color-paper); }
+.machine > img { object-fit: cover; object-position: 50% 55%; transform: scale(1.12); mix-blend-mode: lighten; }
+.hero-machine .caption { margin-top: var(--space-xs); }
+.specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gap-columns); margin: var(--space-xl) 0 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.specs > div { padding-top: var(--space-md); }
+.specs dt { font-size: var(--text-sm); color: var(--color-muted); }
+.specs dd { margin: var(--space-2xs) 0 0; font-weight: 500; }
 
-/* ---------- dimension strings ---------- */
-.dim-figure { margin: 0; display: grid; gap: var(--space-xs); text-align: center; }
-.dim-value { font: 600 var(--text-display-s)/1.02 var(--font-display); letter-spacing: var(--tracking-display); }
+/* ---------- readouts (a measured relation, set as a figure) ---------- */
+.dim-figure { margin: 0; display: grid; gap: var(--space-xs); }
+.dim-value { font: 500 var(--text-display-s)/1.05 var(--font-outlier); letter-spacing: -0.02em; }
 .dim { position: relative; height: var(--rule-hair); margin-block: var(--space-md); background: var(--color-rule); }
-.dim::before, .dim::after { content: ""; position: absolute; top: calc(var(--tick) / -2); width: var(--rule-hair); height: var(--tick); background: var(--color-rule); transform: rotate(45deg); }
+.dim::before, .dim::after { content: ""; position: absolute; top: calc(var(--space-xs) / -2); width: var(--rule-hair); height: var(--space-xs); background: var(--color-rule); }
 .dim::before { left: 0; }
 .dim::after { right: 0; }
 .dim-ends { display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
 .dim-figure figcaption { font-size: var(--text-sm); color: var(--color-muted); }
-.hero-dim { padding: var(--space-lg) var(--space-lg) var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); }
-.hero-dim .dim-ends, .hero-dim figcaption { text-align: center; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-dim .dim { transform-origin: left center; animation: dim-draw var(--dur-long) var(--ease-out) 200ms both; }
-  @keyframes dim-draw { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
-}
-@media (prefers-reduced-motion: reduce) { .hero-dim .dim { animation: none; transform: none; } }
-
-/* the drafting grid, only under a drawing of real data */
-.sheet-grid {
-  padding: var(--space-xl) var(--space-lg);
-  border: var(--rule-hair) solid var(--color-rule-2);
-  background-image:
-    linear-gradient(var(--color-grid-2) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-2) 1px, transparent 1px),
-    linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  background-position: var(--sheet-inset) var(--sheet-inset);
-}
+.sheet-grid { padding: var(--space-lg); background: var(--color-paper-2); }
 
 /* ---------- stages ---------- */
 .stage { padding-block: var(--section-gap-s) 0; }
@@ -118,17 +112,13 @@ a:active { color: var(--color-ink-2); }
 
 /* ---------- pictures ---------- */
 .frame { margin: 0; min-width: 0; }
-.photo { display: block; width: 100%; border: var(--rule-hair) solid var(--color-rule); }
-.photo::after { content: ""; position: absolute; inset: 5px; z-index: 2; border: var(--rule-hair) solid var(--color-rule-2); pointer-events: none; }
+.photo { display: block; width: 100%; border: 0; background: var(--color-paper-2); }
 .photo--portrait { aspect-ratio: 4 / 5; min-height: 440px; }
 .photo--wide { aspect-ratio: 4 / 3; min-height: 440px; }
 .photo--screen { aspect-ratio: 16 / 9; min-height: 560px; padding: 0; cursor: zoom-in; }
 .photo--screen:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-.photo--screen:hover::after { border-color: var(--color-rule); }
-.photo--thumb { aspect-ratio: 4 / 3; border-color: var(--color-rule-2); }
-.photo--thumb::after { display: none; }
-/* while a picture loads, its frame holds the sheet's darkest blue rather than the white the treatment multiplies over */
-.js [data-slot]:has(> img):not(.is-loaded) { background: var(--color-paper-3); }
+.photo--thumb { aspect-ratio: 4 / 3; }
+/* while a picture loads, its frame holds the ground */
 .js [data-slot]:not(.is-loaded) > img { opacity: 0; }
 [data-slot] > img { transition: opacity var(--dur-long) var(--ease-out); }
 [data-slot="screen"] > img { object-position: 50% 0; }
@@ -150,7 +140,7 @@ a:active { color: var(--color-ink-2); }
 .nowrap { white-space: nowrap; }
 
 /* ---------- project index ---------- */
-.index-section { padding-block: var(--section-gap-l) var(--section-gap); }
+.index-section { margin-top: var(--section-gap-l); padding-block: var(--section-gap) var(--section-gap); }
 .head-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
 .head-split .lead { justify-self: end; max-width: 40ch; }
 .index { width: 100%; border-collapse: collapse; }
@@ -174,7 +164,7 @@ a:active { color: var(--color-ink-2); }
 .row-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
 /* ---------- experience ---------- */
-.experience { padding-block: var(--section-gap) var(--section-gap); background: var(--color-paper-2); }
+.experience { padding-block: var(--section-gap) var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .log { margin: 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--color-rule); }
 .log-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
 .log-when { font-size: var(--text-sm); color: var(--color-ink-2); padding-top: var(--space-2xs); }
@@ -193,7 +183,7 @@ a:active { color: var(--color-ink-2); }
 .thumbs:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .thumb-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .thumb-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.thumb-btn:hover .photo { border-color: var(--color-rule); }
+.thumb-btn:hover .photo { opacity: 0.85; }
 .edu { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); padding-top: var(--space-2xl); }
 .edu h3 { margin-bottom: var(--space-md); }
 .edu-list { margin: 0; display: grid; gap: var(--space-md); }
@@ -203,7 +193,7 @@ a:active { color: var(--color-ink-2); }
 .edu-list dd.num { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- bill of materials ---------- */
-.skills { padding-block: var(--section-gap-l) var(--section-gap); }
+.skills { padding-block: var(--section-gap) var(--section-gap-l); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .bom-head, .bom summary { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 64px; gap: var(--gap-columns); align-items: baseline; }
 .bom-head { padding-bottom: var(--space-sm); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); border-bottom: var(--rule-heavy) solid var(--color-rule); }
 .bom-head span:last-child, .bom-qty { text-align: right; }
@@ -228,7 +218,7 @@ a:active { color: var(--color-ink-2); }
 .bom-used { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- the close (statement footer) ---------- */
-.close { padding-block: var(--section-gap) var(--space-2xl); background: var(--color-paper-3); }
+.close { padding-block: var(--section-gap-l) var(--space-2xl); background: var(--color-paper); }
 .close-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
 .close h2 { font-size: var(--text-section); max-width: 18ch; }
 .close .lead { max-width: 56ch; }
@@ -284,6 +274,8 @@ body.has-modal { overflow: clip; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
+  .hero h1, .hero-side { grid-column: 1 / -1; }
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
   .split, .split--7-5, .split--6-6, .split--5-7, .head-split, .close-grid, .sheet-head, .edu { grid-template-columns: minmax(0, 1fr); }
   .split { gap: var(--space-xl); }
   .head-split .lead { justify-self: start; }
@@ -315,9 +307,10 @@ body.has-modal { overflow: clip; }
 @media (max-width: 40rem) {
   .nav-links li:not(:last-child) { display: none; }
   .wordmark { font-size: var(--text-md); }
-  .hero { min-height: 0; padding-block: var(--space-2xl); }
+  .hero { padding-block: var(--space-xl) var(--space-lg); }
   .hero .actions { flex-direction: column; align-items: stretch; width: 100%; }
-  .hero-dim { padding-inline: var(--space-sm); }
+  .specs { grid-template-columns: minmax(0, 1fr); }
+  .machine { aspect-ratio: 16 / 10; }
   .stage-head h2 { gap: var(--space-xs) var(--space-md); }
   .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-links { flex-direction: column; align-items: stretch; }
