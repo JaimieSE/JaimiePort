@@ -3,53 +3,431 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jaimie Ngu | Product Engineering Portfolio</title>
-  <meta name="description" content="Jaimie Ngu: Engineering Product Development undergraduate specialising in Robotics, working on automation, robotics and embedded systems.">
-  <meta name="theme-color" content="#2b2d31">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%237bd389%27 stroke=%27%231b1b1b%27 stroke-width=%274%27/%3E%3C/svg%3E">
+  <title>Jaimie Ngu | Robotics engineering portfolio</title>
+  <meta name="description" content="Jaimie Ngu builds robots end to end, from the wiring and firmware to navigation, mapping and the tools that show what a robot is thinking.">
+  <meta name="theme-color" content="#173a6b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23173a6b%27/%3E%3Cpath d=%27M6 22h20M6 18v8M26 18v8%27 stroke=%27%23f3f7fb%27 stroke-width=%272%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rubik:wght@400;500;700;800&family=VT323&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Words live in content.js, design dressing in design.js; app.js renders both into the slots below. -->
+  <!-- Words live in content.js, layout choices in design.js; app.js renders both into the slots below.
+       The markup inside the slots is a pre-rendered copy (tools/prerender.mjs) so the page reads without scripts. -->
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="board">
-    <header class="rail">
-      <a class="rail-id" href="#top">
-        <span class="power" aria-hidden="true"></span>
-        <span class="name" id="rail-name"></span>
-        <span class="silk" id="rail-tagline"></span>
-      </a>
-      <nav aria-label="Sections">
-        <ul>
-          <li><a class="pill" href="#projects">Projects</a></li>
-          <li><a class="pill" href="#experience">Experience</a></li>
-          <li><a class="pill" href="#skills">Skills</a></li>
-          <li><a class="pill is-primary" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+  <header class="site-nav">
+    <nav class="container nav-inner" id="nav" aria-label="Sections"><!--prerender:nav--><a class="wordmark" href="#top" aria-label="Jaimie Ngu, back to top">Jaimie Ngu</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a class="btn btn--quiet btn--sm" href="#contact">Contact</a></li>
+  </ul><!--/prerender:nav--></nav>
+  </header>
 
-    <main id="main" tabindex="-1">
-      <section id="top" class="hero" aria-label="Introduction"></section>
+  <main id="main" tabindex="-1">
+    <section id="top" class="hero" aria-label="Introduction"><!--prerender:top--><div class="container hero-inner">
+    <h1>I wire robots together, then make them think.</h1>
+    <p class="lead">Robotics engineering student at SUTD, looking for full-time roles from May 2027.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:ngujaimie@gmail.com">Email me</a>
+      <button type="button" class="btn btn--quiet" data-open-case="lite3" aria-haspopup="dialog">Read the Lite3 case study</button>
+    </div>
+    <figure class="dim-figure hero-dim">
+        
+        <div class="dim" aria-hidden="true"></div>
+        <div class="dim-ends"><span class="num">Sep 2023</span><span class="num">May 2027</span></div>
+        <figcaption>B.Eng, Engineering Product Development, SUTD. Robotics, with a Minor in AI</figcaption>
+      </figure>
+  </div><!--/prerender:top--></section>
 
-      <section id="projects" class="section" aria-labelledby="projects-title"></section>
+    <div id="projects" class="work"><!--prerender:projects--><section class="stage stage--power" aria-labelledby="stage-1-0">
+      <div class="container">
+        
+    <div class="stage-head">
+      <h2 id="stage-1-0"><span class="stage-no">1.0</span> Wire it together</h2>
+      <p class="lead">Induction Motor Speed Control. Advanced Power Systems and Experiments, Chang Gung University, Taiwan, 2026</p>
+    </div>
+        <div class="split split--7-5">
+          <div class="stack">
+            <p class="body-text">A hand-built inverter board that lets a Raspberry Pi control the speed of a single-phase induction motor, by varying the supply frequency and voltage together (V/f control).</p>
+            <div class="sheet-grid"><figure class="dim-figure power-dim">
+        <p class="dim-value">V = 2f − 10</p>
+        <div class="dim" aria-hidden="true"></div>
+        <div class="dim-ends"><span class="num">10 Hz, 10 V</span><span class="num">60 Hz, 110 V</span></div>
+        <figcaption>Voltage scales with frequency across the speed range</figcaption>
+      </figure></div>
+            <table class="register" aria-label="Induction Motor Speed Control figures"><tbody><tr><th scope="row">Dead time between switches</th><td class="num">5%</td></tr><tr><th scope="row">Built and written up alone</th><td class="num">Solo</td></tr></tbody></table>
+            <p class="role"><strong>My role.</strong> Soldered the complete board myself: input fuse and filter, rectifier, DC bus capacitor, transistor stage on heatsinks, and gate-driver chips.</p>
+            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="motor-drive" aria-haspopup="dialog">Read the case study</button></div>
+          </div>
+          <figure class="frame">
+                  <div class="photo photo--portrait is-loaded" data-slot="power" data-alt="The motor-drive board, square-on"><img src="assets/resized/ACDCconverter.jpg" alt="My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right)." width="755" height="1200" loading="lazy"></div>
+                  <figcaption class="caption">My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right).</figcaption>
+                </figure>
+        </div>
+      </div>
+    </section>
+    <section class="stage stage--firmware" aria-labelledby="stage-2-0">
+      <div class="container">
+        
+    <div class="stage-head">
+      <h2 id="stage-2-0"><span class="stage-no">2.0</span> Program it</h2>
+      <p class="lead">DalLegs. SUTD Engineering Design Innovation, 30.007</p>
+    </div>
+        <div class="split split--6-6">
+          <figure class="frame">
+                  <div class="photo photo--wide is-loaded" data-slot="firmware" data-alt="DalLegs on a vertical test surface"><img src="assets/resized/showcase.jpg" alt="Live Demonstration" width="1200" height="900" loading="lazy"></div>
+                  <figcaption class="caption">Live Demonstration. The robot in action during testing on vertical surfaces</figcaption>
+                </figure>
+          <div class="stack">
+            <p class="body-text">DalLegs is a wall-cleaning robot for hard-to-reach areas of HDB flats. Instead of a conventional gondola, it hangs from two ropes driven by winches and moves across the vertical surface using G-code navigation, while a camera and AI model judge how dirty each area is.</p>
+            <table class="register" aria-label="DalLegs figures"><tbody><tr><th scope="row">Calculated maximum cable tension</th><td class="num">~1,300 N</td></tr><tr><th scope="row">Calculated winch torque requirement</th><td class="num">26 Nm</td></tr><tr><th scope="row">Estimated DalLegs system cost</th><td class="num">SGD 270 to 810</td></tr><tr><th scope="row">Validation accuracy (7 of 11 samples)</th><td class="num">63.6%</td></tr><tr><th scope="row">mAP@50 (mean Average Precision at 50% IoU)</th><td class="num">0.511</td></tr></tbody></table>
+            <p class="role"><strong>My role.</strong> Owned firmware and electrical integration across the robotic system.</p>
+            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="dallegs" aria-haspopup="dialog">Read the case study</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="stage stage--autonomy" aria-labelledby="stage-3-0">
+      <div class="container">
+        
+    <div class="stage-head">
+      <h2 id="stage-3-0"><span class="stage-no">3.0</span> Make it think</h2>
+      <p class="lead">Lite3 Autonomous Rescue Robot. SUTD Legged Robot Challenge 2026, Intelligent Robotics, Group 8</p>
+    </div>
+        <figure class="frame showcase">
+                <button type="button" class="photo photo--screen is-loaded" data-slot="screen" data-kind="product" data-alt="The Lite3 monitoring dashboard, live view" data-gallery="stage-lite3" data-index="0" aria-label="Enlarge: Monitoring dashboard, live view (shown in simulator mode): SLAM map, robot pose, navigation state and diagnostics."><img src="assets/lite3/dashboard-live-view-simulator.png" alt="Monitoring dashboard, live view (shown in simulator mode): SLAM map, robot pose, navigation state and diagnostics." width="1512" height="945" loading="lazy"></button>
+                <figcaption class="caption">Monitoring dashboard, live view (shown in simulator mode): SLAM map, robot pose, navigation state and diagnostics. <button type="button" class="link-btn nowrap" data-gallery="stage-lite3" data-index="1">See the three recorded runs</button></figcaption>
+              </figure>
+        <div class="split split--5-7 autonomy-facts">
+          <div class="stack">
+            <p class="body-text">A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.</p>
+            <p class="role"><strong>My role.</strong> Set up the robot’s navigation and mapping, and wrote the logic that ties them together.</p>
+            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="lite3" aria-haspopup="dialog">Read the case study</button></div>
+          </div>
+          <div class="stack">
+            <table class="register" aria-label="Lite3 results"><tbody><tr><th scope="row">Best ground score</th><td class="num">55 / 100</td></tr><tr><th scope="row">Teleoperated moves in the scoring run</th><td class="num">0</td></tr><tr><th scope="row">Walked autonomously in one 34-minute practice run</th><td class="num">163.5 m</td></tr><tr><th scope="row">NUC peak temperature in practice</th><td class="num">100 °C</td></tr></tbody></table>
+            <table class="register register--modules" aria-label="Lite3 code on GitHub"><thead><tr><th scope="col">Module, code on GitHub</th><th scope="col">Built with</th></tr></thead><tbody><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Autonomous-Navigation" target="_blank" rel="noopener">Autonomous Navigation<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>Nav2, FAST-LIO</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3_Monitoring_Dashboard" target="_blank" rel="noopener">Monitoring Dashboard<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>Next.js, FastAPI</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Scene-Understanding" target="_blank" rel="noopener">Scene Understanding<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>YOLO, QR, VLM</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Live-Mission" target="_blank" rel="noopener">Live Mission<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>RGB-D, SQLite</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Rescue-Mission" target="_blank" rel="noopener">Rescue Mission<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>ROS 2 node</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  <section class="index-section" aria-labelledby="index-title">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="index-title">All six projects</h2>
+        <p class="lead">From classroom to real world application.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="index">
+          <thead><tr><th scope="col"><span class="visually-hidden">Picture</span></th><th scope="col">Project</th><th scope="col">Course or partner</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Links</span></th></tr></thead>
+          <tbody>
+    <tr class="is-lead">
+      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-lite3" data-alt="Lite3 Autonomous Rescue Robot"><img src="assets/lite3/dashboard-live-view-simulator.png" alt="" width="1512" height="945" loading="lazy" decoding="async"></div></td>
+      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.</span><span class="index-figs"><span><span class="num">55 / 100</span> best ground score</span><span><span class="num">0</span> teleoperated moves</span><span><span class="num">100 °C</span> nuc peak temp we worked around</span></span></th>
+      <td class="index-meta">SUTD Legged Robot Challenge 2026, Intelligent Robotics, Group 8</td>
+      <td class="index-status">Competed, Nov 2026</td>
+      <td class="index-more"></td>
+    </tr>
+    <tr>
+      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-dallegs" data-alt="DalLegs"><img src="assets/resized/DalLegsModel.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></div></td>
+      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="dallegs" aria-haspopup="dialog">DalLegs<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A wall cleaning robot to automate the cleaning process in hard-to-reach areas of HDB flats.</span><span class="index-figs"><span><span class="num">26 Nm</span> winch torque</span><span><span class="num">63.6%</span> ai validation accuracy</span><span><span class="num">0.511</span> map@50</span></span></th>
+      <td class="index-meta">SUTD Engineering Design Innovation, 30.007</td>
+      <td class="index-status">Showcased</td>
+      <td class="index-more"></td>
+    </tr>
+    <tr>
+      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-thehive" data-alt="The Hive"><img src="assets/resized/Solar.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></div></td>
+      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="thehive" aria-haspopup="dialog">The Hive<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A prototype of a self deploying solar farm using swarm system to provide energy to remote areas.</span><span class="index-figs"><span><span class="num">1 month</span> proof-of-concept sprint</span><span><span class="num">5</span> team members</span><span><span class="num">ST Eng.</span> stakeholder showcase</span></span></th>
+      <td class="index-meta">SUTD 3D Project, with ST Engineering</td>
+      <td class="index-status">Pitched</td>
+      <td class="index-more"></td>
+    </tr>
+    <tr>
+      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-colonoscopy-antenna" data-alt="Colonoscopy Antenna Design"><img src="assets/Antenna.png" alt="" width="1280" height="960" loading="lazy" decoding="async"></div></td>
+      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="colonoscopy-antenna" aria-haspopup="dialog">Colonoscopy Antenna Design<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A miniaturised double helical antenna designed to fit within a swallowable pill for colonoscopy applications.</span><span class="index-figs"><span><span class="num">907.57 MHz</span> measured marker</span><span><span class="num">−10.05 dB</span> measured s11</span><span><span class="num">1.15 dBi</span> simulated gain</span></span></th>
+      <td class="index-meta">Electromagnetism &amp; Applications</td>
+      <td class="index-status">Measured</td>
+      <td class="index-more"></td>
+    </tr>
+    <tr>
+      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-motor-drive" data-alt="Induction Motor Speed Control"><img src="assets/resized/ACDCconverter.jpg" alt="" width="755" height="1200" loading="lazy" decoding="async"></div></td>
+      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A hand-built inverter board that lets a Raspberry Pi control the speed of a single-phase induction motor, by varying the supply frequency and voltage together (V/f control).</span><span class="index-figs"><span><span class="num">10 to 60 Hz</span> speed control range</span><span><span class="num">5%</span> dead time between switches</span><span><span class="num">Solo</span> built and written up alone</span></span></th>
+      <td class="index-meta">Advanced Power Systems and Experiments, Chang Gung University, Taiwan, 2026</td>
+      <td class="index-status">Built</td>
+      <td class="index-more"></td>
+    </tr>
+    <tr>
+      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-pdfbot" data-alt="PDFbot"><img src="assets/resized/pdfbot/pdfbot-retrieval.png" alt="" width="1200" height="892" loading="lazy" decoding="async"></div></td>
+      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">Ask questions about your PDFs in the browser. It finds the passages that best match your question and has Google Gemini answer from those passages only, citing each source file.</span></th>
+      <td class="index-meta">Personal project</td>
+      <td class="index-status">Side build</td>
+      <td class="index-more"><a href="https://github.com/JaimieSE/PDFbot" target="_blank" rel="noopener" aria-label="PDFbot code on GitHub, opens in new tab">Code</a></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section><!--/prerender:projects--></div>
 
-      <section id="experience" class="section" aria-labelledby="experience-title"></section>
+    <section id="experience" class="experience" aria-labelledby="experience-title"><!--prerender:experience--><div class="container">
+    <div class="head-split">
+      <h2 id="experience-title">Work, teams and exchanges</h2>
+      <p class="lead">Studied and competed in Singapore, China and Taiwan.</p>
+    </div>
+    <ol class="log">
+    <li class="log-row">
+      <p class="log-when num">Nov 2026</p>
+      <div class="log-main">
+        <h3>Lite3 Autonomous Rescue Robot</h3>
+        <p class="log-where">SUTD Legged Robot Challenge 2026, Intelligent Robotics, Group 8</p>
+        <p class="body-text">A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.</p>
+        
+        
+      </div>
+      <div class="log-side">
+        
+        
+        <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Read the case study</button>
+      </div>
+    </li>
+    <li class="log-row">
+      <p class="log-when num">Feb 2026 to Jul 2026</p>
+      <div class="log-main">
+        <h3>International academic exchange</h3>
+        <p class="log-where">Chang Gung University, Taiwan</p>
+        
+        <ul class="ticks"><li>Advanced Power Systems and Experiments: built a microcontroller-controlled inverter to drive an induction motor (see Projects)</li><li>Introduction to Medical Electronics</li><li>Machine Learning: researched and compared YOLO object-detection models (YOLOv7, YOLOv8 and YOLO26)</li><li>Economics (II)</li></ul>
+        
+      </div>
+      <div class="log-side">
+        
+        <ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g0" data-index="0" aria-label="View photo: Chang Gung University campus"><span class="photo photo--thumb" data-slot="g0-0" data-alt="Chang Gung University campus"><img src="assets/resized/thumbs/CGUcampus.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g0" data-index="1" aria-label="View photo: Motor-drive inverter board I built for Advanced Power Systems"><span class="photo photo--thumb" data-slot="g0-1" data-alt="Motor-drive inverter board I built for Advanced Power Systems"><img src="assets/resized/thumbs/ACDCconverter.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul>
+        
+      </div>
+    </li>
+    <li class="log-row">
+      <p class="log-when num">Aug 2025 to Jan 2026</p>
+      <div class="log-main">
+        <h3>Automation Engineer Intern</h3>
+        <p class="log-where">Innowave Tech Pte Ltd</p>
+        
+        <ul class="ticks"><li>Modelled a replacement IPC (industrial PC) casing for an outsourced part approaching end of life, iterating on existing designs and drafting the engineering drawings sent to manufacturers.</li><li>Wrote 10+ root cause analyses (RCAs) for system failures, each with proposed fixes.</li><li>Worked with semiconductor stakeholders on requirements for automation systems that improve processes in cleanroom environments.</li></ul>
+        <details class="more"><summary>Day-to-day responsibilities</summary><ul class="ticks"><li>Assisted with system testing.</li><li>Supported troubleshooting of hardware and wiring issues.</li><li>Prepared technical reports and updated project logistics.</li><li>Prepared 3D models and engineering drawings for part manufacturing.</li><li>Liaised with major stakeholders and handled meetings to discuss project progress and requirements.</li><li>Documented root cause analyses for system failures and proposed solutions.</li></ul></details>
+      </div>
+      <div class="log-side">
+        <p class="log-tools"><span class="label">Tools</span> Fusion 360, Excel, Word, PowerPoint</p>
+        
+        
+      </div>
+    </li>
+    <li class="log-row">
+      <p class="log-when num">December 2024</p>
+      <div class="log-main">
+        <h3>Asia Pacific VEX Robotics Competition</h3>
+        <p class="log-where">VEXU Robotics Competition, Wuxi, China</p>
+        
+        <ul class="ticks"><li>3D printed broken parts on site for replacements</li><li>Managed part logistics</li></ul>
+        
+      </div>
+      <div class="log-side">
+        
+        <ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="0" aria-label="View photo: SUTD delegation at the VEX Robotics Asia Open"><span class="photo photo--thumb" data-slot="g1-0" data-alt="SUTD delegation at the VEX Robotics Asia Open"><img src="assets/resized/thumbs/VEXgroup.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="1" aria-label="View photo: Wuxi competition venue"><span class="photo photo--thumb" data-slot="g1-1" data-alt="Wuxi competition venue"><img src="assets/resized/thumbs/VEXvenue.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="2" aria-label="View photo: Competition robot after on-site maintenance"><span class="photo photo--thumb" data-slot="g1-2" data-alt="Competition robot after on-site maintenance"><img src="assets/resized/thumbs/VEXrobot.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="3" aria-label="View photo: International delegation ceremony"><span class="photo photo--thumb" data-slot="g1-3" data-alt="International delegation ceremony"><img src="assets/resized/thumbs/VEXflag.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul>
+        
+      </div>
+    </li>
+    <li class="log-row">
+      <p class="log-when num">June 2024 to Dec 2024</p>
+      <div class="log-main">
+        <h3>3D Print Farm Manager</h3>
+        <p class="log-where">VEXU Robotics Team, SOAR (SUTD Organisation of Autonomous Robotics)</p>
+        
+        <ul class="ticks"><li>Maintained the team’s 3D printers and kept the farm running.</li><li>Optimised prints and print settings.</li><li>Tested filament types and printing parameters for break resistance.</li><li>Troubleshot printer and print failures.</li><li>Prepared 3D models for prototyping and part manufacturing.</li><li>Recycled failed prints with an in-house filament recycler.</li></ul>
+        
+      </div>
+      <div class="log-side">
+        
+        
+        
+      </div>
+    </li>
+    <li class="log-row">
+      <p class="log-when num">June 2024</p>
+      <div class="log-main">
+        <h3>Cross-curricular exchange</h3>
+        <p class="log-where">Shanghai Jiao Tong University (SJTU), Shanghai, China</p>
+        
+        <ul class="ticks"><li>Portable MRI design for the elderly</li><li>Interviewed elderly locals in Shanghai for user evaluation</li><li>Visited private and public elderly care homes to conduct preliminary research</li></ul>
+        
+      </div>
+      <div class="log-side">
+        
+        <ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="0" aria-label="View photo: Shanghai cross-curricular exchange cohort"><span class="photo photo--thumb" data-slot="g2-0" data-alt="Shanghai cross-curricular exchange cohort"><img src="assets/resized/thumbs/WUXIgroup.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="1" aria-label="View photo: User interviews with elderly-care staff"><span class="photo photo--thumb" data-slot="g2-1" data-alt="User interviews with elderly-care staff"><img src="assets/resized/thumbs/WUXIinterview.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="2" aria-label="View photo: Portable MRI design presentation at SJTU"><span class="photo photo--thumb" data-slot="g2-2" data-alt="Portable MRI design presentation at SJTU"><img src="assets/resized/thumbs/WUXIpresentation.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul>
+        
+      </div>
+    </li></ol>
+    <div class="edu">
+      <section aria-labelledby="edu-title">
+        <h3 id="edu-title">Education</h3>
+        <dl class="edu-list"><div><dt>Bachelor of Engineering</dt><dd class="num">Sep 2023 to May 2027</dd><dd>Engineering Product Development, specialising in Robotics with a Minor in AI</dd></div><div><dt>A Levels</dt><dd class="num">Feb 2021 to Dec 2022</dd><dd>Physics, Mathematics, Chemistry and Economics</dd></div></dl>
+      </section>
+      <section aria-labelledby="awards-title">
+              <h3 id="awards-title">Awards</h3>
+              <dl class="edu-list"><div><dt>SUTD Laurel Award</dt><dd>For representing the school</dd></div></dl>
+            </section>
+    </div>
+  </div><!--/prerender:experience--></section>
 
-      <section id="skills" class="section" aria-labelledby="skills-title"></section>
-    </main>
+    <section id="skills" class="skills" aria-labelledby="skills-title"><!--prerender:skills--><div class="container">
+    <div class="head-split">
+      <h2 id="skills-title">Bill of materials</h2>
+      <p class="lead">The tools I build with, by area. Open a row to see where each one was used.</p>
+    </div>
+    <div class="bom-head" aria-hidden="true"><span>Area</span><span>Parts</span><span>Qty</span></div>
+    <ul class="bom">
+    <li class="bom-row">
+      <details>
+        <summary>
+          <span class="bom-cat">Robotics &amp; ROS</span>
+          <span class="bom-parts">ROS 2 (Humble), Nav2, LiDAR SLAM (FAST-LIO), RViz2, Sensor diagnostics</span>
+          <span class="bom-qty num">5</span>
+        </summary>
+        <div class="bom-detail">
+          
+          <table class="register register--parts">
+            <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
+            <tbody><tr><th scope="row" class="part">ROS 2 (Humble)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>System integration, Multi-computer bridging</td></tr><tr><th scope="row" class="part">Nav2</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Autonomous navigation, Exploration</td></tr><tr><th scope="row" class="part">LiDAR SLAM (FAST-LIO)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Mapping, Localisation</td></tr><tr><th scope="row" class="part">RViz2</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Custom indicators of the robot’s reasoning</td></tr><tr><th scope="row" class="part">Sensor diagnostics</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Odometry filtering, Temperature and sensor-rate monitoring</td></tr></tbody>
+          </table>
+          <p class="bom-used">Used across Lite3 Autonomous Rescue Robot.</p>
+        </div>
+      </details>
+    </li>
+    <li class="bom-row">
+      <details>
+        <summary>
+          <span class="bom-cat">Embedded &amp; Firmware</span>
+          <span class="bom-parts">ESP32, Raspberry Pi 5, FluidNC, MQTT, G-code, Arduino, C++, Marlin</span>
+          <span class="bom-qty num">8</span>
+        </summary>
+        <div class="bom-detail">
+          
+          <table class="register register--parts">
+            <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
+            <tbody><tr><th scope="row" class="part">ESP32</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Motor coordination, MQTT communication, Distributed control</td></tr><tr><th scope="row" class="part">Raspberry Pi 5</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control</button></td><td>Central control, Computer vision, ESP32 coordination, Camera offload, ROS 2 bridging</td></tr><tr><th scope="row" class="part">FluidNC</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>YAML configuration, Two-rope navigation, Web control</td></tr><tr><th scope="row" class="part">MQTT</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Raspberry Pi to ESP32 messaging, Control-system testing</td></tr><tr><th scope="row" class="part">G-code</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Vertical-plane motion, Navigation commands</td></tr><tr><th scope="row" class="part">Arduino</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Sensor integration, Prototype control, Ultrasonic navigation</td></tr><tr><th scope="row" class="part">C++</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Embedded control logic, Hardware integration</td></tr><tr><th scope="row" class="part">Marlin</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Motion-control firmware, Stepper coordination</td></tr></tbody>
+          </table>
+          <p class="bom-used">Used across DalLegs, Lite3 Autonomous Rescue Robot, Induction Motor Speed Control, The Hive.</p>
+        </div>
+      </details>
+    </li>
+    <li class="bom-row">
+      <details>
+        <summary>
+          <span class="bom-cat">Electrical &amp; Simulation</span>
+          <span class="bom-parts">CST Studio, Power Budgeting, Circuit Wiring, MATLAB, Power electronics</span>
+          <span class="bom-qty num">5</span>
+        </summary>
+        <div class="bom-detail">
+          
+          <table class="register register--parts">
+            <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
+            <tbody><tr><th scope="row" class="part">CST Studio</th><td><button type="button" class="link-btn" data-open-case="colonoscopy-antenna" aria-haspopup="dialog">Colonoscopy Antenna Design</button></td><td>Antenna simulation, S11 analysis, Radiation patterns</td></tr><tr><th scope="row" class="part">Power Budgeting</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Supply sizing, Motor power planning, Solar-PV integration</td></tr><tr><th scope="row" class="part">Circuit Wiring</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>System wiring, Controller integration, Hardware troubleshooting</td></tr><tr><th scope="row" class="part">MATLAB</th><td><button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Engineering calculations, System analysis</td></tr><tr><th scope="row" class="part">Power electronics</th><td><button type="button" class="link-btn" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control</button></td><td>Rectifier and inverter stages, Gate drivers, Dead-time protection</td></tr></tbody>
+          </table>
+          <p class="bom-used">Used across Colonoscopy Antenna Design, DalLegs, The Hive, Induction Motor Speed Control.</p>
+        </div>
+      </details>
+    </li>
+    <li class="bom-row">
+      <details>
+        <summary>
+          <span class="bom-cat">Mechanical &amp; CAD</span>
+          <span class="bom-parts">Fusion 360, 3D Printing</span>
+          <span class="bom-qty num">2</span>
+        </summary>
+        <div class="bom-detail">
+          
+          <table class="register register--parts">
+            <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
+            <tbody><tr><th scope="row" class="part">Fusion 360</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Mechanical CAD, Engineering drawings, Prototype assemblies</td></tr><tr><th scope="row" class="part">3D Printing</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Rapid prototyping, Replacement parts, Material testing</td></tr></tbody>
+          </table>
+          <p class="bom-used">Used across DalLegs, The Hive.</p>
+        </div>
+      </details>
+    </li>
+    <li class="bom-row">
+      <details>
+        <summary>
+          <span class="bom-cat">AI &amp; Computer Vision</span>
+          <span class="bom-parts">Python, PyTorch, YOLO / OpenCV</span>
+          <span class="bom-qty num">3</span>
+        </summary>
+        <div class="bom-detail">
+          
+          <table class="register register--parts">
+            <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
+            <tbody><tr><th scope="row" class="part">Python</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Vision pipeline, Data processing, Prototype tooling, ROS 2 nodes</td></tr><tr><th scope="row" class="part">PyTorch</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Model training, Inference evaluation</td></tr><tr><th scope="row" class="part">YOLO / OpenCV</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Dirt classification, Camera inference, Model validation, Scene understanding</td></tr></tbody>
+          </table>
+          <p class="bom-used">Used across DalLegs, The Hive, Lite3 Autonomous Rescue Robot, PDFbot.</p>
+        </div>
+      </details>
+    </li>
+    <li class="bom-row">
+      <details>
+        <summary>
+          <span class="bom-cat">AI &amp; LLMs</span>
+          <span class="bom-parts">LLM APIs (Claude, Gemini), RAG pipelines (learning)</span>
+          <span class="bom-qty num">2</span>
+        </summary>
+        <div class="bom-detail">
+          <p class="bom-note">Newer ground for me: I’m learning by building.</p>
+          <table class="register register--parts">
+            <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
+            <tbody><tr><th scope="row" class="part">LLM APIs (Claude, Gemini)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Scene descriptions, Question answering</td></tr><tr><th scope="row" class="part">RAG pipelines <span class="tag">learning</span></th><td><button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Retrieving relevant passages before answering</td></tr></tbody>
+          </table>
+          <p class="bom-used">Used across Lite3 Autonomous Rescue Robot, PDFbot.</p>
+        </div>
+      </details>
+    </li>
+    <li class="bom-row">
+      <details>
+        <summary>
+          <span class="bom-cat">Web &amp; Data</span>
+          <span class="bom-parts">HTML / CSS / JS, TypeScript / Next.js, Flask, SQLite</span>
+          <span class="bom-qty num">4</span>
+        </summary>
+        <div class="bom-detail">
+          <p class="bom-note">I build these with help from AI coding tools, which I also use to learn what I don’t know yet.</p>
+          <table class="register register--parts">
+            <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
+            <tbody><tr><th scope="row" class="part">HTML / CSS / JS</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Robot control interface, Live system feedback</td></tr><tr><th scope="row" class="part">TypeScript / Next.js</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Real-time monitoring dashboard, Run recording and comparison</td></tr><tr><th scope="row" class="part">Flask</th><td><button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Web app backend, File uploads</td></tr><tr><th scope="row" class="part">SQLite</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Mission logs, Observation records</td></tr></tbody>
+          </table>
+          <p class="bom-used">Used across DalLegs, Lite3 Autonomous Rescue Robot, PDFbot.</p>
+        </div>
+      </details>
+    </li></ul>
+  </div><!--/prerender:skills--></section>
+  </main>
 
-    <footer id="contact" class="footer" aria-labelledby="contact-title"></footer>
-  </div>
+  <footer id="contact" class="close" aria-labelledby="contact-title"><!--prerender:contact--><div class="container">
+    <div class="close-grid">
+      <div class="stack close-copy">
+        <h2 id="contact-title">Let’s build something that works in the real world.</h2>
+        <p class="lead">Engineering Product Development student at SUTD, specialising in Robotics with a Minor in AI, who builds robots end to end: the wiring and firmware, the navigation and mapping, and the tools that show what the robot is thinking. Most recently, autonomous navigation for a quadruped rescue robot whose onboard computer was overheating to 100 °C.</p>
+        <p class="body-text">Graduating May 2027 and looking for full-time roles in robotics, automation and product engineering. Open to working abroad or remotely.</p>
+        <p class="roles"><span class="label">Roles I’m looking for</span> Automation Engineer, Robotics Engineer, FDM Enthusiast</p>
+        <p class="body-text">I’m open to engineering opportunities, product development, software implementation, or simply a good conversation. Drop me an email and I’ll be sure to get back to you promptly.</p>
+        <ul class="contact-links"><li><a class="contact-email" href="mailto:ngujaimie@gmail.com">ngujaimie@gmail.com</a></li><li><a class="btn btn--quiet" href="https://www.linkedin.com/in/jaimie-ngu" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> LinkedIn, opens in new tab</span></a></li><li><a class="btn btn--quiet" href="https://github.com/JaimieSE" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> GitHub, opens in new tab</span></a></li></ul>
+      </div>
+      <figure class="frame close-photo">
+              <div class="photo photo--portrait" data-slot="portrait" data-alt="A portrait of Jaimie Ngu"><img src="assets/resized/Self%20Picture.jpg" alt="Portrait of Jaimie Ngu" width="800" height="1200" loading="lazy"></div>
+            </figure>
+    </div>
+    <p class="colophon">© 2026 Jaimie Ngu. Engineering, robotics and embedded systems.</p>
+  </div><!--/prerender:contact--></footer>
 
   <dialog id="case-study" class="case-dialog" aria-labelledby="case-title"></dialog>
-  <dialog id="inventory" class="inventory" aria-labelledby="inv-title"></dialog>
   <dialog id="viewer" class="viewer" aria-label="Image viewer"></dialog>
 
-  <noscript><p style="color:#fff;text-align:center">This page needs JavaScript to show its content.</p></noscript>
   <script src="content.js"></script>
   <script src="design.js"></script>
   <script src="assets/resized/manifest.js" onerror="void 0"></script>
