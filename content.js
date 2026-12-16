@@ -36,13 +36,13 @@ const portfolio = {
   qualifications: [
     {
       title: "Bachelor of Engineering",
-      date: "Sep 2023 — May 2027",
+      date: "Sep 2023 to May 2027",
       detail:
         'Engineering Product Development, specialising in <span class="education-specialisation">Robotics</span> with a <span class="education-specialisation education-ai">Minor in AI</span>'
     },
     {
       title: "A Levels",
-      date: "Feb 2021 — Dec 2022",
+      date: "Feb 2021 to Dec 2022",
       detail: "Physics, Mathematics, Chemistry and Economics"
     }
   ],
@@ -88,7 +88,7 @@ const portfolio = {
       company: "Innowave Tech Pte Ltd",
       start: "2025-08",
       role: "Automation Engineer Intern",
-      period: "Aug 2025 - Jan 2026",
+      period: "Aug 2025 to Jan 2026",
       tools: ["Fusion 360", "Excel", "Word", "PowerPoint"],
       outcomes: [
         "Modelled a replacement IPC (industrial PC) casing for an outsourced part approaching end of life, iterating on existing designs and drafting the engineering drawings sent to manufacturers.",
@@ -109,7 +109,7 @@ const portfolio = {
       role: "3D Print Farm Manager",
       type: "team",
       start: "2024-06",
-      period: "June 2024 - Dec 2024",
+      period: "June 2024 to Dec 2024",
       responsibilities: [
         "Maintained the team's 3D printers and kept the farm running.",
         "Optimised prints and print settings.",
@@ -162,16 +162,16 @@ const portfolio = {
       code: "TW / CGU",
       location: "Taiwan",
       institution: "Chang Gung University",
-      period: "Feb 2026 — Jul 2026",
+      period: "Feb 2026 to Jul 2026",
       focus: "International academic exchange",
       photos: [
         { image: "assets/CGUcampus.jpg", caption: "Chang Gung University campus" },
         { image: "assets/ACDCconverter.jpg", caption: "Motor-drive inverter board I built for Advanced Power Systems" }
       ],
       completed: [
-        "Advanced Power Systems and Experiments — built a microcontroller-controlled inverter to drive an induction motor (see Projects)",
+        "Advanced Power Systems and Experiments: built a microcontroller-controlled inverter to drive an induction motor (see Projects)",
         "Introduction to Medical Electronics",
-        "Machine Learning — researched and compared YOLO object-detection models (YOLOv7, YOLOv8 and YOLO26)",
+        "Machine Learning: researched and compared YOLO object-detection models (YOLOv7, YOLOv8 and YOLO26)",
         "Economics (II)"
       ]
     }
@@ -244,7 +244,7 @@ const portfolio = {
           "The largest limitation was the AI dataset. With only 11 validation samples and subjective dirt-class labels, the model over-predicted heavy and light classes and achieved 63.6% overall validation accuracy. The next iteration requires more balanced data, clearer labelling criteria and additional real-world samples."
         ],
         learnings: [
-          "A mechanically feasible system still requires validation across controls, cleaning performance, perception and communications—not only structural analysis.",
+          "A mechanically feasible system still requires validation across controls, cleaning performance, perception and communications, not only structural analysis.",
           "The AI model over-predicted heavy and light dirt classes; class balance, larger datasets and more consistent labelling are necessary for reliable deployment.",
           "The medium dirt class produced reliable predictions when detected but suffered low recall, showing why accuracy alone is not sufficient for evaluating the model.",
           "Early quantitative comparison against commercial gondolas helped justify the custom architecture: 26 Nm calculated torque versus 80–200 Nm, and a substantially lower estimated cost."
@@ -685,7 +685,7 @@ portfolio.page = {
     "Graduating May 2027 and looking for full-time roles in robotics, automation and product engineering. Open to working abroad or remotely.",
   roles: ["Automation Engineer", "Robotics Engineer", "FDM Enthusiast"],
   photo: "assets/Self Picture.jpg",
-  badge: "Engineering • Robotics • Embedded Systems",
+  badge: "Engineering, robotics and embedded systems",
   skillCategoryNotes: {
     "Web & Data": "I build these with help from AI coding tools, which I also use to learn what I don't know yet.",
     "AI & LLMs": "Newer ground for me: I'm learning by building."
