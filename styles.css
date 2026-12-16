@@ -105,6 +105,11 @@ a:active { color: var(--color-ink-2); }
 
 .split { display: grid; gap: var(--space-3xl); align-items: center; }
 .split--7-5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.split--8-4 { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+/* the third stage is the supporting one: a smaller board photo, the head a step down */
+.stage--minor .stage-head h2 { font-size: var(--text-2xl); }
+.stage--minor .photo--portrait { min-height: 0; }
+.stage--minor .dim-value { font-size: var(--text-2xl); }
 .split--6-6 { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 .split--5-7 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
 .role { max-width: 62ch; color: var(--color-ink-2); }
@@ -276,7 +281,7 @@ body.has-modal { overflow: clip; }
 @media (max-width: 60rem) {
   .hero h1, .hero-side { grid-column: 1 / -1; }
   .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
-  .split, .split--7-5, .split--6-6, .split--5-7, .head-split, .close-grid, .sheet-head, .edu { grid-template-columns: minmax(0, 1fr); }
+  .split, .split--7-5, .split--8-4, .split--6-6, .split--5-7, .head-split, .close-grid, .sheet-head, .edu { grid-template-columns: minmax(0, 1fr); }
   .split { gap: var(--space-xl); }
   .head-split .lead { justify-self: start; }
   .photo--screen { min-height: 0; }

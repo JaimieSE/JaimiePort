@@ -43,59 +43,11 @@
         </figure>
   <div class="container"><dl class="specs"><div><dt>Degree</dt><dd>B.Eng, Engineering Product Development, SUTD</dd></div><div><dt>Focus</dt><dd>Robotics, with a Minor in AI</dd></div><div><dt>Study</dt><dd>Sep 2023 to May 2027</dd></div><div><dt>Available</dt><dd>Full-time, from May 2027</dd></div></dl></div><!--/prerender:top--></section>
 
-    <div id="projects" class="work"><!--prerender:projects--><section class="stage stage--power" aria-labelledby="stage-1-0">
+    <div id="projects" class="work"><!--prerender:projects--><section class="stage stage--autonomy" aria-labelledby="stage-1-0">
       <div class="container">
         
     <div class="stage-head">
-      <h2 id="stage-1-0"><span class="stage-no">1.0</span> Wire it together</h2>
-      <p class="lead">Induction Motor Speed Control. Advanced Power Systems and Experiments, Chang Gung University, Taiwan, 2026</p>
-    </div>
-        <div class="split split--7-5">
-          <div class="stack">
-            <p class="body-text">A hand-built inverter board that lets a Raspberry Pi control the speed of a single-phase induction motor, by varying the supply frequency and voltage together (V/f control).</p>
-            <div class="sheet-grid"><figure class="dim-figure power-dim">
-        <p class="dim-value">V = 2f − 10</p>
-        <div class="dim" aria-hidden="true"></div>
-        <div class="dim-ends"><span class="num">10 Hz, 10 V</span><span class="num">60 Hz, 110 V</span></div>
-        <figcaption>Voltage scales with frequency across the speed range</figcaption>
-      </figure></div>
-            <table class="register" aria-label="Induction Motor Speed Control figures"><tbody><tr><th scope="row">Dead time between switches</th><td class="num">5%</td></tr><tr><th scope="row">Built and written up alone</th><td class="num">Solo</td></tr></tbody></table>
-            <p class="role"><strong>My role.</strong> Soldered the complete board myself: input fuse and filter, rectifier, DC bus capacitor, transistor stage on heatsinks, and gate-driver chips.</p>
-            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="motor-drive" aria-haspopup="dialog">Read the case study</button></div>
-          </div>
-          <figure class="frame">
-                  <div class="photo photo--portrait is-loaded" data-slot="power" data-alt="The motor-drive board, square-on"><img src="assets/resized/ACDCconverter.jpg" alt="My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right)." width="755" height="1200" loading="lazy"></div>
-                  <figcaption class="caption">My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right).</figcaption>
-                </figure>
-        </div>
-      </div>
-    </section>
-    <section class="stage stage--firmware" aria-labelledby="stage-2-0">
-      <div class="container">
-        
-    <div class="stage-head">
-      <h2 id="stage-2-0"><span class="stage-no">2.0</span> Program it</h2>
-      <p class="lead">DalLegs. SUTD Engineering Design Innovation, 30.007</p>
-    </div>
-        <div class="split split--6-6">
-          <figure class="frame">
-                  <div class="photo photo--wide is-loaded" data-slot="firmware" data-alt="DalLegs on a vertical test surface"><img src="assets/resized/showcase.jpg" alt="Live Demonstration" width="1200" height="900" loading="lazy"></div>
-                  <figcaption class="caption">Live Demonstration. The robot in action during testing on vertical surfaces</figcaption>
-                </figure>
-          <div class="stack">
-            <p class="body-text">DalLegs is a wall-cleaning robot for hard-to-reach areas of HDB flats. Instead of a conventional gondola, it hangs from two ropes driven by winches and moves across the vertical surface using G-code navigation, while a camera and AI model judge how dirty each area is.</p>
-            <table class="register" aria-label="DalLegs figures"><tbody><tr><th scope="row">Calculated maximum cable tension</th><td class="num">~1,300 N</td></tr><tr><th scope="row">Calculated winch torque requirement</th><td class="num">26 Nm</td></tr><tr><th scope="row">Estimated DalLegs system cost</th><td class="num">SGD 270 to 810</td></tr><tr><th scope="row">Validation accuracy (7 of 11 samples)</th><td class="num">63.6%</td></tr><tr><th scope="row">mAP@50 (mean Average Precision at 50% IoU)</th><td class="num">0.511</td></tr></tbody></table>
-            <p class="role"><strong>My role.</strong> Owned firmware and electrical integration across the robotic system.</p>
-            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="dallegs" aria-haspopup="dialog">Read the case study</button></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="stage stage--autonomy" aria-labelledby="stage-3-0">
-      <div class="container">
-        
-    <div class="stage-head">
-      <h2 id="stage-3-0"><span class="stage-no">3.0</span> Make it think</h2>
+      <h2 id="stage-1-0"><span class="stage-no">1.0</span> Make it think</h2>
       <p class="lead">Lite3 Autonomous Rescue Robot. SUTD Legged Robot Challenge 2026, Intelligent Robotics, Group 8</p>
     </div>
         <figure class="frame showcase">
@@ -112,6 +64,54 @@
             <table class="register" aria-label="Lite3 results"><tbody><tr><th scope="row">Best ground score</th><td class="num">55 / 100</td></tr><tr><th scope="row">Teleoperated moves in the scoring run</th><td class="num">0</td></tr><tr><th scope="row">Walked autonomously in one 34-minute practice run</th><td class="num">163.5 m</td></tr><tr><th scope="row">NUC peak temperature in practice</th><td class="num">100 °C</td></tr></tbody></table>
             <table class="register register--modules" aria-label="Lite3 code on GitHub"><thead><tr><th scope="col">Module, code on GitHub</th><th scope="col">Built with</th></tr></thead><tbody><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Autonomous-Navigation" target="_blank" rel="noopener">Autonomous Navigation<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>Nav2, FAST-LIO</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3_Monitoring_Dashboard" target="_blank" rel="noopener">Monitoring Dashboard<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>Next.js, FastAPI</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Scene-Understanding" target="_blank" rel="noopener">Scene Understanding<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>YOLO, QR, VLM</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Live-Mission" target="_blank" rel="noopener">Live Mission<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>RGB-D, SQLite</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Rescue-Mission" target="_blank" rel="noopener">Rescue Mission<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>ROS 2 node</td></tr></tbody></table>
           </div>
+        </div>
+      </div>
+    </section>
+    <section class="stage stage--firmware" aria-labelledby="stage-2-0">
+      <div class="container">
+        
+    <div class="stage-head">
+      <h2 id="stage-2-0"><span class="stage-no">2.0</span> Program it</h2>
+      <p class="lead">DalLegs. SUTD Engineering Design Innovation, 30.007</p>
+    </div>
+        <div class="split split--7-5">
+          <figure class="frame">
+                  <div class="photo photo--wide is-loaded" data-slot="firmware" data-alt="DalLegs on a vertical test surface"><img src="assets/resized/showcase.jpg" alt="Live Demonstration" width="1200" height="900" loading="lazy"></div>
+                  <figcaption class="caption">Live Demonstration. The robot in action during testing on vertical surfaces</figcaption>
+                </figure>
+          <div class="stack">
+            <p class="body-text">DalLegs is a wall-cleaning robot for hard-to-reach areas of HDB flats. Instead of a conventional gondola, it hangs from two ropes driven by winches and moves across the vertical surface using G-code navigation, while a camera and AI model judge how dirty each area is.</p>
+            <table class="register" aria-label="DalLegs figures"><tbody><tr><th scope="row">Calculated maximum cable tension</th><td class="num">~1,300 N</td></tr><tr><th scope="row">Calculated winch torque requirement</th><td class="num">26 Nm</td></tr><tr><th scope="row">Estimated DalLegs system cost</th><td class="num">SGD 270 to 810</td></tr><tr><th scope="row">Validation accuracy (7 of 11 samples)</th><td class="num">63.6%</td></tr><tr><th scope="row">mAP@50 (mean Average Precision at 50% IoU)</th><td class="num">0.511</td></tr></tbody></table>
+            <p class="role"><strong>My role.</strong> Owned firmware and electrical integration across the robotic system.</p>
+            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="dallegs" aria-haspopup="dialog">Read the case study</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="stage stage--power stage--minor" aria-labelledby="stage-3-0">
+      <div class="container">
+        
+    <div class="stage-head">
+      <h2 id="stage-3-0"><span class="stage-no">3.0</span> Wire it together</h2>
+      <p class="lead">Induction Motor Speed Control. Advanced Power Systems and Experiments, Chang Gung University, Taiwan, 2026</p>
+    </div>
+        <div class="split split--8-4">
+          <div class="stack">
+            <p class="body-text">A hand-built inverter board that lets a Raspberry Pi control the speed of a single-phase induction motor, by varying the supply frequency and voltage together (V/f control).</p>
+            <div class="sheet-grid"><figure class="dim-figure power-dim">
+        <p class="dim-value">V = 2f − 10</p>
+        <div class="dim" aria-hidden="true"></div>
+        <div class="dim-ends"><span class="num">10 Hz, 10 V</span><span class="num">60 Hz, 110 V</span></div>
+        <figcaption>Voltage scales with frequency across the speed range</figcaption>
+      </figure></div>
+            <table class="register" aria-label="Induction Motor Speed Control figures"><tbody><tr><th scope="row">Dead time between switches</th><td class="num">5%</td></tr><tr><th scope="row">Built and written up alone</th><td class="num">Solo</td></tr></tbody></table>
+            <p class="role"><strong>My role.</strong> Soldered the complete board myself: input fuse and filter, rectifier, DC bus capacitor, transistor stage on heatsinks, and gate-driver chips.</p>
+            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="motor-drive" aria-haspopup="dialog">Read the case study</button></div>
+          </div>
+          <figure class="frame">
+                  <div class="photo photo--portrait" data-slot="power" data-alt="The motor-drive board, square-on"><img src="assets/resized/ACDCconverter.jpg" alt="My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right)." width="755" height="1200" loading="lazy"></div>
+                  <figcaption class="caption">My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right).</figcaption>
+                </figure>
         </div>
       </div>
     </section>

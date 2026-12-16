@@ -155,10 +155,10 @@ function roleLine(pr) {
 function stagePower(st, pr) {
   const photo = (pr.images || [])[0];
   return `
-    <section class="stage stage--power" aria-labelledby="stage-${esc(st.number.replace(".", "-"))}">
+    <section class="stage stage--power stage--minor" aria-labelledby="stage-${esc(st.number.replace(".", "-"))}">
       <div class="container">
         ${stageHead(st, pr)}
-        <div class="split split--7-5">
+        <div class="split split--8-4">
           <div class="stack">
             <p class="body-text">${esc(pr.description)}</p>
             <div class="sheet-grid">${dimension(D.powerDimension, "power-dim")}</div>
@@ -195,7 +195,7 @@ function stageFirmware(st, pr) {
     <section class="stage stage--firmware" aria-labelledby="stage-${esc(st.number.replace(".", "-"))}">
       <div class="container">
         ${stageHead(st, pr)}
-        <div class="split split--6-6">
+        <div class="split split--7-5">
           ${
             photo
               ? `<figure class="frame">
