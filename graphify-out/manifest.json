@@ -1,9 +1,9 @@
 {
   "app.js": {
-    "mtime": 1797451960.8146021,
-    "seen": 1797452168.5403757,
-    "ast_hash": "4d446809956052e8d79e24305c34d13f",
-    "semantic_hash": "4d446809956052e8d79e24305c34d13f"
+    "mtime": 1797453203.2548318,
+    "seen": 1797453362.5907342,
+    "ast_hash": "e257054fa403fb8ef6ef3887be759ddf",
+    "semantic_hash": ""
   },
   "assets/resized/manifest.js": {
     "mtime": 1795989127.9877415,
@@ -12,10 +12,10 @@
     "semantic_hash": "88b8a1cfe3c557f87024db6905b14a47"
   },
   "base.css": {
-    "mtime": 1797451473.794107,
-    "seen": 1797452168.5403883,
-    "ast_hash": "06e4fdc4877ef8ab2b86a3e991230531",
-    "semantic_hash": "06e4fdc4877ef8ab2b86a3e991230531"
+    "mtime": 1797453140.664492,
+    "seen": 1797453362.590752,
+    "ast_hash": "e497f235f5b4406e598de253d7311575",
+    "semantic_hash": ""
   },
   "content.js": {
     "mtime": 1797451538.4907012,
@@ -24,22 +24,22 @@
     "semantic_hash": "426daf4cc7222a1c101102e856b1590b"
   },
   "design.js": {
-    "mtime": 1797451551.5261116,
-    "seen": 1797452168.5403922,
-    "ast_hash": "95479f1053752ab313781a77387c5b99",
-    "semantic_hash": "95479f1053752ab313781a77387c5b99"
+    "mtime": 1797453190.9729583,
+    "seen": 1797453362.5907588,
+    "ast_hash": "5bb081222fa590994a5882ed8c1cc8de",
+    "semantic_hash": ""
   },
   "styles.css": {
-    "mtime": 1797451960.817295,
-    "seen": 1797452168.540394,
-    "ast_hash": "adad4c0d9d1c874f6af1d3914ac3fbc2",
-    "semantic_hash": "adad4c0d9d1c874f6af1d3914ac3fbc2"
+    "mtime": 1797453332.200608,
+    "seen": 1797453362.5907617,
+    "ast_hash": "ef13e1f1f949b7cdb79bb0c447537cb1",
+    "semantic_hash": ""
   },
   "tokens.css": {
-    "mtime": 1797451473.794107,
-    "seen": 1797452168.5403955,
-    "ast_hash": "2f5914a0ae0c6ab5bf70cc8c4cc962a7",
-    "semantic_hash": "2f5914a0ae0c6ab5bf70cc8c4cc962a7"
+    "mtime": 1797453317.8456059,
+    "seen": 1797453362.5907638,
+    "ast_hash": "30d2e0695e084eb6ed6456b7febded3e",
+    "semantic_hash": ""
   },
   "tools/prerender.mjs": {
     "mtime": 1797451767.6261246,
@@ -60,9 +60,711 @@
     "semantic_hash": "c4fe59521261f466e09199fc7c51b2c7"
   },
   "index.html": {
-    "mtime": 1797451961.814136,
-    "seen": 1797452168.540402,
-    "ast_hash": "2c11ffb3e684348743e721201deb9cea",
-    "semantic_hash": "2c11ffb3e684348743e721201deb9cea"
+    "mtime": 1797453318.3205025,
+    "seen": 1797453362.5907836,
+    "ast_hash": "f9812eab5d1a9df5adaf674b1921175e",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1797452181.1575613,
+    "seen": 1797453362.5907788,
+    "ast_hash": "c90e1d19653724e7cabb1258b6c7cc14",
+    "semantic_hash": ""
+  },
+  "assets/30.007 paper.pdf": {
+    "mtime": 1795989127.8237417,
+    "seen": 1797453362.5907855,
+    "ast_hash": "7790c429cafbd438a2248e1b4aaffd01",
+    "semantic_hash": ""
+  },
+  "assets/3dposter.pdf": {
+    "mtime": 1795989127.8837416,
+    "seen": 1797453362.590788,
+    "ast_hash": "dcfb3b81be6e47d4ef1961d133715a8f",
+    "semantic_hash": ""
+  },
+  "assets/AntennaPoster.pdf": {
+    "mtime": 1795989127.8997416,
+    "seen": 1797453362.5907898,
+    "ast_hash": "dad86465e6d05005aeb7f079320e1095",
+    "semantic_hash": ""
+  },
+  "assets/POSTER.pdf": {
+    "mtime": 1795989127.9277415,
+    "seen": 1797453362.590792,
+    "ast_hash": "054c881e845dddba27652363611336ca",
+    "semantic_hash": ""
+  },
+  "assets/3dbooth.jpg": {
+    "mtime": 1795989127.8277416,
+    "seen": 1797453362.590794,
+    "ast_hash": "c7bd3a6cbd217089c996cba6edeec0d6",
+    "semantic_hash": ""
+  },
+  "assets/ACDCconverter.jpg": {
+    "mtime": 1795989127.8877416,
+    "seen": 1797453362.590796,
+    "ast_hash": "bfc2376945d3a05f6a935aa7b1a20747",
+    "semantic_hash": ""
+  },
+  "assets/Antenna.png": {
+    "mtime": 1795989127.8877416,
+    "seen": 1797453362.590798,
+    "ast_hash": "01c4d9ef13e6542b2f660471130c5b39",
+    "semantic_hash": ""
+  },
+  "assets/Antennameasure.png": {
+    "mtime": 1795989127.8997416,
+    "seen": 1797453362.590799,
+    "ast_hash": "8ba2a69abcf1cfde763c6e8597056778",
+    "semantic_hash": ""
+  },
+  "assets/C++.png": {
+    "mtime": 1795989127.8997416,
+    "seen": 1797453362.5908005,
+    "ast_hash": "98a4d60acbd2e105c9f31fcd90664089",
+    "semantic_hash": ""
+  },
+  "assets/CGUcampus.jpg": {
+    "mtime": 1795989127.9037416,
+    "seen": 1797453362.5908024,
+    "ast_hash": "0668f2139b6da47ea6a84603872111e3",
+    "semantic_hash": ""
+  },
+  "assets/CST.png": {
+    "mtime": 1795989127.9037416,
+    "seen": 1797453362.5908046,
+    "ast_hash": "7fc0d37eca4a744958f18e61ddf1a371",
+    "semantic_hash": ""
+  },
+  "assets/Circuitmng.jpg": {
+    "mtime": 1795989127.9077415,
+    "seen": 1797453362.5908062,
+    "ast_hash": "2fd5d609eb23758768fc5e8f1b3cdec1",
+    "semantic_hash": ""
+  },
+  "assets/Circularpolarisation.png": {
+    "mtime": 1795989127.9077415,
+    "seen": 1797453362.5908082,
+    "ast_hash": "af6f46cc91e1d6ea0bee5d6a80d3c618",
+    "semantic_hash": ""
+  },
+  "assets/Circularpolarisation2.png": {
+    "mtime": 1795989127.9077415,
+    "seen": 1797453362.59081,
+    "ast_hash": "bc5566d4537f12451bc26badb320abcf",
+    "semantic_hash": ""
+  },
+  "assets/DalLegsArm.png": {
+    "mtime": 1795989127.9077415,
+    "seen": 1797453362.5908124,
+    "ast_hash": "628eb4e4a31a0cdcf3b9908977262079",
+    "semantic_hash": ""
+  },
+  "assets/DalLegsBody.png": {
+    "mtime": 1795989127.9117415,
+    "seen": 1797453362.5908144,
+    "ast_hash": "997cf13889f8a003f193fabdac3b906c",
+    "semantic_hash": ""
+  },
+  "assets/DalLegsBrush.png": {
+    "mtime": 1795989127.9117415,
+    "seen": 1797453362.5908165,
+    "ast_hash": "1a7337eb8498e0132648baf67ae031fb",
+    "semantic_hash": ""
+  },
+  "assets/DalLegsModel.png": {
+    "mtime": 1795989127.9157417,
+    "seen": 1797453362.5908184,
+    "ast_hash": "2f18de18103cf5fdb9380a706246502a",
+    "semantic_hash": ""
+  },
+  "assets/Matlab.png": {
+    "mtime": 1795989127.9157417,
+    "seen": 1797453362.5908203,
+    "ast_hash": "d2af68d0bc27ef3de36f7f52e76dc3be",
+    "semantic_hash": ""
+  },
+  "assets/Opening Mechanism.png": {
+    "mtime": 1795989127.9157417,
+    "seen": 1797453362.5908222,
+    "ast_hash": "d479a510563b6e363549590fd176d161",
+    "semantic_hash": ""
+  },
+  "assets/Origami.png": {
+    "mtime": 1795989127.9197416,
+    "seen": 1797453362.590824,
+    "ast_hash": "116060137894319b11cd7a2553ebb63b",
+    "semantic_hash": ""
+  },
+  "assets/Self Picture.jpg": {
+    "mtime": 1795989127.9277415,
+    "seen": 1797453362.590826,
+    "ast_hash": "1b0a2c680a25ba38720c629c6946dd56",
+    "semantic_hash": ""
+  },
+  "assets/Solar.png": {
+    "mtime": 1795989127.9317415,
+    "seen": 1797453362.5908277,
+    "ast_hash": "8c84b51ccedd6cad1b8848ce19cb81d4",
+    "semantic_hash": ""
+  },
+  "assets/VEXflag.jpg": {
+    "mtime": 1795989127.9317415,
+    "seen": 1797453362.5908296,
+    "ast_hash": "91436bb76f2f57fe96f24294b2f2daef",
+    "semantic_hash": ""
+  },
+  "assets/VEXgroup.jpg": {
+    "mtime": 1795989127.9357417,
+    "seen": 1797453362.5908313,
+    "ast_hash": "42069e92516f14a7898b214a762ab65e",
+    "semantic_hash": ""
+  },
+  "assets/VEXrobot.jpg": {
+    "mtime": 1795989127.9397416,
+    "seen": 1797453362.5908334,
+    "ast_hash": "a6bc9fd376540043edb41093f78d3634",
+    "semantic_hash": ""
+  },
+  "assets/VEXvenue.jpg": {
+    "mtime": 1795989127.9397416,
+    "seen": 1797453362.5908349,
+    "ast_hash": "2c5cf13bb9dc9df52d8d01539929cc50",
+    "semantic_hash": ""
+  },
+  "assets/VSC.png": {
+    "mtime": 1795989127.9397416,
+    "seen": 1797453362.590837,
+    "ast_hash": "2e6d2e35aff9d2cd77ab65c3ed92f40a",
+    "semantic_hash": ""
+  },
+  "assets/WUXIgroup.jpg": {
+    "mtime": 1795989127.9437416,
+    "seen": 1797453362.5908384,
+    "ast_hash": "1cd71f3987c2413993419b0b9f3eb611",
+    "semantic_hash": ""
+  },
+  "assets/WUXIinterview.jpg": {
+    "mtime": 1795989127.9437416,
+    "seen": 1797453362.5908403,
+    "ast_hash": "824a9ac8c989223fe832ffcd4e79af3d",
+    "semantic_hash": ""
+  },
+  "assets/WUXIpresentation.jpg": {
+    "mtime": 1795989127.9437416,
+    "seen": 1797453362.5908425,
+    "ast_hash": "c7cd9efcbaf17c1b2bad590d360f5628",
+    "semantic_hash": ""
+  },
+  "assets/Web interface.png": {
+    "mtime": 1795989127.9477415,
+    "seen": 1797453362.590847,
+    "ast_hash": "6c78a63a757c2906cb541ee9f1f9b8b8",
+    "semantic_hash": ""
+  },
+  "assets/arduino.png": {
+    "mtime": 1795989127.9477415,
+    "seen": 1797453362.5908487,
+    "ast_hash": "82b718c16ff3824a733f4544b21def3a",
+    "semantic_hash": ""
+  },
+  "assets/excel.png": {
+    "mtime": 1795989127.9477415,
+    "seen": 1797453362.5908504,
+    "ast_hash": "682a5c3e893a9ef91d487e589359d032",
+    "semantic_hash": ""
+  },
+  "assets/explodesolar.png": {
+    "mtime": 1795989127.9517415,
+    "seen": 1797453362.590852,
+    "ast_hash": "8919686654edf3ce367b720250a77da2",
+    "semantic_hash": ""
+  },
+  "assets/fusion.png": {
+    "mtime": 1795989127.9517415,
+    "seen": 1797453362.590854,
+    "ast_hash": "746fe880ca3550c8c43c9af16c28a10d",
+    "semantic_hash": ""
+  },
+  "assets/htmlcssjs.png": {
+    "mtime": 1795989127.9517415,
+    "seen": 1797453362.5908556,
+    "ast_hash": "b480c567cd7570379d4c2c9932c2223e",
+    "semantic_hash": ""
+  },
+  "assets/lite3/dashboard-compare-runs.png": {
+    "mtime": 1795989127.9517415,
+    "seen": 1797453362.5908573,
+    "ast_hash": "153a2568cfa1e9a3b815388e77e0cd33",
+    "semantic_hash": ""
+  },
+  "assets/lite3/dashboard-exploration-run.png": {
+    "mtime": 1795989127.958187,
+    "seen": 1797453362.5908592,
+    "ast_hash": "ebeffe9940ee701268a6f2c00e20c35e",
+    "semantic_hash": ""
+  },
+  "assets/lite3/dashboard-live-view-simulator.png": {
+    "mtime": 1795989127.958187,
+    "seen": 1797453362.590861,
+    "ast_hash": "c7634d48abbf936e9e39a120aa138620",
+    "semantic_hash": ""
+  },
+  "assets/lite3/dashboard-overheating-run.png": {
+    "mtime": 1795989127.9597416,
+    "seen": 1797453362.5908628,
+    "ast_hash": "66dfef95c608844d6418e51cecc52b3c",
+    "semantic_hash": ""
+  },
+  "assets/lite3/dashboard-thermal-closeup.png": {
+    "mtime": 1795989127.9597416,
+    "seen": 1797453362.5908644,
+    "ast_hash": "3a297adc5799c792acaaf76c623e26be",
+    "semantic_hash": ""
+  },
+  "assets/marlin.png": {
+    "mtime": 1795989127.9597416,
+    "seen": 1797453362.590866,
+    "ast_hash": "0afc53da6d500aa47aebda16470492da",
+    "semantic_hash": ""
+  },
+  "assets/pdfbot/pdfbot-retrieval.png": {
+    "mtime": 1795989127.9637415,
+    "seen": 1797453362.590868,
+    "ast_hash": "092e4db9af85a01efa5105c3ed882f72",
+    "semantic_hash": ""
+  },
+  "assets/python.png": {
+    "mtime": 1795989127.9637415,
+    "seen": 1797453362.5908697,
+    "ast_hash": "82305a0caab15adcea8ea2ab8cd400ac",
+    "semantic_hash": ""
+  },
+  "assets/pytorch.png": {
+    "mtime": 1795989127.9637415,
+    "seen": 1797453362.5908716,
+    "ast_hash": "b9e95e3f02e84e1f90a279b32d153e4d",
+    "semantic_hash": ""
+  },
+  "assets/resized/3dbooth.jpg": {
+    "mtime": 1795989127.9637415,
+    "seen": 1797453362.5908737,
+    "ast_hash": "f92d5bb4c58f89987ddea7b85775ad07",
+    "semantic_hash": ""
+  },
+  "assets/resized/ACDCconverter.jpg": {
+    "mtime": 1795989127.9695923,
+    "seen": 1797453362.5908751,
+    "ast_hash": "c5c34df5a566bd4fd25db566620694a9",
+    "semantic_hash": ""
+  },
+  "assets/resized/CGUcampus.jpg": {
+    "mtime": 1795989127.9695923,
+    "seen": 1797453362.5908768,
+    "ast_hash": "df702d454d19685277d060851dc4649c",
+    "semantic_hash": ""
+  },
+  "assets/resized/Circuitmng.jpg": {
+    "mtime": 1795989127.9695923,
+    "seen": 1797453362.590879,
+    "ast_hash": "a9bfc25aae51787b7fa5969207ac1c91",
+    "semantic_hash": ""
+  },
+  "assets/resized/DalLegsArm.png": {
+    "mtime": 1795989127.9695923,
+    "seen": 1797453362.5908804,
+    "ast_hash": "e5397347f2e62c1a9ca2c02d091d3b01",
+    "semantic_hash": ""
+  },
+  "assets/resized/DalLegsBody.png": {
+    "mtime": 1795989127.9695923,
+    "seen": 1797453362.5908823,
+    "ast_hash": "47c8afdabbbbd76874d83c1c5cdc0070",
+    "semantic_hash": ""
+  },
+  "assets/resized/DalLegsBrush.png": {
+    "mtime": 1795989127.9695923,
+    "seen": 1797453362.5908837,
+    "ast_hash": "d2c1855c5083bd05d6dd360afde33163",
+    "semantic_hash": ""
+  },
+  "assets/resized/DalLegsModel.png": {
+    "mtime": 1795989127.9717417,
+    "seen": 1797453362.5908854,
+    "ast_hash": "6f2deee7ad2ccab7bcc8bf21880bd9e5",
+    "semantic_hash": ""
+  },
+  "assets/resized/Opening Mechanism.png": {
+    "mtime": 1795989127.9717417,
+    "seen": 1797453362.590887,
+    "ast_hash": "a6817814bae376b8a1583284a9e5665f",
+    "semantic_hash": ""
+  },
+  "assets/resized/Origami.png": {
+    "mtime": 1795989127.9717417,
+    "seen": 1797453362.5908892,
+    "ast_hash": "e60bcf6f3d0dffef7a708896b9ad3906",
+    "semantic_hash": ""
+  },
+  "assets/resized/Self Picture.jpg": {
+    "mtime": 1795989127.9717417,
+    "seen": 1797453362.5908914,
+    "ast_hash": "9fd0003a6b20d8207d1ab8d209514bcd",
+    "semantic_hash": ""
+  },
+  "assets/resized/Solar.png": {
+    "mtime": 1795989127.9757416,
+    "seen": 1797453362.5908935,
+    "ast_hash": "f6d669de5e5bd037aa7a92a49722b378",
+    "semantic_hash": ""
+  },
+  "assets/resized/VEXflag.jpg": {
+    "mtime": 1795989127.9757416,
+    "seen": 1797453362.5908954,
+    "ast_hash": "eb01dd4e9f53364e2a87214e6fe47fd9",
+    "semantic_hash": ""
+  },
+  "assets/resized/VEXgroup.jpg": {
+    "mtime": 1795989127.9757416,
+    "seen": 1797453362.5908973,
+    "ast_hash": "9afcc4a4cded3ec2d94a6e1e9d80843f",
+    "semantic_hash": ""
+  },
+  "assets/resized/VEXrobot.jpg": {
+    "mtime": 1795989127.9757416,
+    "seen": 1797453362.5908992,
+    "ast_hash": "d5286881b3cbb159ebd333a081faf98f",
+    "semantic_hash": ""
+  },
+  "assets/resized/VEXvenue.jpg": {
+    "mtime": 1795989127.9757416,
+    "seen": 1797453362.590901,
+    "ast_hash": "286b8db453ba1e54a5c5c74f99302f7e",
+    "semantic_hash": ""
+  },
+  "assets/resized/WUXIgroup.jpg": {
+    "mtime": 1795989127.9797416,
+    "seen": 1797453362.590903,
+    "ast_hash": "f913160e29b2d677eb7fb3865ab36113",
+    "semantic_hash": ""
+  },
+  "assets/resized/WUXIinterview.jpg": {
+    "mtime": 1795989127.9797416,
+    "seen": 1797453362.5909045,
+    "ast_hash": "bd03cd83f5cf95bdfedf3e1c6f177c7a",
+    "semantic_hash": ""
+  },
+  "assets/resized/Web interface.png": {
+    "mtime": 1795989127.9797416,
+    "seen": 1797453362.5909064,
+    "ast_hash": "25a0b15093dd6bd448c8e30883f85e4b",
+    "semantic_hash": ""
+  },
+  "assets/resized/excel.png": {
+    "mtime": 1795989127.9797416,
+    "seen": 1797453362.5909078,
+    "ast_hash": "cfbf9e68f7c5076bc60b094a940fcbd1",
+    "semantic_hash": ""
+  },
+  "assets/resized/explodesolar.png": {
+    "mtime": 1795989127.9797416,
+    "seen": 1797453362.5909097,
+    "ast_hash": "dc3de249609274b25331ced854a59e90",
+    "semantic_hash": ""
+  },
+  "assets/resized/lite3/dashboard-compare-runs.png": {
+    "mtime": 1795989127.9837415,
+    "seen": 1797453362.5909116,
+    "ast_hash": "85a64745cfd1e7d5911298fe4ab588f2",
+    "semantic_hash": ""
+  },
+  "assets/resized/lite3/dashboard-exploration-run.png": {
+    "mtime": 1795989127.9837415,
+    "seen": 1797453362.5909135,
+    "ast_hash": "82a7bb26b5c1a445c6fcbd3d8c143f51",
+    "semantic_hash": ""
+  },
+  "assets/resized/lite3/dashboard-overheating-run.png": {
+    "mtime": 1795989127.9877415,
+    "seen": 1797453362.5909154,
+    "ast_hash": "3bdad2e39e8e588a1e8f623c50f1e31e",
+    "semantic_hash": ""
+  },
+  "assets/resized/pdfbot/pdfbot-retrieval.png": {
+    "mtime": 1795989127.9877415,
+    "seen": 1797453362.590917,
+    "ast_hash": "d91409914518136cd26c56524dbfe7b2",
+    "semantic_hash": ""
+  },
+  "assets/resized/showcase.jpg": {
+    "mtime": 1795989127.9877415,
+    "seen": 1797453362.590919,
+    "ast_hash": "bc2f1d55241dc9d19a48f309d5ff61ca",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/3dbooth.jpg": {
+    "mtime": 1795989127.9877415,
+    "seen": 1797453362.5909207,
+    "ast_hash": "439d4c816164279d15493ce2da82f045",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/ACDCconverter.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909226,
+    "ast_hash": "869ef8bc3ba233154c4ce1b7feee78ae",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Antenna.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590926,
+    "ast_hash": "2e6fa30fc48459a0e1d61ab3a4b2963b",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Antennameasure.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590928,
+    "ast_hash": "5554d5463f775d1dcf82e1775652a676",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/C++.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.59093,
+    "ast_hash": "cc0f5310be2ddf5765b3f0dbf6f1e433",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/CGUcampus.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909314,
+    "ast_hash": "a1f43d030392ea137b8f3b5b2c726297",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/CST.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909336,
+    "ast_hash": "861c9418663f5ae7586bb671ed0d0032",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Circuitmng.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909352,
+    "ast_hash": "e04ab17fb63a5d2c660a07f9bbe31290",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Circularpolarisation.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909371,
+    "ast_hash": "ad63fcb7fb48b8387b8fb1090779232e",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Circularpolarisation2.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909388,
+    "ast_hash": "6f582b0c494c9dc6edbc79023bdb24f5",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/DalLegsArm.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590941,
+    "ast_hash": "02236f4f9cf5318bfeba113786f7ac80",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/DalLegsBody.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909426,
+    "ast_hash": "e18d82c776b0e2e35e5ed5ad5546d57d",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/DalLegsBrush.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909445,
+    "ast_hash": "03cff295ede8a72ce869a6541c966446",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/DalLegsModel.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590946,
+    "ast_hash": "cf760cc87b5bb4f575cb09af4553d2a7",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Matlab.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590948,
+    "ast_hash": "312caf2fecd95c7cb669dcaf36f0e642",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Opening Mechanism.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909495,
+    "ast_hash": "d5a208d4c419a086f8c0ff6d1368a63e",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Origami.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909514,
+    "ast_hash": "05c5903e0fbce7964d5400f1c94f3bd2",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Self Picture.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590953,
+    "ast_hash": "7bf1ad26715b65ca86810c303c4340fc",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Solar.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590955,
+    "ast_hash": "89050aca2c667a174ba3ef96a796dbec",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/VEXflag.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909564,
+    "ast_hash": "8fbb167fd36aaa42d3d34d2dcb79a7e1",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/VEXgroup.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909579,
+    "ast_hash": "7ae5e8c7be1494ad59d409bc5364e611",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/VEXrobot.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909595,
+    "ast_hash": "5a3deee304b7686f812ed51a4ffcbfb7",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/VEXvenue.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909612,
+    "ast_hash": "fa95f032876b0df420e86d64fa3f9507",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/VSC.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909626,
+    "ast_hash": "8c69eca2466203879dd99de7f2a06d95",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/WUXIgroup.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909646,
+    "ast_hash": "11bc1cd8c5290f790c23e939c56be90b",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/WUXIinterview.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590966,
+    "ast_hash": "a364cee06a5ac0bd953b1fe19b6c7c68",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/WUXIpresentation.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590968,
+    "ast_hash": "0b29ac6c64ff0535be745d9938ea2c94",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/Web interface.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909696,
+    "ast_hash": "949d6a3adefe72b481e9091d3c9af042",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/arduino.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909717,
+    "ast_hash": "82af328f4664278fc3ad22a062d65fc1",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/excel.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909736,
+    "ast_hash": "4d166f007d52de1e74b01b4bb986b807",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/explodesolar.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909755,
+    "ast_hash": "5d5b64848783a4863028cce874e0bcdd",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/fusion.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.590978,
+    "ast_hash": "b7761ceb95de3794ee2c2b44d658436c",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/htmlcssjs.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909798,
+    "ast_hash": "f004c272c22c1e941214bfa4f05ae656",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/lite3/dashboard-compare-runs.jpg": {
+    "mtime": 1795989127.9936109,
+    "seen": 1797453362.5909817,
+    "ast_hash": "315ab46072999c26fa846d869b5eb1ea",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/lite3/dashboard-exploration-run.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.5909834,
+    "ast_hash": "0b0434915fcdbc609c31bff1e6b5069b",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/lite3/dashboard-live-view-simulator.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.5909853,
+    "ast_hash": "bdc73d83df8d5a3d9f40b87a97984322",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/lite3/dashboard-overheating-run.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.590987,
+    "ast_hash": "19ddd35b8dc0750f0e463edc8a97df1a",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/lite3/dashboard-thermal-closeup.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.5909889,
+    "ast_hash": "a0ae2316d43642745c3f74be0372cc9c",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/marlin.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.5909905,
+    "ast_hash": "da3202423c54b017dc1a563b4bdde711",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/pdfbot/pdfbot-retrieval.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.5909925,
+    "ast_hash": "03a7c0b853a6fb9698828aa41fbeb3c3",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/python.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.590994,
+    "ast_hash": "30009f3d862a6857732274c9538a6955",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/pytorch.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.5909958,
+    "ast_hash": "94f12d080ef17d9fce31ac5881f18dff",
+    "semantic_hash": ""
+  },
+  "assets/resized/thumbs/showcase.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.5909977,
+    "ast_hash": "f86838c50d0bbf899822a530022ed615",
+    "semantic_hash": ""
+  },
+  "assets/showcase.jpg": {
+    "mtime": 1795989127.9959922,
+    "seen": 1797453362.5909996,
+    "ast_hash": "b390e054f680b8b78301712beabb0c5e",
+    "semantic_hash": ""
   }
 }
