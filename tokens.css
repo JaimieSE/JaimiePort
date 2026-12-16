@@ -13,7 +13,7 @@
   --color-ink: oklch(96.5% 0.002 265); --color-ink-2: oklch(82% 0.004 265); --color-muted: oklch(68% 0.005 265);
   --color-rule: oklch(96.5% 0.002 265 / 0.55); --color-rule-2: oklch(96.5% 0.002 265 / 0.16);
   --color-accent: oklch(88% 0.006 265); --color-accent-ink: oklch(14.5% 0.004 265); --color-focus: oklch(96.5% 0.002 265);
-  --font-display: "Archivo", ui-sans-serif, sans-serif; --font-body: "Archivo", ui-sans-serif, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Archivo", ui-sans-serif, sans-serif; --font-body: "Archivo", ui-sans-serif, sans-serif; --font-outlier: "Archivo", ui-sans-serif, sans-serif;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 2px; --shadow-card: none;
   --tracking-display: -0.032em; --display-weight: 600;
 }
