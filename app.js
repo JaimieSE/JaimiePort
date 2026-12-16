@@ -436,10 +436,8 @@ document.getElementById("contact").innerHTML = `
     <div class="close-grid">
       <div class="stack close-copy">
         <h2 id="contact-title">${esc(page.contactHeading || "Contact")}</h2>
-        <p class="lead">${esc(p.summary)}</p>
-        ${page.lookingFor ? `<p class="body-text">${esc(page.lookingFor)}</p>` : ""}
+        ${page.lookingFor ? `<p class="lead">${esc(page.lookingFor)}</p>` : ""}
         ${(page.roles || []).length ? `<p class="roles"><span class="label">Roles I’m looking for</span> ${page.roles.map(esc).join(", ")}</p>` : ""}
-        ${page.contactText ? `<p class="body-text">${esc(page.contactText)}</p>` : ""}
         <ul class="contact-links">${contactKeys
           .filter((k) => p.contact[k])
           .map((k) => {
