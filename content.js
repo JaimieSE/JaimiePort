@@ -685,6 +685,7 @@ portfolio.page = {
     "Graduating May 2027 and looking for full-time roles in robotics, automation and product engineering. Open to working abroad or remotely.",
   roles: ["Automation Engineer", "Robotics Engineer", "FDM Enthusiast"],
   photo: "assets/Self Picture.jpg",
+  avatar: "assets/avatar.jpg",
   badge: "Engineering, robotics and embedded systems",
   skillCategoryNotes: {
     "Web & Data": "I build these with help from AI coding tools, which I also use to learn what I don't know yet.",
