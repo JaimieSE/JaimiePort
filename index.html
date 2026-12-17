@@ -41,138 +41,93 @@
       </div>
     </div>
   </div>
-  <figure class="container hero-machine">
-          <div class="machine is-loaded" data-slot="hero" data-kind="product" data-alt="Main DalLegs Robot Model"><img src="assets/resized/DalLegsModel.png" alt="Main DalLegs Robot Model" width="1200" height="675" fetchpriority="high"></div>
-          <figcaption class="caption">DalLegs: the complete assembled robot with its cleaning mechanism.</figcaption>
-        </figure>
   <div class="container"><dl class="specs"><div><dt>Degree</dt><dd>B.Eng, Engineering Product Development, SUTD</dd></div><div><dt>Focus</dt><dd>Robotics, with a Minor in AI</dd></div><div><dt>Study</dt><dd>Sep 2023 to May 2027</dd></div><div><dt>Available</dt><dd>Full-time, from May 2027</dd></div></dl></div><!--/prerender:top--></section>
 
-    <div id="projects" class="work"><!--prerender:projects--><section class="stage stage--autonomy" aria-labelledby="stage-1-0">
-      <div class="container">
-        
-    <div class="stage-head">
-      <h2 id="stage-1-0"><span class="stage-no">1.0</span> Make it think</h2>
-      <p class="lead">Lite3 Autonomous Rescue Robot. SUTD Legged Robot Challenge 2026, Intelligent Robotics, Group 8</p>
-    </div>
-        <figure class="frame showcase">
-                <button type="button" class="photo photo--screen is-loaded" data-slot="screen" data-kind="product" data-alt="The Lite3 monitoring dashboard, live view" data-gallery="stage-lite3" data-index="0" aria-label="Enlarge: Monitoring dashboard, live view (shown in simulator mode): SLAM map, robot pose, navigation state and diagnostics."><img src="assets/lite3/dashboard-live-view-simulator.png" alt="Monitoring dashboard, live view (shown in simulator mode): SLAM map, robot pose, navigation state and diagnostics." width="1512" height="945" loading="lazy"></button>
-                <figcaption class="caption">Monitoring dashboard, live view (shown in simulator mode): SLAM map, robot pose, navigation state and diagnostics. <button type="button" class="link-btn nowrap" data-gallery="stage-lite3" data-index="1">See the three recorded runs</button></figcaption>
-              </figure>
-        <div class="split split--5-7 autonomy-facts">
-          <div class="stack">
-            <p class="body-text">A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.</p>
-            <p class="role"><strong>My role.</strong> Set up the robot’s navigation and mapping, and wrote the logic that ties them together.</p>
-            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="lite3" aria-haspopup="dialog">Read the case study</button></div>
-          </div>
-          <div class="stack">
-            <table class="register" aria-label="Lite3 results"><tbody><tr><th scope="row">Best ground score</th><td class="num">55 / 100</td></tr><tr><th scope="row">Teleoperated moves in the scoring run</th><td class="num">0</td></tr><tr><th scope="row">Walked autonomously in one 34-minute practice run</th><td class="num">163.5 m</td></tr><tr><th scope="row">NUC peak temperature in practice</th><td class="num">100 °C</td></tr></tbody></table>
-            <table class="register register--modules" aria-label="Lite3 code on GitHub"><thead><tr><th scope="col">Module, code on GitHub</th><th scope="col">Built with</th></tr></thead><tbody><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Autonomous-Navigation" target="_blank" rel="noopener">Autonomous Navigation<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>Nav2, FAST-LIO</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3_Monitoring_Dashboard" target="_blank" rel="noopener">Monitoring Dashboard<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>Next.js, FastAPI</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Scene-Understanding" target="_blank" rel="noopener">Scene Understanding<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>YOLO, QR, VLM</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Live-Mission" target="_blank" rel="noopener">Live Mission<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>RGB-D, SQLite</td></tr><tr><th scope="row"><a href="https://github.com/JaimieSE/Lite3-Rescue-Mission" target="_blank" rel="noopener">Rescue Mission<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></th><td>ROS 2 node</td></tr></tbody></table>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="stage stage--firmware" aria-labelledby="stage-2-0">
-      <div class="container">
-        
-    <div class="stage-head">
-      <h2 id="stage-2-0"><span class="stage-no">2.0</span> Program it</h2>
-      <p class="lead">DalLegs. SUTD Engineering Design Innovation, 30.007</p>
-    </div>
-        <div class="split split--7-5">
-          <figure class="frame">
-                  <div class="photo photo--wide is-loaded" data-slot="firmware" data-alt="DalLegs on a vertical test surface"><img src="assets/resized/showcase.jpg" alt="Live Demonstration" width="1200" height="900" loading="lazy"></div>
-                  <figcaption class="caption">Live Demonstration. The robot in action during testing on vertical surfaces</figcaption>
-                </figure>
-          <div class="stack">
-            <p class="body-text">DalLegs is a wall-cleaning robot for hard-to-reach areas of HDB flats. Instead of a conventional gondola, it hangs from two ropes driven by winches and moves across the vertical surface using G-code navigation, while a camera and AI model judge how dirty each area is.</p>
-            <table class="register" aria-label="DalLegs figures"><tbody><tr><th scope="row">Calculated maximum cable tension</th><td class="num">~1,300 N</td></tr><tr><th scope="row">Calculated winch torque requirement</th><td class="num">26 Nm</td></tr><tr><th scope="row">Estimated DalLegs system cost</th><td class="num">SGD 270 to 810</td></tr><tr><th scope="row">Validation accuracy (7 of 11 samples)</th><td class="num">63.6%</td></tr><tr><th scope="row">mAP@50 (mean Average Precision at 50% IoU)</th><td class="num">0.511</td></tr></tbody></table>
-            <p class="role"><strong>My role.</strong> Owned firmware and electrical integration across the robotic system.</p>
-            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="dallegs" aria-haspopup="dialog">Read the case study</button></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="stage stage--power stage--minor" aria-labelledby="stage-3-0">
-      <div class="container">
-        
-    <div class="stage-head">
-      <h2 id="stage-3-0"><span class="stage-no">3.0</span> Wire it together</h2>
-      <p class="lead">Induction Motor Speed Control. Advanced Power Systems and Experiments, Chang Gung University, Taiwan, 2026</p>
-    </div>
-        <div class="split split--8-4">
-          <div class="stack">
-            <p class="body-text">A hand-built inverter board that lets a Raspberry Pi control the speed of a single-phase induction motor, by varying the supply frequency and voltage together (V/f control).</p>
-            <div class="sheet-grid"><figure class="dim-figure power-dim">
-        <p class="dim-value">V = 2f − 10</p>
-        <div class="dim" aria-hidden="true"></div>
-        <div class="dim-ends"><span class="num">10 Hz, 10 V</span><span class="num">60 Hz, 110 V</span></div>
-        <figcaption>Voltage scales with frequency across the speed range</figcaption>
-      </figure></div>
-            <table class="register" aria-label="Induction Motor Speed Control figures"><tbody><tr><th scope="row">Dead time between switches</th><td class="num">5%</td></tr><tr><th scope="row">Built and written up alone</th><td class="num">Solo</td></tr></tbody></table>
-            <p class="role"><strong>My role.</strong> Soldered the complete board myself: input fuse and filter, rectifier, DC bus capacitor, transistor stage on heatsinks, and gate-driver chips.</p>
-            <div class="actions"><button type="button" class="btn btn--quiet" data-open-case="motor-drive" aria-haspopup="dialog">Read the case study</button></div>
-          </div>
-          <figure class="frame">
-                  <div class="photo photo--portrait" data-slot="power" data-alt="The motor-drive board, square-on"><img src="assets/resized/ACDCconverter.jpg" alt="My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right)." width="755" height="1200" loading="lazy"></div>
-                  <figcaption class="caption">My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right).</figcaption>
-                </figure>
-        </div>
-      </div>
-    </section>
-  <section class="index-section ground-light" aria-labelledby="index-title">
+    <div id="projects" class="work"><!--prerender:projects--><section class="work-section" aria-labelledby="index-title">
     <div class="container">
       <div class="head-split">
-        <h2 id="index-title">All six projects</h2>
+        <h2 id="index-title">Selected work</h2>
         <p class="lead">From classroom to real world application.</p>
       </div>
-      <div class="table-wrap">
-        <table class="index">
-          <thead><tr><th scope="col"><span class="visually-hidden">Picture</span></th><th scope="col">Project</th><th scope="col">Course or partner</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Links</span></th></tr></thead>
-          <tbody>
-    <tr class="is-lead">
-      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-lite3" data-alt="Lite3 Autonomous Rescue Robot"><img src="assets/lite3/dashboard-live-view-simulator.png" alt="" width="1512" height="945" loading="lazy" decoding="async"></div></td>
-      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.</span><span class="index-figs"><span><span class="num">55 / 100</span> best ground score</span><span><span class="num">0</span> teleoperated moves</span><span><span class="num">100 °C</span> nuc peak temp we worked around</span></span></th>
-      <td class="index-meta">SUTD Legged Robot Challenge 2026, Intelligent Robotics, Group 8</td>
-      <td class="index-status">Competed, Nov 2026</td>
-      <td class="index-more"></td>
-    </tr>
-    <tr>
-      <td class="index-thumb"><div class="photo photo--thumb is-loaded" data-slot="index-dallegs" data-alt="DalLegs"><img src="assets/resized/DalLegsModel.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></div></td>
-      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="dallegs" aria-haspopup="dialog">DalLegs<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A wall cleaning robot to automate the cleaning process in hard-to-reach areas of HDB flats.</span><span class="index-figs"><span><span class="num">26 Nm</span> winch torque</span><span><span class="num">63.6%</span> ai validation accuracy</span><span><span class="num">0.511</span> map@50</span></span></th>
-      <td class="index-meta">SUTD Engineering Design Innovation, 30.007</td>
-      <td class="index-status">Showcased</td>
-      <td class="index-more"></td>
-    </tr>
-    <tr>
-      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-thehive" data-alt="The Hive"><img src="assets/resized/Solar.png" alt="" width="1200" height="675" loading="lazy" decoding="async"></div></td>
-      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="thehive" aria-haspopup="dialog">The Hive<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A prototype of a self deploying solar farm using swarm system to provide energy to remote areas.</span><span class="index-figs"><span><span class="num">1 month</span> proof-of-concept sprint</span><span><span class="num">5</span> team members</span><span><span class="num">ST Eng.</span> stakeholder showcase</span></span></th>
-      <td class="index-meta">SUTD 3D Project, with ST Engineering</td>
-      <td class="index-status">Pitched</td>
-      <td class="index-more"></td>
-    </tr>
-    <tr>
-      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-colonoscopy-antenna" data-alt="Colonoscopy Antenna Design"><img src="assets/Antenna.png" alt="" width="1280" height="960" loading="lazy" decoding="async"></div></td>
-      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="colonoscopy-antenna" aria-haspopup="dialog">Colonoscopy Antenna Design<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A miniaturised double helical antenna designed to fit within a swallowable pill for colonoscopy applications.</span><span class="index-figs"><span><span class="num">907.57 MHz</span> measured marker</span><span><span class="num">−10.05 dB</span> measured s11</span><span><span class="num">1.15 dBi</span> simulated gain</span></span></th>
-      <td class="index-meta">Electromagnetism &amp; Applications</td>
-      <td class="index-status">Measured</td>
-      <td class="index-more"></td>
-    </tr>
-    <tr>
-      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-motor-drive" data-alt="Induction Motor Speed Control"><img src="assets/resized/ACDCconverter.jpg" alt="" width="755" height="1200" loading="lazy" decoding="async"></div></td>
-      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">A hand-built inverter board that lets a Raspberry Pi control the speed of a single-phase induction motor, by varying the supply frequency and voltage together (V/f control).</span><span class="index-figs"><span><span class="num">10 to 60 Hz</span> speed control range</span><span><span class="num">5%</span> dead time between switches</span><span><span class="num">Solo</span> built and written up alone</span></span></th>
-      <td class="index-meta">Advanced Power Systems and Experiments, Chang Gung University, Taiwan, 2026</td>
-      <td class="index-status">Built</td>
-      <td class="index-more"></td>
-    </tr>
-    <tr>
-      <td class="index-thumb"><div class="photo photo--thumb" data-slot="index-pdfbot" data-alt="PDFbot"><img src="assets/resized/pdfbot/pdfbot-retrieval.png" alt="" width="1200" height="892" loading="lazy" decoding="async"></div></td>
-      <th scope="row"><span class="index-name"><button type="button" class="row-link" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot<span class="visually-hidden">: open the case study</span></button></span><span class="index-desc">Ask questions about your PDFs in the browser. It finds the passages that best match your question and has Google Gemini answer from those passages only, citing each source file.</span></th>
-      <td class="index-meta">Personal project</td>
-      <td class="index-status">Side build</td>
-      <td class="index-more"><a href="https://github.com/JaimieSE/PDFbot" target="_blank" rel="noopener" aria-label="PDFbot code on GitHub, opens in new tab">Code</a></td>
-    </tr></tbody>
-        </table>
+      <ul class="work-grid">
+    <li class="tile tile--lead">
+      <button type="button" class="tile-media" data-open-case="lite3" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
+        <span class="photo is-loaded" data-slot="tile-lite3" data-alt="Monitoring dashboard, live view (shown in simulator mode): SLAM map, robot pose, navigation state and diagnostics."><img src="assets/lite3/dashboard-live-view-simulator.png" alt="Monitoring dashboard, live view (shown in simulator mode): SLAM map, robot pose, navigation state and diagnostics." width="1512" height="945" loading="lazy" decoding="async"></span>
+      </button>
+      <div class="tile-body">
+        <h3><button type="button" class="row-link" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot<span class="visually-hidden">: open the case study</span></button></h3>
+        <p class="tile-meta"><span>Competed, Nov 2026</span><span>SUTD Legged Robot Challenge 2026, Intelligent Robotics, Group 8</span></p>
+        <p class="tile-desc">A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.</p>
+        <dl class="tile-figs"><div><dt>Best ground score</dt><dd class="num">55 / 100</dd></div><div><dt>Teleoperated moves</dt><dd class="num">0</dd></div><div><dt>NUC peak temp we worked around</dt><dd class="num">100 °C</dd></div></dl>
+        <p class="tile-code"><span class="label">Code on GitHub</span> <a href="https://github.com/JaimieSE/Lite3-Autonomous-Navigation" target="_blank" rel="noopener">Autonomous Navigation<span class="visually-hidden"> GitHub repository, opens in new tab</span></a>, <a href="https://github.com/JaimieSE/Lite3_Monitoring_Dashboard" target="_blank" rel="noopener">Monitoring Dashboard<span class="visually-hidden"> GitHub repository, opens in new tab</span></a>, <a href="https://github.com/JaimieSE/Lite3-Scene-Understanding" target="_blank" rel="noopener">Scene Understanding<span class="visually-hidden"> GitHub repository, opens in new tab</span></a>, <a href="https://github.com/JaimieSE/Lite3-Live-Mission" target="_blank" rel="noopener">Live Mission<span class="visually-hidden"> GitHub repository, opens in new tab</span></a>, <a href="https://github.com/JaimieSE/Lite3-Rescue-Mission" target="_blank" rel="noopener">Rescue Mission<span class="visually-hidden"> GitHub repository, opens in new tab</span></a></p>
+        
       </div>
+    </li>
+    <li class="tile tile--lead">
+      <button type="button" class="tile-media tile-media--render" data-open-case="dallegs" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
+        <span class="photo is-loaded" data-slot="tile-dallegs" data-alt="Main DalLegs Robot Model"><img src="assets/resized/DalLegsModel.png" alt="Main DalLegs Robot Model" width="1200" height="675" loading="lazy" decoding="async"></span>
+      </button>
+      <div class="tile-body">
+        <h3><button type="button" class="row-link" data-open-case="dallegs" aria-haspopup="dialog">DalLegs<span class="visually-hidden">: open the case study</span></button></h3>
+        <p class="tile-meta"><span>Showcased</span><span>SUTD Engineering Design Innovation, 30.007</span></p>
+        <p class="tile-desc">A wall cleaning robot to automate the cleaning process in hard-to-reach areas of HDB flats.</p>
+        <dl class="tile-figs"><div><dt>Winch torque</dt><dd class="num">26 Nm</dd></div><div><dt>AI validation accuracy</dt><dd class="num">63.6%</dd></div><div><dt>mAP@50</dt><dd class="num">0.511</dd></div></dl>
+        
+        
+      </div>
+    </li>
+    <li class="tile">
+      <button type="button" class="tile-media tile-media--render" data-open-case="thehive" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
+        <span class="photo is-loaded" data-slot="tile-thehive" data-alt="Solar Array Configuration"><img src="assets/resized/Solar.png" alt="Solar Array Configuration" width="1200" height="675" loading="lazy" decoding="async"></span>
+      </button>
+      <div class="tile-body">
+        <h3><button type="button" class="row-link" data-open-case="thehive" aria-haspopup="dialog">The Hive<span class="visually-hidden">: open the case study</span></button></h3>
+        <p class="tile-meta"><span>Pitched</span><span>SUTD 3D Project, with ST Engineering</span></p>
+        <p class="tile-desc">A prototype of a self deploying solar farm using swarm system to provide energy to remote areas.</p>
+        
+        
+        
+      </div>
+    </li>
+    <li class="tile">
+      <button type="button" class="tile-media" data-open-case="colonoscopy-antenna" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
+        <span class="photo is-loaded" data-slot="tile-colonoscopy-antenna" data-alt="CST model of the miniaturised antenna geometry."><img src="assets/Antenna.png" alt="CST model of the miniaturised antenna geometry." width="1280" height="960" loading="lazy" decoding="async"></span>
+      </button>
+      <div class="tile-body">
+        <h3><button type="button" class="row-link" data-open-case="colonoscopy-antenna" aria-haspopup="dialog">Colonoscopy Antenna Design<span class="visually-hidden">: open the case study</span></button></h3>
+        <p class="tile-meta"><span>Measured</span><span>Electromagnetism &amp; Applications</span></p>
+        <p class="tile-desc">A miniaturised double helical antenna designed to fit within a swallowable pill for colonoscopy applications.</p>
+        
+        
+        
+      </div>
+    </li>
+    <li class="tile">
+      <button type="button" class="tile-media" data-open-case="motor-drive" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
+        <span class="photo is-loaded" data-slot="tile-motor-drive" data-alt="My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right)."><img src="assets/resized/ACDCconverter.jpg" alt="My hand-soldered inverter board: input fuse and filter coil (bottom left), rectifier and DC bus capacitor, four switching transistors on heatsinks, and gate-driver chips on adapter boards (right)." width="755" height="1200" loading="lazy" decoding="async"></span>
+      </button>
+      <div class="tile-body">
+        <h3><button type="button" class="row-link" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control<span class="visually-hidden">: open the case study</span></button></h3>
+        <p class="tile-meta"><span>Built</span><span>Advanced Power Systems and Experiments, Chang Gung University, Taiwan, 2026</span></p>
+        <p class="tile-desc">A hand-built inverter board that lets a Raspberry Pi control the speed of a single-phase induction motor, by varying the supply frequency and voltage together (V/f control).</p>
+        
+        
+        
+      </div>
+    </li>
+    <li class="tile">
+      <button type="button" class="tile-media" data-open-case="pdfbot" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
+        <span class="photo is-loaded" data-slot="tile-pdfbot" data-alt="PDFbot answering from a sample PDF of study notes: the four best-matching passages with their match scores. This run had no Gemini key, so it shows the retrieved passages without a written answer."><img src="assets/resized/pdfbot/pdfbot-retrieval.png" alt="PDFbot answering from a sample PDF of study notes: the four best-matching passages with their match scores. This run had no Gemini key, so it shows the retrieved passages without a written answer." width="1200" height="892" loading="lazy" decoding="async"></span>
+      </button>
+      <div class="tile-body">
+        <h3><button type="button" class="row-link" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot<span class="visually-hidden">: open the case study</span></button></h3>
+        <p class="tile-meta"><span>Side build</span><span>Personal project</span></p>
+        <p class="tile-desc">Ask questions about your PDFs in the browser. It finds the passages that best match your question and has Google Gemini answer from those passages only, citing each source file.</p>
+        
+        
+        <p class="tile-code"><a href="https://github.com/JaimieSE/PDFbot" target="_blank" rel="noopener">Code on GitHub<span class="visually-hidden"> PDFbot code on GitHub, opens in new tab</span></a></p>
+      </div>
+    </li></ul>
     </div>
   </section><!--/prerender:projects--></div>
 
@@ -187,90 +142,54 @@
       <div class="log-main">
         <h3>Lite3 Autonomous Rescue Robot</h3>
         <p class="log-where">SUTD Legged Robot Challenge 2026, Intelligent Robotics, Group 8</p>
-        <p class="body-text">A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.</p>
-        
-        
+        <details class="more"><summary>Details</summary><div class="more-body"><p class="body-text">A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.</p></div></details>
       </div>
-      <div class="log-side">
-        
-        
-        <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Read the case study</button>
-      </div>
+      <div class="log-side"><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Read the case study</button></div>
     </li>
     <li class="log-row">
       <p class="log-when num">Feb 2026 to Jul 2026</p>
       <div class="log-main">
         <h3>International academic exchange</h3>
         <p class="log-where">Chang Gung University, Taiwan</p>
-        
-        <ul class="ticks"><li>Advanced Power Systems and Experiments: built a microcontroller-controlled inverter to drive an induction motor (see Projects)</li><li>Introduction to Medical Electronics</li><li>Machine Learning: researched and compared YOLO object-detection models (YOLOv7, YOLOv8 and YOLO26)</li><li>Economics (II)</li></ul>
-        
+        <details class="more"><summary>Details</summary><div class="more-body"><ul class="ticks"><li>Advanced Power Systems and Experiments: built a microcontroller-controlled inverter to drive an induction motor (see Projects)</li><li>Introduction to Medical Electronics</li><li>Machine Learning: researched and compared YOLO object-detection models (YOLOv7, YOLOv8 and YOLO26)</li><li>Economics (II)</li></ul><ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g0" data-index="0" aria-label="View photo: Chang Gung University campus"><span class="photo photo--thumb" data-slot="g0-0" data-alt="Chang Gung University campus"><img src="assets/resized/thumbs/CGUcampus.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g0" data-index="1" aria-label="View photo: Motor-drive inverter board I built for Advanced Power Systems"><span class="photo photo--thumb" data-slot="g0-1" data-alt="Motor-drive inverter board I built for Advanced Power Systems"><img src="assets/resized/thumbs/ACDCconverter.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul></div></details>
       </div>
-      <div class="log-side">
-        
-        <ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g0" data-index="0" aria-label="View photo: Chang Gung University campus"><span class="photo photo--thumb" data-slot="g0-0" data-alt="Chang Gung University campus"><img src="assets/resized/thumbs/CGUcampus.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g0" data-index="1" aria-label="View photo: Motor-drive inverter board I built for Advanced Power Systems"><span class="photo photo--thumb" data-slot="g0-1" data-alt="Motor-drive inverter board I built for Advanced Power Systems"><img src="assets/resized/thumbs/ACDCconverter.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul>
-        
-      </div>
+      <div class="log-side"></div>
     </li>
     <li class="log-row">
       <p class="log-when num">Aug 2025 to Jan 2026</p>
       <div class="log-main">
         <h3>Automation Engineer Intern</h3>
         <p class="log-where">Innowave Tech Pte Ltd</p>
-        
-        <ul class="ticks"><li>Modelled a replacement IPC (industrial PC) casing for an outsourced part approaching end of life, iterating on existing designs and drafting the engineering drawings sent to manufacturers.</li><li>Wrote 10+ root cause analyses (RCAs) for system failures, each with proposed fixes.</li><li>Worked with semiconductor stakeholders on requirements for automation systems that improve processes in cleanroom environments.</li></ul>
-        <details class="more"><summary>Day-to-day responsibilities</summary><ul class="ticks"><li>Assisted with system testing.</li><li>Supported troubleshooting of hardware and wiring issues.</li><li>Prepared technical reports and updated project logistics.</li><li>Prepared 3D models and engineering drawings for part manufacturing.</li><li>Liaised with major stakeholders and handled meetings to discuss project progress and requirements.</li><li>Documented root cause analyses for system failures and proposed solutions.</li></ul></details>
+        <details class="more"><summary>Details</summary><div class="more-body"><ul class="ticks"><li>Modelled a replacement IPC (industrial PC) casing for an outsourced part approaching end of life, iterating on existing designs and drafting the engineering drawings sent to manufacturers.</li><li>Wrote 10+ root cause analyses (RCAs) for system failures, each with proposed fixes.</li><li>Worked with semiconductor stakeholders on requirements for automation systems that improve processes in cleanroom environments.</li></ul><p class="label">Day-to-day responsibilities</p><ul class="ticks"><li>Assisted with system testing.</li><li>Supported troubleshooting of hardware and wiring issues.</li><li>Prepared technical reports and updated project logistics.</li><li>Prepared 3D models and engineering drawings for part manufacturing.</li><li>Liaised with major stakeholders and handled meetings to discuss project progress and requirements.</li><li>Documented root cause analyses for system failures and proposed solutions.</li></ul><p class="log-tools"><span class="label">Tools</span> Fusion 360, Excel, Word, PowerPoint</p></div></details>
       </div>
-      <div class="log-side">
-        <p class="log-tools"><span class="label">Tools</span> Fusion 360, Excel, Word, PowerPoint</p>
-        
-        
-      </div>
+      <div class="log-side"></div>
     </li>
     <li class="log-row">
       <p class="log-when num">December 2024</p>
       <div class="log-main">
         <h3>Asia Pacific VEX Robotics Competition</h3>
         <p class="log-where">VEXU Robotics Competition, Wuxi, China</p>
-        
-        <ul class="ticks"><li>3D printed broken parts on site for replacements</li><li>Managed part logistics</li></ul>
-        
+        <details class="more"><summary>Details</summary><div class="more-body"><ul class="ticks"><li>3D printed broken parts on site for replacements</li><li>Managed part logistics</li></ul><ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="0" aria-label="View photo: SUTD delegation at the VEX Robotics Asia Open"><span class="photo photo--thumb" data-slot="g1-0" data-alt="SUTD delegation at the VEX Robotics Asia Open"><img src="assets/resized/thumbs/VEXgroup.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="1" aria-label="View photo: Wuxi competition venue"><span class="photo photo--thumb" data-slot="g1-1" data-alt="Wuxi competition venue"><img src="assets/resized/thumbs/VEXvenue.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="2" aria-label="View photo: Competition robot after on-site maintenance"><span class="photo photo--thumb" data-slot="g1-2" data-alt="Competition robot after on-site maintenance"><img src="assets/resized/thumbs/VEXrobot.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="3" aria-label="View photo: International delegation ceremony"><span class="photo photo--thumb" data-slot="g1-3" data-alt="International delegation ceremony"><img src="assets/resized/thumbs/VEXflag.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul></div></details>
       </div>
-      <div class="log-side">
-        
-        <ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="0" aria-label="View photo: SUTD delegation at the VEX Robotics Asia Open"><span class="photo photo--thumb" data-slot="g1-0" data-alt="SUTD delegation at the VEX Robotics Asia Open"><img src="assets/resized/thumbs/VEXgroup.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="1" aria-label="View photo: Wuxi competition venue"><span class="photo photo--thumb" data-slot="g1-1" data-alt="Wuxi competition venue"><img src="assets/resized/thumbs/VEXvenue.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="2" aria-label="View photo: Competition robot after on-site maintenance"><span class="photo photo--thumb" data-slot="g1-2" data-alt="Competition robot after on-site maintenance"><img src="assets/resized/thumbs/VEXrobot.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g1" data-index="3" aria-label="View photo: International delegation ceremony"><span class="photo photo--thumb" data-slot="g1-3" data-alt="International delegation ceremony"><img src="assets/resized/thumbs/VEXflag.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul>
-        
-      </div>
+      <div class="log-side"></div>
     </li>
     <li class="log-row">
       <p class="log-when num">June 2024 to Dec 2024</p>
       <div class="log-main">
         <h3>3D Print Farm Manager</h3>
         <p class="log-where">VEXU Robotics Team, SOAR (SUTD Organisation of Autonomous Robotics)</p>
-        
-        <ul class="ticks"><li>Maintained the team’s 3D printers and kept the farm running.</li><li>Optimised prints and print settings.</li><li>Tested filament types and printing parameters for break resistance.</li><li>Troubleshot printer and print failures.</li><li>Prepared 3D models for prototyping and part manufacturing.</li><li>Recycled failed prints with an in-house filament recycler.</li></ul>
-        
+        <details class="more"><summary>Details</summary><div class="more-body"><ul class="ticks"><li>Maintained the team’s 3D printers and kept the farm running.</li><li>Optimised prints and print settings.</li><li>Tested filament types and printing parameters for break resistance.</li><li>Troubleshot printer and print failures.</li><li>Prepared 3D models for prototyping and part manufacturing.</li><li>Recycled failed prints with an in-house filament recycler.</li></ul></div></details>
       </div>
-      <div class="log-side">
-        
-        
-        
-      </div>
+      <div class="log-side"></div>
     </li>
     <li class="log-row">
       <p class="log-when num">June 2024</p>
       <div class="log-main">
         <h3>Cross-curricular exchange</h3>
         <p class="log-where">Shanghai Jiao Tong University (SJTU), Shanghai, China</p>
-        
-        <ul class="ticks"><li>Portable MRI design for the elderly</li><li>Interviewed elderly locals in Shanghai for user evaluation</li><li>Visited private and public elderly care homes to conduct preliminary research</li></ul>
-        
+        <details class="more"><summary>Details</summary><div class="more-body"><ul class="ticks"><li>Portable MRI design for the elderly</li><li>Interviewed elderly locals in Shanghai for user evaluation</li><li>Visited private and public elderly care homes to conduct preliminary research</li></ul><ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="0" aria-label="View photo: Shanghai cross-curricular exchange cohort"><span class="photo photo--thumb" data-slot="g2-0" data-alt="Shanghai cross-curricular exchange cohort"><img src="assets/resized/thumbs/WUXIgroup.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="1" aria-label="View photo: User interviews with elderly-care staff"><span class="photo photo--thumb" data-slot="g2-1" data-alt="User interviews with elderly-care staff"><img src="assets/resized/thumbs/WUXIinterview.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="2" aria-label="View photo: Portable MRI design presentation at SJTU"><span class="photo photo--thumb" data-slot="g2-2" data-alt="Portable MRI design presentation at SJTU"><img src="assets/resized/thumbs/WUXIpresentation.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul></div></details>
       </div>
-      <div class="log-side">
-        
-        <ul class="thumbs"><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="0" aria-label="View photo: Shanghai cross-curricular exchange cohort"><span class="photo photo--thumb" data-slot="g2-0" data-alt="Shanghai cross-curricular exchange cohort"><img src="assets/resized/thumbs/WUXIgroup.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="1" aria-label="View photo: User interviews with elderly-care staff"><span class="photo photo--thumb" data-slot="g2-1" data-alt="User interviews with elderly-care staff"><img src="assets/resized/thumbs/WUXIinterview.jpg" alt="" loading="lazy" decoding="async"></span></button></li><li><button type="button" class="thumb-btn" data-gallery="g2" data-index="2" aria-label="View photo: Portable MRI design presentation at SJTU"><span class="photo photo--thumb" data-slot="g2-2" data-alt="Portable MRI design presentation at SJTU"><img src="assets/resized/thumbs/WUXIpresentation.jpg" alt="" loading="lazy" decoding="async"></span></button></li></ul>
-        
-      </div>
+      <div class="log-side"></div>
     </li></ol>
     <div class="edu">
       <section aria-labelledby="edu-title">

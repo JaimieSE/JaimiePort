@@ -1,26 +1,11 @@
-// Design-only data for the "Blueprint" layout.
+// Design-only data for the layout.
 // Content (words, numbers, links) lives in content.js. This file only decides how
-// that content is arranged: which projects lead the three build stages, short status
-// labels, and section headings that have not moved into content.js yet.
+// that content is arranged: the hero spec row, short status labels per project,
+// and section headings that have not moved into content.js yet.
 // Everything here is keyed by project `id`; app.js falls back gracefully when a key
-// is missing, so new content still renders (in the project index).
+// is missing, so new content still renders (as a small tile in the work grid).
 const design = {
-  // The three stages under the hero, flagship first: Lite3, then DalLegs, then the inverter board.
-  // `project` is a project id from content.js; `title` is the stage heading.
-  stages: [
-    { number: "1.0", title: "Make it think", project: "lite3", kind: "autonomy" },
-    { number: "2.0", title: "Program it", project: "dallegs", kind: "firmware", photo: "assets/showcase.jpg" },
-    { number: "3.0", title: "Wire it together", project: "motor-drive", kind: "power" }
-  ],
-
-  // The V/f relation drawn as a dimension string in stage 3.0 (values from the motor-drive project).
-  powerDimension: { from: "10 Hz, 10 V", to: "60 Hz, 110 V", value: "V = 2f − 10", label: "Voltage scales with frequency across the speed range" },
-
-  // The study period drawn as a dimension string in the hero (from content.js qualifications).
-  heroDimension: { from: "Sep 2023", to: "May 2027", label: "B.Eng, Engineering Product Development, SUTD. Robotics, with a Minor in AI" },
-
-  // The machine shown full width under the hero headline, and the spec row beneath it (from content.js).
-  heroMachine: { project: "dallegs", image: "assets/DalLegsModel.png" },
+  // The spec row under the hero (from content.js).
   heroSpecs: [
     ["Degree", "B.Eng, Engineering Product Development, SUTD"],
     ["Focus", "Robotics, with a Minor in AI"],
@@ -28,7 +13,7 @@ const design = {
     ["Available", "Full-time, from May 2027"]
   ],
 
-  // Short status per project, shown in the project index. Keyed by project id.
+  // Short status per project, shown on its work tile. Keyed by project id.
   projects: {
     lite3: { status: "Competed, Nov 2026" },
     dallegs: { status: "Showcased" },
@@ -38,7 +23,7 @@ const design = {
     pdfbot: { status: "Side build" }
   },
 
-  // Optional per-repository note for the Lite3 module register.
+  // Optional per-repository note for the Lite3 modules (not rendered at the moment).
   repositories: {
     "https://github.com/JaimieSE/Lite3-Autonomous-Navigation": { tech: "Nav2, FAST-LIO" },
     "https://github.com/JaimieSE/Lite3_Monitoring_Dashboard": { tech: "Next.js, FastAPI" },

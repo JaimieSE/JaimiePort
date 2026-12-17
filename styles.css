@@ -1,13 +1,16 @@
-/* Hallmark · shape: Product Line (spec sheets, one machine per stage) · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "a hard-tech product catalogue for one engineer: each machine shown big on black, its spec sheet beneath, the record on steel-grey sheets" · vibe: "black, steel, machined, quiet, exact, product-led"
- * paper: oklch(14.5% 0.004 265) · accent: oklch(69% 0.19 40), international orange, on buttons, the record's top rules and the readout · display: Archivo 600 · body: Archivo · figures: Archivo expanded (115%), tabular · hero: the headline set large and flush left, the DalLegs assembly render full width on black beneath it, then a four-cell spec row · nav: edge-aligned, expanded wordmark · footer: statement on black · imagery: the owner's CAD renders and photographs in true colour (the products carry the only colour), dashboard captures (data-kind product) · signature: the DalLegs render floating on the page's own black, lightened into the ground
+/* Hallmark · shape: Work Grid (the projects as tiles, two flagships large) · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "a hard-tech product catalogue for one engineer: each machine shown big on black, its spec sheet beneath, the record on steel-grey sheets" · vibe: "black, steel, machined, quiet, exact, product-led"
+ * paper: oklch(14.5% 0.004 265) · accent: oklch(69% 0.19 40), international orange, on buttons, the record's top rules and the readout · display: Archivo 600 · body: Archivo · figures: Archivo expanded (115%), tabular · hero: the headline set large and flush left, the portrait beside it, a four-cell spec row; the work grid starts at the fold · nav: edge-aligned, expanded wordmark · footer: statement on black · imagery: the owner's CAD renders and photographs in true colour (the products carry the only colour), dashboard captures (data-kind product) · signature: the work grid, Lite3 and DalLegs large, the DalLegs render floating on the page's own black
  * axes: dark/grotesk-sans/chromatic-orange · posture: monochrome with one signal, the products carry the rest of the colour · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: P, a student portfolio argues little; the page argues one person builds the whole machine, shown as a product line with real figures */
 /* Hallmark · dropped the Blueprint system (Chakra Petch, Prussian blue, cyanotype duotone, dimension ticks, drafting grid) · the owner read it as AI-made and asked for hard-tech graphic design */
 /* Hallmark · dropped the hero study-period dimension string · its facts (B.Eng EPD SUTD, Robotics with a Minor in AI, Sep 2023 to May 2027) now sit in the hero spec row */
-/* Hallmark · waive 79 · the DalLegs assembly render fills the space from the actions to the fold, blended into the black ground · the linter reads the blended render pixels as empty; the hero visual is the machine itself */
-/* Hallmark · dismissed F15 · the three gaps are the hero grid, the stage splits and the close, each a different object; every section below the hero shares --gap-columns */
+/* Hallmark · dismissed F15 · the gaps are the hero grid, the work grid and the experience log, each a different object; every section below the hero shares --gap-columns */
 /* Hallmark · dropped the summary paragraph and the contact note from the close · the owner found the close too wordy; the summary's facts stay in the hero, the stages and the case studies */
 /* Hallmark · reworded "1.0 Wire it together" to "3.0 Wire it together" and "3.0 Make it think" to "1.0 Make it think" · the owner asked for Lite3 and DalLegs first and the circuit lower */
+/* Hallmark · dropped the three stage sections, the hero render and the project index table · the owner said the page read like a blog post and chose a project grid; every project, figure and link is on a tile or in its case study */
+/* Hallmark · waive 79 · the space under the hero is the spec row and the one section step before the Selected work heading, which lands on the first screen at 1440 · the owner asked for a portfolio, so the work grid starts at the fold instead of the hero filling it */
+/* Hallmark · waive 39b · the project titles on the tiles are buttons set as headings, 30 to 38px tall · each tile's picture above is the same control at full tile width, so the hit target is the whole picture */
+/* Hallmark · dropped from the page the figures 5%, ~1,300 N, mAP@50, 1 month, −10.05 dB, 1.15 dBi and the DalLegs demo photo, and the ids stage-1-0 to stage-3-0 · the grid shows three figures on each lead tile; every dropped figure and photo stays in its project's case study */
 /* Hallmark · dismissed 49 · the wrapping labels are project names set as titles in the index and the parts table, real phrases that cannot shorten; no button label wraps */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -71,70 +74,28 @@ a:active { color: var(--color-ink-2); }
 .nav-links a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); }
 .nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* ---------- hero: the headline, then the machine ---------- */
-.hero { padding-block: var(--space-2xl) var(--space-xl); }
+/* ---------- hero: who, what, and the spec row ---------- */
+.hero { padding-block: var(--space-2xl) 0; }
 .hero-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--space-lg) var(--gap-columns); }
 .hero h1 { grid-column: 1 / 10; max-width: none; font-size: var(--text-display); }
 .hero-side { grid-column: 1 / 7; display: grid; gap: var(--space-lg); align-self: start; }
 .hero-portrait { grid-column: 10 / 13; grid-row: 1 / 3; align-self: start; margin: 0; }
 .hero-portrait .photo--portrait { min-height: 0; aspect-ratio: 4 / 5; }
 .hero-portrait img { transform: scale(1.75); transform-origin: 64% 30%; }
-.hero-machine { margin: var(--space-lg) auto 0; }
-.machine { aspect-ratio: 21 / 9; background: var(--color-paper); }
-.machine > img { object-fit: cover; object-position: 50% 55%; transform: scale(1.12); mix-blend-mode: lighten; }
-.hero-machine .caption { margin-top: var(--space-xs); }
 .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gap-columns); margin: var(--space-xl) 0 0; border-top: var(--rule-heavy) solid var(--color-accent); }
 .specs > div { padding-top: var(--space-md); }
 .specs dt { font-size: var(--text-sm); color: var(--color-muted); }
 .specs dd { margin: var(--space-2xs) 0 0; font-weight: 500; }
 
-/* ---------- readouts (a measured relation, set as a figure) ---------- */
-.dim-figure { margin: 0; display: grid; gap: var(--space-xs); }
-.dim-value { font: 500 var(--text-display-s)/1.05 var(--font-outlier); font-stretch: 115%; letter-spacing: -0.02em; }
-.dim { position: relative; height: var(--rule-heavy); margin-block: var(--space-md); background: var(--color-accent); }
-.dim::before, .dim::after { content: ""; position: absolute; top: calc(var(--space-xs) / -2); width: var(--rule-hair); height: var(--space-sm); background: var(--color-accent); }
-.dim::before { left: 0; }
-.dim::after { right: 0; }
-.dim-ends { display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
-.dim-figure figcaption { font-size: var(--text-sm); color: var(--color-muted); }
-.sheet-grid { padding: var(--space-lg); background: var(--color-paper-2); }
-
-/* ---------- stages ---------- */
-.stage { padding-block: var(--section-gap-s) 0; }
-.stage + .stage .container { border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--section-gap-s); }
-.stage + .stage { padding-top: var(--section-gap-s); }
-.stage-head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
-.stage-head h2 { max-width: none; display: flex; align-items: baseline; gap: var(--space-lg); flex-wrap: wrap; }
-.stage-no { white-space: nowrap; }
-.stage-head .lead { max-width: 60ch; }
-
-.split { display: grid; gap: var(--space-3xl); align-items: center; }
-.split--7-5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.split--8-4 { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
-/* the third stage is the supporting one: a smaller board photo, the head a step down */
-.stage--minor .stage-head h2 { font-size: var(--text-2xl); }
-.stage--minor .photo--portrait { min-height: 0; }
-.stage--minor .dim-value { font-size: var(--text-2xl); }
-.split--6-6 { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-.split--5-7 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
-.role { max-width: 62ch; color: var(--color-ink-2); }
-.role strong { color: var(--color-ink); font-weight: 500; }
-
 /* ---------- pictures ---------- */
 .frame { margin: 0; min-width: 0; }
 .photo { display: block; width: 100%; border: 0; background: var(--color-paper-2); }
-.photo--portrait { aspect-ratio: 4 / 5; min-height: 440px; }
-.photo--wide { aspect-ratio: 4 / 3; min-height: 440px; }
-.photo--screen { aspect-ratio: 16 / 9; min-height: 560px; padding: 0; cursor: zoom-in; }
-.photo--screen:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .photo--thumb { aspect-ratio: 4 / 3; }
 /* while a picture loads, its frame holds the ground */
 .js [data-slot]:not(.is-loaded) > img { opacity: 0; }
 [data-slot] > img { transition: opacity var(--dur-long) var(--ease-out); }
 [data-slot="screen"] > img { object-position: 50% 0; }
 [data-slot="power"] > img { object-position: 40% 50%; }
-.showcase { margin-bottom: var(--space-2xl); }
-.showcase .caption { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: baseline; }
 
 /* ---------- registers (keylined tables) ---------- */
 .register { width: 100%; border-collapse: collapse; font-size: var(--text-md); }
@@ -146,39 +107,46 @@ a:active { color: var(--color-ink-2); }
 .register tbody th { font-weight: 500; padding-right: var(--space-lg); }
 .register td.num { text-align: right; white-space: nowrap; }
 .register a { font-weight: 500; }
-.register--modules td { color: var(--color-ink-2); font-size: var(--text-md); }
 .nowrap { white-space: nowrap; }
 
-/* ---------- project index ---------- */
-.index-section { margin-top: var(--section-gap-l); padding-block: var(--section-gap) var(--section-gap); }
+/* ---------- selected work: tiles ---------- */
+.work-section { padding-block: var(--section-gap-s) var(--section-gap); }
 .head-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
-.head-split .lead { justify-self: end; max-width: 40ch; }
-.index { width: 100%; border-collapse: collapse; }
-.index thead th { padding: 0 var(--space-md) var(--space-sm) 0; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); text-align: left; border-bottom: var(--rule-heavy) solid var(--color-accent); white-space: nowrap; }
-.index tbody th, .index tbody td { padding: var(--space-lg) var(--space-md) var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); text-align: left; vertical-align: top; font-weight: 400; }
-.index tbody tr { transition: background-color var(--dur-short) var(--ease-out); }
-.index tbody tr:hover { background: var(--color-paper-2); }
-.index-thumb { width: 128px; }
-.index-thumb .photo { width: 112px; }
-.index-name { display: block; font: 600 var(--text-xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
-.is-lead .index-name { font-size: var(--text-2xl); }
-.index-desc { display: block; margin-top: var(--space-xs); max-width: 56ch; font-size: var(--text-sm); color: var(--color-ink-2); }
-.index-meta { width: 26%; font-size: var(--text-sm); color: var(--color-ink-2); }
-.index-status { width: 12%; font-size: var(--text-sm); white-space: nowrap; }
-.index-more { width: 80px; font-size: var(--text-sm); font-weight: 500; white-space: nowrap; }
-.index-figs { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
-.index-figs .num { color: var(--color-ink); }
-.row-link { display: inline-block; padding-block: var(--space-xs); margin-block: calc(-1 * var(--space-xs)); padding-inline: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; text-decoration-color: var(--color-rule-2); transition: text-decoration-color var(--dur-short) var(--ease-out); }
-.row-link:hover { text-decoration-color: var(--color-rule); }
-.row-link:active { color: var(--color-ink-2); }
+.head-split .lead { justify-self: end; max-width: 40ch; color: var(--color-ink-2); }
+.work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.tile { grid-column: span 3; display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; }
+.tile--lead { grid-column: span 6; }
+.tile-media { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.tile-media .photo { aspect-ratio: 4 / 3; transition: opacity var(--dur-short) var(--ease-out); }
+.tile--lead .tile-media .photo { aspect-ratio: 16 / 10; }
+.tile-media:hover .photo { opacity: 0.85; }
+.tile-media--render .photo { background: var(--color-paper); }
+.tile-media--render .photo > img { object-fit: contain; mix-blend-mode: lighten; }
+[data-slot="tile-lite3"] > img { object-position: 0 0; }
+.tile-body { display: grid; gap: var(--space-sm); align-content: start; }
+.tile-meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.tile-meta span:first-child { color: var(--color-accent); font-weight: 500; }
+.tile h3 { font-size: var(--text-title); }
+.tile--lead h3 { font-size: var(--text-2xl); }
+.tile-desc { color: var(--color-ink-2); max-width: 56ch; }
+.tile:not(.tile--lead) .tile-desc { font-size: var(--text-sm); }
+.tile-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-xs) 0 0; padding-top: var(--space-sm); border-top: var(--rule-heavy) solid var(--color-accent); }
+.tile-figs dt { order: 2; font-size: var(--text-sm); color: var(--color-muted); }
+.tile-figs div { display: flex; flex-direction: column; gap: var(--space-2xs); }
+.tile-figs dd { order: 1; margin: 0; font-size: var(--text-xl); }
+.tile-code { font-size: var(--text-sm); color: var(--color-ink-2); }
+.tile-code a { font-weight: 500; }
+.row-link { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; text-decoration: none; }
+.row-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); text-underline-offset: 0.14em; }
 .row-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
 /* ---------- experience ---------- */
 .experience { padding-block: var(--section-gap) var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule-2); }
 .log { margin: 0; padding: 0; list-style: none; border-top: var(--rule-heavy) solid var(--color-accent); }
-.log-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.log-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: var(--gap-columns); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
 .log-when { font-size: var(--text-sm); color: var(--color-ink-2); padding-top: var(--space-2xs); }
-.log-main { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; }
+.log-main { display: flex; flex-direction: column; gap: var(--space-2xs); min-width: 0; }
+.more-body { display: grid; gap: var(--space-md); padding-block: var(--space-sm) var(--space-xs); }
 .log-where { font-size: var(--text-sm); color: var(--color-muted); }
 .log-side { display: flex; flex-direction: column; gap: var(--space-md); align-items: flex-start; min-width: 0; }
 .log-tools { font-size: var(--text-sm); color: var(--color-ink-2); }
@@ -289,29 +257,19 @@ body.has-modal { overflow: clip; }
   .hero-portrait { grid-column: 1 / -1; grid-row: auto; order: -1; width: 112px; }
   .hero-portrait .caption { display: none; }
   .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
-  .split, .split--7-5, .split--8-4, .split--6-6, .split--5-7, .head-split, .close-grid, .sheet-head, .edu { grid-template-columns: minmax(0, 1fr); }
-  .split { gap: var(--space-xl); }
+  .tile--lead { grid-column: span 12; }
+  .tile { grid-column: span 6; }
+  .head-split, .close-grid, .sheet-head, .edu { grid-template-columns: minmax(0, 1fr); }
   .head-split .lead { justify-self: start; }
-  .photo--screen { min-height: 0; }
-  .photo--portrait, .photo--wide { min-height: 0; }
   .log-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
   .log-side { margin-top: var(--space-xs); }
   .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .close-photo { justify-items: start; }
   .sheet-section { grid-template-columns: minmax(0, 1fr); }
   .sheet-body { padding: var(--space-lg) var(--space-md) var(--space-xl); }
-  /* the index restacks: each project a labelled block, its name and its link kept together */
-  .index thead { display: none; }
-  .index, .index tbody, .index tr, .index th, .index td { display: block; width: auto; }
-  .index tbody tr { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-xs) var(--space-md); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
-  .index tbody th, .index tbody td { padding: 0; border: 0; }
-  .index-thumb { grid-row: span 4; }
-  .index-thumb .photo { width: 96px; }
-  .index-meta, .index-status, .index-more { grid-column: 2; }
   .bom-head { display: none; }
   .bom summary { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-md); }
   .bom-parts { grid-column: 1 / -1; grid-row: 2; }
-  .index-figs { grid-template-columns: minmax(0, 1fr); }
   .register--parts thead { display: none; }
   .register--parts, .register--parts tbody, .register--parts tr, .register--parts th, .register--parts td { display: block; width: auto !important; }
   .register--parts tr { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
@@ -323,9 +281,10 @@ body.has-modal { overflow: clip; }
   .hero { padding-block: var(--space-xl) var(--space-lg); }
   .hero .actions { flex-direction: column; align-items: stretch; width: 100%; }
   .specs { grid-template-columns: minmax(0, 1fr); }
-  .machine { aspect-ratio: 16 / 10; }
-  .stage-head h2 { gap: var(--space-xs) var(--space-md); }
-  .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .tile, .tile--lead { grid-column: auto; }
+  .tile-figs { gap: var(--space-md); }
   .contact-links { flex-direction: column; align-items: stretch; }
   .contact-email, .contact-links .btn { justify-content: center; width: 100%; }
   .sheet { width: calc(100% - var(--space-md)); margin: var(--space-xs) auto; max-height: calc(100dvh - var(--space-md)); }

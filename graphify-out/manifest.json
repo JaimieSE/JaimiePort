@@ -1,8 +1,8 @@
 {
   "app.js": {
-    "mtime": 1797490259.3616486,
-    "seen": 1797490332.8278587,
-    "ast_hash": "fde375e17f40690aa6459681a212e311",
+    "mtime": 1797490618.1952968,
+    "seen": 1797490668.5832517,
+    "ast_hash": "f4a7b790ed0e93ed596f340ff1e3abee",
     "semantic_hash": ""
   },
   "assets/resized/manifest.js": {
@@ -24,15 +24,15 @@
     "semantic_hash": "426daf4cc7222a1c101102e856b1590b"
   },
   "design.js": {
-    "mtime": 1797453525.5579138,
-    "seen": 1797453556.0842683,
-    "ast_hash": "854d275e01c647f0cd6598627b667e94",
+    "mtime": 1797490538.6645145,
+    "seen": 1797490668.5832753,
+    "ast_hash": "f31b17f297affc1a2d2815d04c1267a4",
     "semantic_hash": ""
   },
   "styles.css": {
-    "mtime": 1797490305.2773674,
-    "seen": 1797490332.8278782,
-    "ast_hash": "58b9a855bbf6ce3d8abd666a3f089328",
+    "mtime": 1797490647.9232583,
+    "seen": 1797490668.583277,
+    "ast_hash": "ce44038d293b24126fbfdc302758e28a",
     "semantic_hash": ""
   },
   "tokens.css": {
@@ -60,9 +60,9 @@
     "semantic_hash": "c4fe59521261f466e09199fc7c51b2c7"
   },
   "index.html": {
-    "mtime": 1797490330.9765022,
-    "seen": 1797490332.8278885,
-    "ast_hash": "9e0dd0ee2bc617e5bc5568b76e69288e",
+    "mtime": 1797490633.4045203,
+    "seen": 1797490668.5832872,
+    "ast_hash": "77dd658f664f6c74989a6825ed14f2d9",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
