@@ -1,8 +1,8 @@
 {
   "app.js": {
-    "mtime": 1797491262.9476893,
-    "seen": 1797491302.955934,
-    "ast_hash": "0a012c8b81210edb060be52c5262492b",
+    "mtime": 1797502935.1644185,
+    "seen": 1797502974.0821767,
+    "ast_hash": "d0452286dd472e71c51e19661463fe73",
     "semantic_hash": ""
   },
   "assets/resized/manifest.js": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "styles.css": {
-    "mtime": 1797491271.507001,
-    "seen": 1797491302.9559593,
-    "ast_hash": "6be711e56ca63c933241f86812a95c97",
+    "mtime": 1797502954.441186,
+    "seen": 1797502974.0821931,
+    "ast_hash": "fb129f393445a8f658bab1e7caba1446",
     "semantic_hash": ""
   },
   "tokens.css": {
@@ -60,9 +60,9 @@
     "semantic_hash": "c4fe59521261f466e09199fc7c51b2c7"
   },
   "index.html": {
-    "mtime": 1797491263.4918852,
-    "seen": 1797491302.9559705,
-    "ast_hash": "cb6e94ec5ac7332c0f169bb1916bbec8",
+    "mtime": 1797502936.302867,
+    "seen": 1797502974.0822012,
+    "ast_hash": "8e33439cc66fc2a060c2c70fedabc0aa",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -771,6 +771,12 @@
     "mtime": 1797491282.293471,
     "seen": 1797491302.9560359,
     "ast_hash": "8a93093aac0f4109fcbd69472bac0d48",
+    "semantic_hash": ""
+  },
+  "assets/hero-dallegs.png": {
+    "mtime": 1797502923.4148667,
+    "seen": 1797502974.0822382,
+    "ast_hash": "43cf3bf922d77c580643a22eecbcf3ca",
     "semantic_hash": ""
   }
 }

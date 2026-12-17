@@ -1,7 +1,7 @@
 # Graph Report - JaimiePort  (2026-12-17)
 
 ## Corpus Check
-- 11 files · ~18,743 words
+- 11 files · ~18,825 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 99,528 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e10fff7d`
+- Built from commit: `b26d277e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,14 +34,14 @@
 5. `tile()` - 8 edges
 6. `<!--prerender:ID--> markers` - 8 edges
 7. `renderViewer()` - 7 edges
-8. `Lite3 Autonomous Rescue Robot` - 7 edges
-9. `JaimiePort README` - 7 edges
-10. `All six projects index table` - 7 edges
+8. `All six projects index table` - 7 edges
+9. `data-open-case case study triggers` - 7 edges
+10. `Lite3 Autonomous Rescue Robot` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `JaimiePort README` --references--> `index.html portfolio page`  [EXTRACTED]
-  README.md → index.html
 - `Bench Control breadboard design` --references--> `index.html portfolio page`  [EXTRACTED]
+  README.md → index.html
+- `JaimiePort README` --references--> `index.html portfolio page`  [EXTRACTED]
   README.md → index.html
 
 ## Import Cycles
@@ -86,7 +86,7 @@ Cohesion: 0.50
 Nodes (4): openCase(), openDialog(), openViewer(), projectById()
 
 ## Knowledge Gaps
-- **5 isolated node(s):** `Lite3 GitHub modules (Navigation, Dashboard, Scene Understanding, Live Mission, Rescue Mission)`, `data-gallery image triggers`, `Live site (GitHub Pages jaimiese.github.io/JaimiePort)`, `Google Fonts (Chakra Petch, IBM Plex Sans/Mono)`, `Innowave Tech automation intern`
+- **5 isolated node(s):** `data-gallery image triggers`, `Google Fonts (Chakra Petch, IBM Plex Sans/Mono)`, `Innowave Tech automation intern`, `Lite3 GitHub modules (Navigation, Dashboard, Scene Understanding, Live Mission, Rescue Mission)`, `Live site (GitHub Pages jaimiese.github.io/JaimiePort)`
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 47 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -97,7 +97,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.211) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `#projects work slot` (e.g. with `content.js` and `design.js`) actually correct?**
   _`#projects work slot` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Lite3 GitHub modules (Navigation, Dashboard, Scene Understanding, Live Mission, Rescue Mission)`, `data-gallery image triggers`, `Live site (GitHub Pages jaimiese.github.io/JaimiePort)` to the rest of the system?**
+- **What connects `data-gallery image triggers`, `Google Fonts (Chakra Petch, IBM Plex Sans/Mono)`, `Innowave Tech automation intern` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `App Rendering Core` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
