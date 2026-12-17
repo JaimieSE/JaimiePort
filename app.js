@@ -77,17 +77,6 @@ const register = (rows = [], label = "") =>
         .join("")}</tbody></table>`
     : "";
 
-/** A dimension string: a hairline with ticks at both real ends and its value above. */
-const dimension = (d, cls = "") =>
-  d
-    ? `<figure class="dim-figure ${cls}">
-        ${d.value ? `<p class="dim-value">${esc(d.value)}</p>` : ""}
-        <div class="dim" aria-hidden="true"></div>
-        <div class="dim-ends"><span class="num">${esc(d.from)}</span><span class="num">${esc(d.to)}</span></div>
-        ${d.label ? `<figcaption>${esc(d.label)}</figcaption>` : ""}
-      </figure>`
-    : "";
-
 /* ---------- derived data ---------- */
 const allCategories = [...new Set(p.skills.map((s) => s.category))];
 const order = page.categoryOrder || [];
@@ -111,8 +100,6 @@ document.getElementById("nav").innerHTML = `
 /* ---------- hero ---------- */
 const headline = esc(text("heroHeadline").replace(/[{}]/g, ""));
 const lite3 = projectById("lite3");
-const machine = D.heroMachine && projectById(D.heroMachine.project);
-const machineCap = machine ? captionFor(D.heroMachine.image) : "";
 document.getElementById("top").innerHTML = `
   <div class="container hero-inner">
     <h1>${headline}</h1>
@@ -133,60 +120,12 @@ document.getElementById("top").innerHTML = `
     </div>
   </div>
   ${
-    machine
-      ? `<figure class="container hero-machine">
-          <div class="machine" data-slot="hero" data-kind="product" data-alt="${esc(firstClause(machineCap))}">${imgTag(D.heroMachine.image, firstClause(machineCap), 'fetchpriority="high"')}</div>
-          <figcaption class="caption">${esc(machine.name)}: ${esc((machineCap.split(/\s[-–—]\s/)[1] || "").replace(/^./, (c) => c.toLowerCase()))}.</figcaption>
-        </figure>`
-      : ""
-  }
-  ${
     (D.heroSpecs || []).length
       ? `<div class="container"><dl class="specs">${D.heroSpecs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>`
       : ""
   }`;
 
-/* ---------- the three stages ---------- */
-function stageHead(st, pr) {
-  return `
-    <div class="stage-head">
-      <h2 id="stage-${esc(st.number.replace(".", "-"))}"><span class="stage-no">${esc(st.number)}</span> ${esc(st.title)}</h2>
-      <p class="lead">${esc(pr.name)}. ${esc(meta(pr.meta))}</p>
-    </div>`;
-}
-
-function roleLine(pr) {
-  const role = pr.caseStudy && (pr.caseStudy.role || [])[0];
-  return role ? `<p class="role"><strong>My role.</strong> ${esc(role)}</p>` : "";
-}
-
-function stagePower(st, pr) {
-  const photo = (pr.images || [])[0];
-  return `
-    <section class="stage stage--power stage--minor" aria-labelledby="stage-${esc(st.number.replace(".", "-"))}">
-      <div class="container">
-        ${stageHead(st, pr)}
-        <div class="split split--8-4">
-          <div class="stack">
-            <p class="body-text">${esc(pr.description)}</p>
-            <div class="sheet-grid">${dimension(D.powerDimension, "power-dim")}</div>
-            ${register((pr.highlights || []).slice(1), `${pr.name} figures`)}
-            ${roleLine(pr)}
-            <div class="actions">${caseButton(pr)}</div>
-          </div>
-          ${
-            photo
-              ? `<figure class="frame">
-                  <div class="photo photo--portrait" data-slot="power" data-alt="The motor-drive board, square-on">${imgTag(photo, firstClause((pr.imageDescriptions || [])[0] || pr.name), 'loading="lazy"')}</div>
-                  <figcaption class="caption">${esc(caption((pr.imageDescriptions || [])[0] || ""))}</figcaption>
-                </figure>`
-              : ""
-          }
-        </div>
-      </div>
-    </section>`;
-}
-
+/* ---------- selected work: a grid of project tiles ---------- */
 /** Caption for a photo: its imageDescriptions entry in whichever project uses it. */
 function captionFor(path) {
   for (const pr of p.projects) {
@@ -196,110 +135,52 @@ function captionFor(path) {
   return "";
 }
 
-function stageFirmware(st, pr) {
-  const photo = st.photo || (pr.images || [])[0];
-  const results = ((pr.caseStudy || {}).results || []).filter((r) => (pr.highlights || []).some((h) => h.value === r.value) || /tension|cost/i.test(r.label));
-  return `
-    <section class="stage stage--firmware" aria-labelledby="stage-${esc(st.number.replace(".", "-"))}">
-      <div class="container">
-        ${stageHead(st, pr)}
-        <div class="split split--7-5">
-          ${
-            photo
-              ? `<figure class="frame">
-                  <div class="photo photo--wide" data-slot="firmware" data-alt="DalLegs on a vertical test surface">${imgTag(photo, firstClause(captionFor(photo) || pr.name), 'loading="lazy"')}</div>
-                  <figcaption class="caption">${esc(caption(captionFor(photo)))}</figcaption>
-                </figure>`
-              : ""
-          }
-          <div class="stack">
-            <p class="body-text">${esc(pr.fullDescription || pr.description)}</p>
-            ${register(results.length ? results : pr.highlights || [], `${pr.name} figures`)}
-            ${roleLine(pr)}
-            <div class="actions">${caseButton(pr)}</div>
-          </div>
-        </div>
-      </div>
-    </section>`;
-}
+const TILE_IMAGE = { dallegs: "assets/DalLegsModel.png" }; // renders on black sit on the page's own ground
+const LEAD_TILES = ["lite3", "dallegs"];
 
-function stageAutonomy(st, pr) {
-  const cover = (pr.images || [])[0];
-  const cs = pr.caseStudy || {};
-  const gKey = `stage-${pr.id}`;
-  galleries[gKey] = (pr.images || []).map((path, i) => ({ path, caption: (pr.imageDescriptions || [])[i] || "" }));
-  const picks = (cs.results || []).filter((r) => /score|teleoperated|walked|NUC peak/i.test(r.label));
-  const modules = (pr.repositories || [])
-    .map((r) => {
-      const note = ((D.repositories || {})[r.url] || {}).tech;
-      return `<tr><th scope="row"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}${newTab("GitHub repository")}</a></th><td>${esc(note || "")}</td></tr>`;
-    })
-    .join("");
+function tile(pr) {
+  const lead = LEAD_TILES.includes(pr.id);
+  const cover = TILE_IMAGE[pr.id] || (pr.images || [])[0];
+  const render = /\.png$/i.test(cover || "") && /Model|Solar|explode/i.test(cover);
+  const alt = firstClause(captionFor(cover) || pr.name);
+  const repo = pr.links && pr.links.repository;
+  const modules = (pr.repositories || []).length
+    ? `<p class="tile-code"><span class="label">Code on GitHub</span> ${pr.repositories
+        .map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}${newTab("GitHub repository")}</a>`)
+        .join(", ")}</p>`
+    : "";
   return `
-    <section class="stage stage--autonomy" aria-labelledby="stage-${esc(st.number.replace(".", "-"))}">
-      <div class="container">
-        ${stageHead(st, pr)}
+    <li class="tile${lead ? " tile--lead" : ""}">
+      <button type="button" class="tile-media${render ? " tile-media--render" : ""}" data-open-case="${esc(pr.id)}" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
+        <span class="photo" data-slot="tile-${esc(pr.id)}" data-alt="${esc(alt)}">${cover ? imgTag(cover, alt, 'loading="lazy" decoding="async"') : ""}</span>
+      </button>
+      <div class="tile-body">
+        <h3><button type="button" class="row-link" data-open-case="${esc(pr.id)}" aria-haspopup="dialog">${esc(pr.name)}<span class="visually-hidden">: open the case study</span></button></h3>
+        <p class="tile-meta"><span>${esc(status(pr))}</span><span>${esc(meta(pr.meta))}</span></p>
+        <p class="tile-desc">${esc(pr.description.replace(/([^.])$/, "$1."))}</p>
         ${
-          cover
-            ? `<figure class="frame showcase">
-                <button type="button" class="photo photo--screen" data-slot="screen" data-kind="product" data-alt="The Lite3 monitoring dashboard, live view" data-gallery="${gKey}" data-index="0" aria-label="Enlarge: ${esc(firstClause((pr.imageDescriptions || [])[0] || pr.name))}">${imgTag(cover, firstClause((pr.imageDescriptions || [])[0] || pr.name), 'loading="lazy"')}</button>
-                <figcaption class="caption">${esc((pr.imageDescriptions || [])[0] || "")} <button type="button" class="link-btn nowrap" data-gallery="${gKey}" data-index="1">See the ${countWord(galleries[gKey].length - 1).toLowerCase()} recorded runs</button></figcaption>
-              </figure>`
+          lead && (pr.highlights || []).length
+            ? `<dl class="tile-figs">${pr.highlights.slice(0, 3).map((h) => `<div><dt>${esc(h.label)}</dt><dd class="num">${esc(h.value)}</dd></div>`).join("")}</dl>`
             : ""
         }
-        <div class="split split--5-7 autonomy-facts">
-          <div class="stack">
-            <p class="body-text">${esc(pr.description)}</p>
-            ${roleLine(pr)}
-            <div class="actions">${caseButton(pr)}</div>
-          </div>
-          <div class="stack">
-            ${register(picks.length ? picks : pr.highlights || [], "Lite3 results")}
-            ${modules ? `<table class="register register--modules" aria-label="Lite3 code on GitHub"><thead><tr><th scope="col">Module, code on GitHub</th><th scope="col">Built with</th></tr></thead><tbody>${modules}</tbody></table>` : ""}
-          </div>
-        </div>
+        ${modules}
+        ${repo ? `<p class="tile-code"><a href="${esc(repo)}" target="_blank" rel="noopener">Code on GitHub${newTab(`${pr.name} code on GitHub`)}</a></p>` : ""}
       </div>
-    </section>`;
+    </li>`;
 }
 
-const stageRenderers = { power: stagePower, firmware: stageFirmware, autonomy: stageAutonomy };
-const stages = (D.stages || []).map((st) => ({ st, pr: projectById(st.project) })).filter((x) => x.pr);
-
-/* ---------- project index ---------- */
-function indexRow(pr) {
-  const cover = (pr.images || [])[0];
-  const href = pr.links && (pr.links.repository || pr.links.demo);
-  const name = pr.caseStudy
-    ? `<button type="button" class="row-link" data-open-case="${esc(pr.id)}" aria-haspopup="dialog">${esc(pr.name)}<span class="visually-hidden">: open the case study</span></button>`
-    : esc(pr.name);
-  return `
-    <tr${pr.featured ? ' class="is-lead"' : ""}>
-      <td class="index-thumb">${cover ? `<div class="photo photo--thumb" data-slot="index-${esc(pr.id)}" data-alt="${esc(pr.name)}">${imgTag(cover, "", 'loading="lazy" decoding="async"')}</div>` : ""}</td>
-      <th scope="row"><span class="index-name">${name}</span><span class="index-desc">${esc(pr.description)}</span>${
-        (pr.highlights || []).length
-          ? `<span class="index-figs">${pr.highlights.map((h) => `<span><span class="num">${esc(h.value)}</span> ${esc(h.label.toLowerCase())}</span>`).join("")}</span>`
-          : ""
-      }</th>
-      <td class="index-meta">${esc(meta(pr.meta))}</td>
-      <td class="index-status">${esc(status(pr))}</td>
-      <td class="index-more">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(`${pr.name} ${pr.links.repository ? "code on GitHub" : "demo"}, opens in new tab`)}">${pr.links.repository ? "Code" : "Demo"}</a>` : ""}</td>
-    </tr>`;
-}
-
+const ordered = [
+  ...LEAD_TILES.map(projectById).filter(Boolean),
+  ...p.projects.filter((pr) => !LEAD_TILES.includes(pr.id))
+];
 document.getElementById("projects").innerHTML = `
-  ${stages.map(({ st, pr }) => (stageRenderers[st.kind] || stageFirmware)(st, pr)).join("")}
-  <section class="index-section ground-light" aria-labelledby="index-title">
+  <section class="work-section" aria-labelledby="index-title">
     <div class="container">
       <div class="head-split">
-        <h2 id="index-title">All ${countWord(p.projects.length).toLowerCase()} projects</h2>
+        <h2 id="index-title">Selected work</h2>
         <p class="lead">${esc(page.workHeading || "")}</p>
       </div>
-      <div class="table-wrap">
-        <table class="index">
-          <thead><tr><th scope="col"><span class="visually-hidden">Picture</span></th><th scope="col">Project</th><th scope="col">Course or partner</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Links</span></th></tr></thead>
-          <tbody>${p.projects.slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).map(indexRow).join("")}</tbody>
-        </table>
-      </div>
+      <ul class="work-grid">${ordered.map(tile).join("")}</ul>
     </div>
   </section>`;
 
@@ -343,25 +224,22 @@ function thumbs(photos) {
 }
 
 function logRow(e) {
+  const detail = [
+    e.para ? `<p class="body-text">${esc(e.para)}</p>` : "",
+    e.bullets && e.bullets.length ? `<ul class="ticks">${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "",
+    e.more && e.more.length ? `<p class="label">Day-to-day responsibilities</p><ul class="ticks">${e.more.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "",
+    e.tools && e.tools.length ? `<p class="log-tools"><span class="label">Tools</span> ${e.tools.map(esc).join(", ")}</p>` : "",
+    thumbs(e.photos)
+  ].join("");
   return `
     <li class="log-row">
       <p class="log-when num">${esc(e.when)}</p>
       <div class="log-main">
         <h3>${esc(e.title)}</h3>
         ${e.where ? `<p class="log-where">${esc(e.where)}</p>` : ""}
-        ${e.para ? `<p class="body-text">${esc(e.para)}</p>` : ""}
-        ${e.bullets && e.bullets.length ? `<ul class="ticks">${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
-        ${
-          e.more && e.more.length
-            ? `<details class="more"><summary>Day-to-day responsibilities</summary><ul class="ticks">${e.more.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></details>`
-            : ""
-        }
+        ${detail.trim() ? `<details class="more"><summary>Details</summary><div class="more-body">${detail}</div></details>` : ""}
       </div>
-      <div class="log-side">
-        ${e.tools && e.tools.length ? `<p class="log-tools"><span class="label">Tools</span> ${e.tools.map(esc).join(", ")}</p>` : ""}
-        ${thumbs(e.photos)}
-        ${e.project ? caseButton(e.project, "Read the case study", "link-btn") : ""}
-      </div>
+      <div class="log-side">${e.project ? caseButton(e.project, "Read the case study", "link-btn") : ""}</div>
     </li>`;
 }
 
