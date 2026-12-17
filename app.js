@@ -103,12 +103,13 @@ const lite3 = projectById("lite3");
 document.getElementById("top").innerHTML = `
   <div class="container hero-inner">
     <h1>${headline}</h1>
+    <span class="photo hero-visual" data-slot="hero-machine" data-alt="A CAD render of DalLegs">${imgTag("assets/hero-dallegs.png", "CAD render of DalLegs, the legged cleaning robot: gripper legs, linear arm and roller brush", 'fetchpriority="high"')}</span>
     <div class="hero-side">
       ${
         page.photo
           ? `<div class="byline">
               <span class="photo avatar" data-slot="portrait" data-alt="A portrait of ${esc(p.name)}">${imgTag(page.avatar || page.photo, `Portrait of ${p.name}`, 'fetchpriority="high"')}</span>
-              <p><strong>${esc(p.name)}</strong><span>SUTD Robotics, class of 2027</span></p>
+              <p><strong>${esc(p.name)}</strong></p>
             </div>`
           : ""
       }
@@ -135,13 +136,13 @@ function captionFor(path) {
   return "";
 }
 
-const TILE_IMAGE = { dallegs: "assets/DalLegsModel.png" }; // renders on black sit on the page's own ground
+const TILE_IMAGE = { dallegs: "assets/DalLegsBody.png" }; // renders on black sit on the page's own ground
 const LEAD_TILES = ["lite3", "dallegs"];
 
 function tile(pr) {
   const lead = LEAD_TILES.includes(pr.id);
   const cover = TILE_IMAGE[pr.id] || (pr.images || [])[0];
-  const render = /\.png$/i.test(cover || "") && /Model|Solar|explode/i.test(cover);
+  const render = /\.png$/i.test(cover || "") && /Model|DalLegs|Solar|explode/i.test(cover);
   const alt = firstClause(captionFor(cover) || pr.name);
   const repo = pr.links && pr.links.repository;
   const modules = (pr.repositories || []).length
