@@ -116,6 +116,14 @@ const machineCap = machine ? captionFor(D.heroMachine.image) : "";
 document.getElementById("top").innerHTML = `
   <div class="container hero-inner">
     <h1>${headline}</h1>
+    ${
+      page.photo
+        ? `<figure class="hero-portrait">
+            <div class="photo photo--portrait" data-slot="portrait" data-alt="A portrait of ${esc(p.name)}">${imgTag(page.photo, `Portrait of ${p.name}`, 'fetchpriority="high"')}</div>
+            <figcaption class="caption">${esc(p.name)}, SUTD Robotics, class of 2027</figcaption>
+          </figure>`
+        : ""
+    }
     <div class="hero-side">
       <p class="lead">${esc(text("heroSentence"))}</p>
       <div class="actions">
@@ -447,13 +455,6 @@ document.getElementById("contact").innerHTML = `
           })
           .join("")}</ul>
       </div>
-      ${
-        page.photo
-          ? `<figure class="frame close-photo">
-              <div class="photo photo--portrait" data-slot="portrait" data-alt="A portrait of ${esc(p.name)}">${imgTag(page.photo, `Portrait of ${p.name}`, 'loading="lazy"')}</div>
-            </figure>`
-          : ""
-      }
     </div>
     <p class="colophon">© ${new Date().getFullYear()} ${esc(p.name)}${page.badge ? `. ${esc(page.badge)}.` : ""}</p>
   </div>`;

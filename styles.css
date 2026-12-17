@@ -73,9 +73,12 @@ a:active { color: var(--color-ink-2); }
 
 /* ---------- hero: the headline, then the machine ---------- */
 .hero { padding-block: var(--space-2xl) var(--space-xl); }
-.hero-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.hero-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--space-lg) var(--gap-columns); }
 .hero h1 { grid-column: 1 / 10; max-width: none; font-size: var(--text-display); }
-.hero-side { grid-column: 1 / 7; display: grid; gap: var(--space-lg); }
+.hero-side { grid-column: 1 / 7; display: grid; gap: var(--space-lg); align-self: start; }
+.hero-portrait { grid-column: 10 / 13; grid-row: 1 / 3; align-self: start; margin: 0; }
+.hero-portrait .photo--portrait { min-height: 0; aspect-ratio: 4 / 5; }
+.hero-portrait img { transform: scale(1.75); transform-origin: 64% 30%; }
 .hero-machine { margin: var(--space-lg) auto 0; }
 .machine { aspect-ratio: 21 / 9; background: var(--color-paper); }
 .machine > img { object-fit: cover; object-position: 50% 55%; transform: scale(1.12); mix-blend-mode: lighten; }
@@ -226,7 +229,7 @@ a:active { color: var(--color-ink-2); }
 
 /* ---------- the close (statement footer) ---------- */
 .close { padding-block: var(--section-gap-l) var(--space-2xl); background: var(--color-paper); }
-.close-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
+.close-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 .close h2 { font-size: var(--text-section); max-width: 18ch; }
 .close .lead { max-width: 56ch; }
 .roles { color: var(--color-ink-2); }
@@ -282,6 +285,9 @@ body.has-modal { overflow: clip; }
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
   .hero h1, .hero-side { grid-column: 1 / -1; }
+  .hero-inner { grid-template-rows: none; }
+  .hero-portrait { grid-column: 1 / -1; grid-row: auto; order: -1; width: 112px; }
+  .hero-portrait .caption { display: none; }
   .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
   .split, .split--7-5, .split--8-4, .split--6-6, .split--5-7, .head-split, .close-grid, .sheet-head, .edu { grid-template-columns: minmax(0, 1fr); }
   .split { gap: var(--space-xl); }
