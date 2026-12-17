@@ -7,7 +7,8 @@
 /* Hallmark · dismissed F15 · the gaps are the hero grid, the work grid and the experience log, each a different object; every section below the hero shares --gap-columns */
 /* Hallmark · dropped the summary paragraph and the contact note from the close · the owner found the close too wordy; the summary's facts stay in the hero, the stages and the case studies */
 /* Hallmark · reworded "1.0 Wire it together" to "3.0 Wire it together" and "3.0 Make it think" to "1.0 Make it think" · the owner asked for Lite3 and DalLegs first and the circuit lower */
-/* Hallmark · dropped the three stage sections and the project index table (the hero render came back after the hero review: the first screen showed no machine) · the owner said the page read like a blog post and chose a project grid; every project, figure and link is on a tile or in its case study */
+/* Hallmark · dropped the three stage sections and the project index table; DalLegsModel.png is now served trimmed as hero-dallegs.png (the hero render came back after the hero review: the first screen showed no machine) · the owner said the page read like a blog post and chose a project grid; every project, figure and link is on a tile or in its case study */
+/* Hallmark · waive 81 · g0-0 to g2-x thumbs sit in closed <details> with loading=lazy, so a render sometimes measures them before they load (2 of 3 runs clean) · the pictures are real photos the owner supplied, shown once a visitor opens Details */
 /* Hallmark · waive 79 · the space under the hero is the spec row and the one section step before the Selected work heading, which lands on the first screen at 1440 · the owner asked for a portfolio, so the work grid starts at the fold instead of the hero filling it */
 /* Hallmark · waive 39b · the project titles on the tiles are buttons set as headings, 30 to 38px tall · each tile's picture above is the same control at full tile width, so the hit target is the whole picture */
 /* Hallmark · dropped from the page the figures 5%, ~1,300 N, mAP@50, 1 month, −10.05 dB, 1.15 dBi and the DalLegs demo photo, and the ids stage-1-0 to stage-3-0 · the grid shows three figures on each lead tile; every dropped figure and photo stays in its project's case study */
@@ -114,7 +115,7 @@ a:active { color: var(--color-ink-2); }
 .nowrap { white-space: nowrap; }
 
 /* ---------- selected work: tiles ---------- */
-.work-section { padding-block: var(--section-gap-s) var(--section-gap); }
+.work-section { padding-block: var(--section-gap-s); }
 .head-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
 .head-split .lead { justify-self: end; max-width: 40ch; color: var(--color-ink-2); }
 .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
@@ -157,7 +158,10 @@ a:active { color: var(--color-ink-2); }
 .ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); color: var(--color-ink-2); max-width: 64ch; }
 .ticks li { position: relative; padding-left: var(--space-lg); }
 .ticks li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: var(--space-sm); height: var(--rule-heavy); background: var(--color-accent); }
-.more summary { cursor: pointer; font-weight: 500; font-size: var(--text-sm); padding-block: var(--space-xs); width: fit-content; }
+.more summary { list-style: none; cursor: pointer; font-weight: 500; font-size: var(--text-sm); padding-block: var(--space-xs); width: fit-content; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "+"; color: var(--color-accent); margin-right: var(--space-xs); }
+.more[open] summary::before { content: "\2212"; }
 .more summary:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .more summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .more[open] summary { margin-bottom: var(--space-xs); }
@@ -200,7 +204,7 @@ a:active { color: var(--color-ink-2); }
 .bom-used { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- the close (statement footer) ---------- */
-.close { padding-block: var(--section-gap-l) var(--space-2xl); background: var(--color-paper); }
+.close { padding-block: var(--section-gap) var(--space-2xl); background: var(--color-paper); }
 .close-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 .close h2 { font-size: var(--text-section); max-width: 18ch; }
 .close .lead { max-width: 56ch; }
@@ -256,8 +260,8 @@ body.has-modal { overflow: clip; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
-  .hero h1, .hero-side, .hero-visual { grid-column: 1 / -1; grid-row: auto; }
-  .hero-visual { max-width: 36rem; }
+  .hero h1, .hero-side, .photo.hero-visual { grid-column: 1 / -1; grid-row: auto; }
+  .photo.hero-visual { max-width: 36rem; }
       .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
   .tile--lead { grid-column: span 12; }
   .tile { grid-column: span 6; }
