@@ -1,5 +1,5 @@
 /* Hallmark · shape: Work Grid (the projects as tiles, two flagships large) · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "a hard-tech product catalogue for one engineer: each machine shown big on black, its spec sheet beneath, the record on steel-grey sheets" · vibe: "black, steel, machined, quiet, exact, product-led"
- * paper: oklch(14.5% 0.004 265) · accent: oklch(69% 0.19 40), international orange, on buttons, the record's top rules and the readout · display: Archivo 600 · body: Archivo · figures: Archivo expanded (115%), tabular · hero: the headline set large and flush left, the portrait beside it, a four-cell spec row; the work grid starts at the fold · nav: edge-aligned, expanded wordmark · footer: statement on black · imagery: the owner's CAD renders and photographs in true colour (the products carry the only colour), dashboard captures (data-kind product) · signature: the work grid, Lite3 and DalLegs large, the DalLegs render floating on the page's own black
+ * paper: oklch(14.5% 0.004 265) · accent: oklch(69% 0.19 40), international orange, on buttons, the record's top rules and the readout · display: Archivo 600 · body: Archivo · figures: Archivo expanded (115%), tabular · hero: the headline set large and flush left, a byline with a face-cropped portrait above the one sentence, a four-cell spec row; the work grid starts at the fold · nav: edge-aligned, expanded wordmark · footer: statement on black · imagery: the owner's CAD renders and photographs in true colour (the products carry the only colour), dashboard captures (data-kind product) · signature: the work grid, Lite3 and DalLegs large, the DalLegs render floating on the page's own black
  * axes: dark/grotesk-sans/chromatic-orange · posture: monochrome with one signal, the products carry the rest of the colour · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: P, a student portfolio argues little; the page argues one person builds the whole machine, shown as a product line with real figures */
 /* Hallmark · dropped the Blueprint system (Chakra Petch, Prussian blue, cyanotype duotone, dimension ticks, drafting grid) · the owner read it as AI-made and asked for hard-tech graphic design */
@@ -76,12 +76,15 @@ a:active { color: var(--color-ink-2); }
 
 /* ---------- hero: who, what, and the spec row ---------- */
 .hero { padding-block: var(--space-2xl) 0; }
-.hero-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--space-lg) var(--gap-columns); }
+.hero-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
 .hero h1 { grid-column: 1 / 10; max-width: none; font-size: var(--text-display); }
 .hero-side { grid-column: 1 / 7; display: grid; gap: var(--space-lg); align-self: start; }
-.hero-portrait { grid-column: 10 / 13; grid-row: 1 / 3; align-self: start; margin: 0; }
-.hero-portrait .photo--portrait { min-height: 0; aspect-ratio: 4 / 5; }
-.hero-portrait img { transform: scale(1.75); transform-origin: 64% 30%; }
+.byline { display: flex; align-items: center; gap: var(--space-md); }
+.photo.avatar { width: 72px; height: 72px; flex: none; overflow: clip; }
+.avatar > img { object-position: 50% 50%; }
+.byline p { display: grid; gap: var(--space-3xs); line-height: 1.3; }
+.byline strong { font-weight: 600; }
+.byline span { font-size: var(--text-sm); color: var(--color-muted); }
 .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gap-columns); margin: var(--space-xl) 0 0; border-top: var(--rule-heavy) solid var(--color-accent); }
 .specs > div { padding-top: var(--space-md); }
 .specs dt { font-size: var(--text-sm); color: var(--color-muted); }
@@ -253,10 +256,7 @@ body.has-modal { overflow: clip; }
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
   .hero h1, .hero-side { grid-column: 1 / -1; }
-  .hero-inner { grid-template-rows: none; }
-  .hero-portrait { grid-column: 1 / -1; grid-row: auto; order: -1; width: 112px; }
-  .hero-portrait .caption { display: none; }
-  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
+      .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
   .tile--lead { grid-column: span 12; }
   .tile { grid-column: span 6; }
   .head-split, .close-grid, .sheet-head, .edu { grid-template-columns: minmax(0, 1fr); }

@@ -103,15 +103,15 @@ const lite3 = projectById("lite3");
 document.getElementById("top").innerHTML = `
   <div class="container hero-inner">
     <h1>${headline}</h1>
-    ${
-      page.photo
-        ? `<figure class="hero-portrait">
-            <div class="photo photo--portrait" data-slot="portrait" data-alt="A portrait of ${esc(p.name)}">${imgTag(page.photo, `Portrait of ${p.name}`, 'fetchpriority="high"')}</div>
-            <figcaption class="caption">${esc(p.name)}, SUTD Robotics, class of 2027</figcaption>
-          </figure>`
-        : ""
-    }
     <div class="hero-side">
+      ${
+        page.photo
+          ? `<div class="byline">
+              <span class="photo avatar" data-slot="portrait" data-alt="A portrait of ${esc(p.name)}">${imgTag(page.avatar || page.photo, `Portrait of ${p.name}`, 'fetchpriority="high"')}</span>
+              <p><strong>${esc(p.name)}</strong><span>SUTD Robotics, class of 2027</span></p>
+            </div>`
+          : ""
+      }
       <p class="lead">${esc(text("heroSentence"))}</p>
       <div class="actions">
         ${email ? `<a class="btn" href="mailto:${esc(email)}">Email me</a>` : ""}
