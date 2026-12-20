@@ -103,7 +103,16 @@ const lite3 = projectById("lite3");
 document.getElementById("top").innerHTML = `
   <div class="container hero-inner">
     <h1>${headline}</h1>
-    <span class="photo hero-visual" data-slot="hero-machine" data-alt="A CAD render of DalLegs">${imgTag("assets/hero-dallegs.png", "CAD render of DalLegs, the legged cleaning robot: gripper legs, linear arm and roller brush", 'fetchpriority="high"')}</span>
+    ${
+      page.heroVideo
+        ? `<figure class="hero-visual">
+            <div class="hero-video-frame">
+              <video class="hero-video" src="${esc(page.heroVideo.src)}" poster="${esc(page.heroVideo.poster)}" muted loop playsinline preload="metadata" controls aria-label="${esc(page.heroVideo.label)}"></video>
+            </div>
+            <figcaption><span>${esc(page.heroVideo.caption)}</span><button type="button" class="video-toggle" hidden>Pause</button></figcaption>
+          </figure>`
+        : ""
+    }
     <div class="hero-side">
       ${
         page.photo
@@ -136,7 +145,7 @@ function captionFor(path) {
   return "";
 }
 
-const TILE_IMAGE = { dallegs: "assets/DalLegsBody.png" }; // renders on black sit on the page's own ground
+const TILE_IMAGE = { dallegs: "assets/DalLegsModel.png" }; // renders on black sit on the page's own ground
 const LEAD_TILES = ["lite3", "dallegs"];
 
 function tile(pr) {
@@ -279,8 +288,8 @@ function bomRow(cat) {
       <details>
         <summary>
           <span class="bom-cat">${esc(cat)}</span>
-          <span class="bom-parts">${parts.map((s) => esc(s.name) + (s.learning ? " (learning)" : "")).join(", ")}</span>
-          <span class="bom-qty num">${parts.length}</span>
+          <span class="bom-parts">${parts.map((s) => `<span class="bom-part" data-projects="${esc(s.projects.join("|"))}">${esc(s.name)}${s.learning ? " (learning)" : ""}</span>`).join(", ")}</span>
+          <span class="bom-qty num" data-total="${parts.length}">${parts.length}</span>
         </summary>
         <div class="bom-detail">
           ${categoryNotes[cat] ? `<p class="bom-note">${esc(categoryNotes[cat])}</p>` : ""}
@@ -289,7 +298,7 @@ function bomRow(cat) {
             <tbody>${parts
               .map(
                 (s) =>
-                  `<tr><th scope="row" class="part">${esc(s.name)}${s.learning ? ' <span class="tag">learning</span>' : ""}</th><td>${s.projects
+                  `<tr class="bom-part" data-projects="${esc(s.projects.join("|"))}"><th scope="row" class="part">${esc(s.name)}${s.learning ? ' <span class="tag">learning</span>' : ""}</th><td>${s.projects
                     .map((name) => {
                       const pr = projectByName(name);
                       return pr && pr.caseStudy ? caseButton(pr, name, "link-btn") : esc(name);
@@ -310,6 +319,18 @@ document.getElementById("skills").innerHTML = `
       <h2 id="skills-title">${esc(text("skillsTitle"))}</h2>
       <p class="lead">${esc(text("skillsLead"))}</p>
     </div>
+    <fieldset class="bom-filter">
+      <legend>${esc(page.bomFilterLegend || "Show the parts used in")}</legend>
+      <div class="bom-filter-options">
+        <label><input type="radio" name="bom-project" value="" checked><span>All projects</span></label>
+        ${p.projects
+          .filter((pr) => p.skills.some((s) => s.projects.includes(pr.name)))
+          .sort((a, b) => !!b.featured - !!a.featured)
+          .map((pr) => `<label><input type="radio" name="bom-project" value="${esc(pr.name)}"><span>${esc(pr.shortName || pr.name)}</span></label>`)
+          .join("")}
+      </div>
+      <p class="bom-filter-status" aria-live="polite"></p>
+    </fieldset>
     <div class="bom-head" aria-hidden="true"><span>Area</span><span>Parts</span><span>Qty</span></div>
     <ul class="bom">${categories.map(bomRow).join("")}</ul>
   </div>`;
@@ -548,3 +569,46 @@ document.querySelectorAll("[data-slot] img").forEach((i) => {
     i.addEventListener("error", () => i.remove(), { once: true });
   }
 });
+
+/* Hero video: plays muted on a loop unless the visitor asked for reduced motion;
+   one button pauses or plays it (native controls stay when scripting is off). */
+(function heroVideo() {
+  const v = document.querySelector(".hero-video");
+  const btn = document.querySelector(".video-toggle");
+  if (!v || !btn) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  v.removeAttribute("controls");
+  btn.hidden = false;
+  const sync = () => { btn.textContent = v.paused ? "Play video" : "Pause video"; };
+  v.addEventListener("play", sync);
+  v.addEventListener("pause", sync);
+  btn.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
+  if (!still) v.play().catch(sync);
+  sync();
+})();
+
+/* Bill of materials filter: pick a project and the parts that went into it stay lit,
+   the rest dim, and each row's quantity counts only that project's parts. */
+(function bomFilter() {
+  const form = document.querySelector(".bom-filter");
+  if (!form) return;
+  const status = form.querySelector(".bom-filter-status");
+  form.addEventListener("change", (e) => {
+    const name = e.target.value;
+    const short = e.target.nextElementSibling.textContent;
+    let lit = 0;
+    document.querySelectorAll(".bom-part").forEach((el) => {
+      const used = !name || el.dataset.projects.split("|").includes(name);
+      el.classList.toggle("is-dim", !used);
+      if (used && el.tagName === "SPAN") lit++;
+    });
+    document.querySelectorAll(".bom-row").forEach((row) => {
+      const parts = row.querySelectorAll("summary .bom-part");
+      const n = [...parts].filter((el) => !el.classList.contains("is-dim")).length;
+      const qty = row.querySelector(".bom-qty");
+      qty.textContent = name ? `${n} of ${qty.dataset.total}` : qty.dataset.total;
+      row.classList.toggle("is-dim", n === 0);
+    });
+    status.textContent = name ? `${lit} parts went into ${short}` : "";
+  });
+})();

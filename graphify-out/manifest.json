@@ -1,8 +1,8 @@
 {
   "app.js": {
-    "mtime": 1797502935.1644185,
-    "seen": 1797502974.0821767,
-    "ast_hash": "d0452286dd472e71c51e19661463fe73",
+    "mtime": 1797768304.9232545,
+    "seen": 1797768322.9740093,
+    "ast_hash": "22d72900201b2a61d6782d0b8d4c482b",
     "semantic_hash": ""
   },
   "assets/resized/manifest.js": {
@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "content.js": {
-    "mtime": 1797491262.9432623,
-    "seen": 1797491302.955954,
-    "ast_hash": "ef1be1f8c7e0947df1921fbf62ec8802",
+    "mtime": 1797768245.6746893,
+    "seen": 1797768322.9740245,
+    "ast_hash": "71e87531eed5a224cdf24f66c3818c8c",
     "semantic_hash": ""
   },
   "design.js": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "styles.css": {
-    "mtime": 1797503729.1787002,
-    "seen": 1797503745.4150276,
-    "ast_hash": "d244e51d86d88ac3acc3800519ebba42",
+    "mtime": 1797768245.675635,
+    "seen": 1797768322.974028,
+    "ast_hash": "1e8865d1e6b1ffd1b0b5cd70633954c6",
     "semantic_hash": ""
   },
   "tokens.css": {
@@ -60,9 +60,9 @@
     "semantic_hash": "c4fe59521261f466e09199fc7c51b2c7"
   },
   "index.html": {
-    "mtime": 1797503744.7488215,
-    "seen": 1797503745.415036,
-    "ast_hash": "8e33439cc66fc2a060c2c70fedabc0aa",
+    "mtime": 1797768305.470999,
+    "seen": 1797768322.9740367,
+    "ast_hash": "8418f036156eaac38e7d692f7fc9901f",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -773,10 +773,16 @@
     "ast_hash": "8a93093aac0f4109fcbd69472bac0d48",
     "semantic_hash": ""
   },
-  "assets/hero-dallegs.png": {
-    "mtime": 1797502923.4148667,
-    "seen": 1797502974.0822382,
-    "ast_hash": "43cf3bf922d77c580643a22eecbcf3ca",
+  "assets/lite3/video/lite3-stairs-poster.jpg": {
+    "mtime": 1797768191.665094,
+    "seen": 1797768322.974088,
+    "ast_hash": "4d0655c9a15a08366ebc228e33f29820",
+    "semantic_hash": ""
+  },
+  "assets/lite3/video/lite3-stairs.mp4": {
+    "mtime": 1797768191.3142154,
+    "seen": 1797768322.974214,
+    "ast_hash": "3cae62f7a0582e7b506f88b4e3b92e1e",
     "semantic_hash": ""
   }
 }

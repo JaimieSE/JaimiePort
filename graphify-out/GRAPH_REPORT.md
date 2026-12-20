@@ -1,7 +1,7 @@
-# Graph Report - JaimiePort  (2026-12-17)
+# Graph Report - JaimiePort  (2026-12-20)
 
 ## Corpus Check
-- 11 files · ~18,825 words
+- 11 files · ~19,782 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 99,528 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b26d277e`
+- Built from commit: `53f98f80`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

@@ -398,6 +398,7 @@ const portfolio = {
     {
       id: "colonoscopy-antenna",
       name: "Colonoscopy Antenna Design",
+      shortName: "Antenna",
       meta: "Electromagnetism & Applications",
       description:
         "A miniaturised double helical antenna designed to fit within a swallowable pill for colonoscopy applications.",
@@ -491,6 +492,7 @@ const portfolio = {
       featured: true,
       group: "Featured: ROS 2 legged robotics",
       name: "Lite3 Autonomous Rescue Robot",
+      shortName: "Lite3",
       meta: "SUTD Legged Robot Challenge 2026 · Intelligent Robotics, Group 8",
       description:
         "A DEEP Robotics Lite3 quadruped that explores an unknown, earthquake-damaged arena on its own: mapping it, crossing rubble, climbing stairs, finding survivors and hazards, and reporting each finding with its location to a scoring server.",
@@ -593,6 +595,7 @@ const portfolio = {
     {
       id: "motor-drive",
       name: "Induction Motor Speed Control",
+      shortName: "Motor drive",
       meta: "Advanced Power Systems and Experiments · Chang Gung University, Taiwan · 2026",
       description:
         "A hand-built inverter board that lets a Raspberry Pi control the speed of a single-phase induction motor, by varying the supply frequency and voltage together (V/f control).",
@@ -686,6 +689,13 @@ portfolio.page = {
   roles: ["Automation Engineer", "Robotics Engineer", "FDM Enthusiast"],
   photo: "assets/Self Picture.jpg",
   avatar: "assets/avatar.jpg",
+  heroVideo: {
+    src: "assets/lite3/video/lite3-stairs.mp4",
+    poster: "assets/lite3/video/lite3-stairs-poster.jpg",
+    label: "Video: the Lite3 quadruped walks up to a set of metal stairs, climbs them and walks down the other side, with no one controlling it",
+    caption: "Lite3 climbing the competition stairs on its own, SUTD Legged Robot Challenge 2026"
+  },
+  bomFilterLegend: "Show the parts used in",
   badge: "Engineering, robotics and embedded systems",
   skillCategoryNotes: {
     "Web & Data": "I build these with help from AI coding tools, which I also use to learn what I don't know yet.",
