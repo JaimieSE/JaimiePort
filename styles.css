@@ -1,5 +1,5 @@
 /* Hallmark · shape: Work Grid (the projects as tiles, two flagships large) · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "a hard-tech product catalogue for one engineer: each machine shown big on black, its spec sheet beneath, the record on steel-grey sheets" · vibe: "black, steel, machined, quiet, exact, product-led"
- * paper: oklch(14.5% 0.004 265) · accent: oklch(69% 0.19 40), international orange, on buttons, the record's top rules and the readout · display: Archivo 600 · body: Archivo · figures: Archivo expanded (115%), tabular · hero: the headline flush left on columns 1 to 7, the DalLegs CAD render unboxed on the black at columns 8 to 12, a name byline with a face-cropped portrait, one sentence, a four-cell spec row; the work grid starts at the fold · nav: edge-aligned, expanded wordmark · footer: statement on black · imagery: the owner's CAD renders and photographs in true colour (the products carry the only colour), dashboard captures (data-kind product) · signature: the work grid, Lite3 and DalLegs large, the DalLegs render floating on the page's own black
+ * paper: oklch(14.5% 0.004 265) · accent: oklch(69% 0.19 40), international orange, on buttons, the record's top rules and the readout · display: Archivo 600 · body: Archivo · figures: Archivo expanded (115%), tabular · hero: the headline flush left on columns 1 to 7, a looping clip of Lite3 climbing the competition stairs on its own at columns 8 to 12 (muted, still under reduced motion, a pause button in its caption), a name byline with a face-cropped portrait, one sentence, a four-cell spec row; the work grid starts at the fold · nav: edge-aligned, expanded wordmark · footer: statement on black · imagery: the owner's CAD renders and photographs in true colour (the products carry the only colour), dashboard captures (data-kind product) · signature: Lite3 climbing the stairs on its own, the first thing on the page
  * axes: dark/grotesk-sans/chromatic-orange · posture: monochrome with one signal, the products carry the rest of the colour · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: P, a student portfolio argues little; the page argues one person builds the whole machine, shown as a product line with real figures */
 /* Hallmark · dropped the Blueprint system (Chakra Petch, Prussian blue, cyanotype duotone, dimension ticks, drafting grid) · the owner read it as AI-made and asked for hard-tech graphic design */
@@ -7,7 +7,7 @@
 /* Hallmark · dismissed F15 · the gaps are the hero grid, the work grid and the experience log, each a different object; every section below the hero shares --gap-columns */
 /* Hallmark · dropped the summary paragraph and the contact note from the close · the owner found the close too wordy; the summary's facts stay in the hero, the stages and the case studies */
 /* Hallmark · reworded "1.0 Wire it together" to "3.0 Wire it together" and "3.0 Make it think" to "1.0 Make it think" · the owner asked for Lite3 and DalLegs first and the circuit lower */
-/* Hallmark · dropped the three stage sections and the project index table; DalLegsModel.png is now served trimmed as hero-dallegs.png (the hero render came back after the hero review: the first screen showed no machine) · the owner said the page read like a blog post and chose a project grid; every project, figure and link is on a tile or in its case study */
+/* Hallmark · dropped the three stage sections and the project index table (the hero render came back after the hero review: the first screen showed no machine) · the owner said the page read like a blog post and chose a project grid; every project, figure and link is on a tile or in its case study */
 /* Hallmark · waive 81 · g0-0 to g2-x thumbs sit in closed <details> with loading=lazy, so a render sometimes measures them before they load (2 of 3 runs clean) · the pictures are real photos the owner supplied, shown once a visitor opens Details */
 /* Hallmark · waive 79 · the space under the hero is the spec row and the one section step before the Selected work heading, which lands on the first screen at 1440 · the owner asked for a portfolio, so the work grid starts at the fold instead of the hero filling it */
 /* Hallmark · waive 39b · the project titles on the tiles are buttons set as headings, 30 to 38px tall · each tile's picture above is the same control at full tile width, so the hit target is the whole picture */
@@ -79,8 +79,14 @@ a:active { color: var(--color-ink-2); }
 .hero { padding-block: var(--space-2xl) 0; }
 .hero-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
 .hero h1 { grid-column: 1 / 8; max-width: none; font-size: var(--text-display); }
-.photo.hero-visual { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: center; aspect-ratio: 954 / 733; background: none; }
-.hero-visual > img { object-fit: contain; }
+.hero-visual { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: center; margin: 0; display: grid; gap: var(--space-xs); min-width: 0; }
+.hero-video-frame { aspect-ratio: 4 / 3; background: var(--color-paper-2); overflow: clip; }
+.hero-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-visual figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.video-toggle { flex: none; padding: var(--space-2xs) 0; border: 0; background: none; color: var(--color-ink-2); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.video-toggle:hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.video-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.video-toggle:active { color: var(--color-accent); }
 .hero-side { grid-column: 1 / 7; grid-row: 2; display: grid; gap: var(--space-lg); align-self: start; }
 .byline { display: flex; align-items: center; gap: var(--space-md); }
 .photo.avatar { width: 72px; height: 72px; flex: none; overflow: clip; }
@@ -183,6 +189,23 @@ a:active { color: var(--color-ink-2); }
 .bom-head, .bom summary { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 64px; gap: var(--gap-columns); align-items: baseline; }
 .bom-head { padding-bottom: var(--space-sm); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); border-bottom: var(--rule-heavy) solid var(--color-accent); }
 .bom-head span:last-child, .bom-qty { text-align: right; }
+.bom-filter { margin: 0 0 var(--space-xl); padding: 0; border: 0; min-width: 0; }
+.bom-filter legend { padding: 0; margin-bottom: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.bom-filter-options { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.bom-filter label { position: relative; cursor: pointer; }
+.bom-filter input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bom-filter label span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.bom-filter label:hover span { border-color: var(--color-ink); color: var(--color-ink); }
+.bom-filter input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.bom-filter input:active + span { background: var(--color-paper-3); }
+.bom-filter input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.bom-filter-status { min-height: 1.5em; margin: var(--space-sm) 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
+html:not(.js) .bom-filter { display: none; }
+.bom-part { transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+span.bom-part:not(.is-dim) { color: var(--color-ink); }
+html:not(:has(.bom-part.is-dim)) span.bom-part { color: inherit; }
+.bom-part.is-dim { opacity: 0.32; }
+.bom-row.is-dim .bom-cat { opacity: 0.32; }
 .bom { margin: 0; padding: 0; list-style: none; }
 .bom-row { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
 .bom summary { list-style: none; cursor: pointer; padding-block: var(--space-lg); transition: background-color var(--dur-short) var(--ease-out); }
@@ -260,8 +283,7 @@ body.has-modal { overflow: clip; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
-  .hero h1, .hero-side, .photo.hero-visual { grid-column: 1 / -1; grid-row: auto; }
-  .photo.hero-visual { max-width: 36rem; }
+  .hero h1, .hero-side, .hero-visual { grid-column: 1 / -1; grid-row: auto; }
       .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
   .tile--lead { grid-column: span 12; }
   .tile { grid-column: span 6; }

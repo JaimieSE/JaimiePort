@@ -29,7 +29,12 @@
   <main id="main" tabindex="-1">
     <section id="top" class="hero" aria-label="Introduction"><!--prerender:top--><div class="container hero-inner">
     <h1>I wire robots together, then make them think.</h1>
-    <span class="photo hero-visual is-loaded" data-slot="hero-machine" data-alt="A CAD render of DalLegs"><img src="assets/hero-dallegs.png" alt="CAD render of DalLegs, the legged cleaning robot: gripper legs, linear arm and roller brush" fetchpriority="high"></span>
+    <figure class="hero-visual">
+            <div class="hero-video-frame">
+              <video class="hero-video" src="assets/lite3/video/lite3-stairs.mp4" poster="assets/lite3/video/lite3-stairs-poster.jpg" muted="" loop="" playsinline="" preload="metadata" aria-label="Video: the Lite3 quadruped walks up to a set of metal stairs, climbs them and walks down the other side, with no one controlling it"></video>
+            </div>
+            <figcaption><span>Lite3 climbing the competition stairs on its own, SUTD Legged Robot Challenge 2026</span><button type="button" class="video-toggle">Pause video</button></figcaption>
+          </figure>
     <div class="hero-side">
       <div class="byline">
               <span class="photo avatar is-loaded" data-slot="portrait" data-alt="A portrait of Jaimie Ngu"><img src="assets/avatar.jpg" alt="Portrait of Jaimie Ngu" fetchpriority="high"></span>
@@ -66,7 +71,7 @@
     </li>
     <li class="tile tile--lead">
       <button type="button" class="tile-media tile-media--render" data-open-case="dallegs" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
-        <span class="photo is-loaded" data-slot="tile-dallegs" data-alt="Robot Body"><img src="assets/resized/DalLegsBody.png" alt="Robot Body" width="1200" height="675" loading="lazy" decoding="async"></span>
+        <span class="photo is-loaded" data-slot="tile-dallegs" data-alt="Main DalLegs Robot Model"><img src="assets/resized/DalLegsModel.png" alt="Main DalLegs Robot Model" width="1200" height="675" loading="lazy" decoding="async"></span>
       </button>
       <div class="tile-body">
         <h3><button type="button" class="row-link" data-open-case="dallegs" aria-haspopup="dialog">DalLegs<span class="visually-hidden">: open the case study</span></button></h3>
@@ -209,20 +214,28 @@
       <h2 id="skills-title">Bill of materials</h2>
       <p class="lead">The tools I build with, by area. Open a row to see where each one was used.</p>
     </div>
+    <fieldset class="bom-filter">
+      <legend>Show the parts used in</legend>
+      <div class="bom-filter-options">
+        <label><input type="radio" name="bom-project" value="" checked=""><span>All projects</span></label>
+        <label><input type="radio" name="bom-project" value="Lite3 Autonomous Rescue Robot"><span>Lite3</span></label><label><input type="radio" name="bom-project" value="DalLegs"><span>DalLegs</span></label><label><input type="radio" name="bom-project" value="The Hive"><span>The Hive</span></label><label><input type="radio" name="bom-project" value="Colonoscopy Antenna Design"><span>Antenna</span></label><label><input type="radio" name="bom-project" value="Induction Motor Speed Control"><span>Motor drive</span></label><label><input type="radio" name="bom-project" value="PDFbot"><span>PDFbot</span></label>
+      </div>
+      <p class="bom-filter-status" aria-live="polite"></p>
+    </fieldset>
     <div class="bom-head" aria-hidden="true"><span>Area</span><span>Parts</span><span>Qty</span></div>
     <ul class="bom">
     <li class="bom-row">
       <details>
         <summary>
           <span class="bom-cat">Robotics &amp; ROS</span>
-          <span class="bom-parts">ROS 2 (Humble), Nav2, LiDAR SLAM (FAST-LIO), RViz2, Sensor diagnostics</span>
-          <span class="bom-qty num">5</span>
+          <span class="bom-parts"><span class="bom-part" data-projects="Lite3 Autonomous Rescue Robot">ROS 2 (Humble)</span>, <span class="bom-part" data-projects="Lite3 Autonomous Rescue Robot">Nav2</span>, <span class="bom-part" data-projects="Lite3 Autonomous Rescue Robot">LiDAR SLAM (FAST-LIO)</span>, <span class="bom-part" data-projects="Lite3 Autonomous Rescue Robot">RViz2</span>, <span class="bom-part" data-projects="Lite3 Autonomous Rescue Robot">Sensor diagnostics</span></span>
+          <span class="bom-qty num" data-total="5">5</span>
         </summary>
         <div class="bom-detail">
           
           <table class="register register--parts">
             <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
-            <tbody><tr><th scope="row" class="part">ROS 2 (Humble)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>System integration, Multi-computer bridging</td></tr><tr><th scope="row" class="part">Nav2</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Autonomous navigation, Exploration</td></tr><tr><th scope="row" class="part">LiDAR SLAM (FAST-LIO)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Mapping, Localisation</td></tr><tr><th scope="row" class="part">RViz2</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Custom indicators of the robot’s reasoning</td></tr><tr><th scope="row" class="part">Sensor diagnostics</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Odometry filtering, Temperature and sensor-rate monitoring</td></tr></tbody>
+            <tbody><tr class="bom-part" data-projects="Lite3 Autonomous Rescue Robot"><th scope="row" class="part">ROS 2 (Humble)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>System integration, Multi-computer bridging</td></tr><tr class="bom-part" data-projects="Lite3 Autonomous Rescue Robot"><th scope="row" class="part">Nav2</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Autonomous navigation, Exploration</td></tr><tr class="bom-part" data-projects="Lite3 Autonomous Rescue Robot"><th scope="row" class="part">LiDAR SLAM (FAST-LIO)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Mapping, Localisation</td></tr><tr class="bom-part" data-projects="Lite3 Autonomous Rescue Robot"><th scope="row" class="part">RViz2</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Custom indicators of the robot’s reasoning</td></tr><tr class="bom-part" data-projects="Lite3 Autonomous Rescue Robot"><th scope="row" class="part">Sensor diagnostics</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Odometry filtering, Temperature and sensor-rate monitoring</td></tr></tbody>
           </table>
           <p class="bom-used">Used across Lite3 Autonomous Rescue Robot.</p>
         </div>
@@ -232,14 +245,14 @@
       <details>
         <summary>
           <span class="bom-cat">Embedded &amp; Firmware</span>
-          <span class="bom-parts">ESP32, Raspberry Pi 5, FluidNC, MQTT, G-code, Arduino, C++, Marlin</span>
-          <span class="bom-qty num">8</span>
+          <span class="bom-parts"><span class="bom-part" data-projects="DalLegs">ESP32</span>, <span class="bom-part" data-projects="DalLegs|Lite3 Autonomous Rescue Robot|Induction Motor Speed Control">Raspberry Pi 5</span>, <span class="bom-part" data-projects="DalLegs">FluidNC</span>, <span class="bom-part" data-projects="DalLegs">MQTT</span>, <span class="bom-part" data-projects="DalLegs">G-code</span>, <span class="bom-part" data-projects="DalLegs|The Hive">Arduino</span>, <span class="bom-part" data-projects="DalLegs|The Hive">C++</span>, <span class="bom-part" data-projects="DalLegs">Marlin</span></span>
+          <span class="bom-qty num" data-total="8">8</span>
         </summary>
         <div class="bom-detail">
           
           <table class="register register--parts">
             <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
-            <tbody><tr><th scope="row" class="part">ESP32</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Motor coordination, MQTT communication, Distributed control</td></tr><tr><th scope="row" class="part">Raspberry Pi 5</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control</button></td><td>Central control, Computer vision, ESP32 coordination, Camera offload, ROS 2 bridging</td></tr><tr><th scope="row" class="part">FluidNC</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>YAML configuration, Two-rope navigation, Web control</td></tr><tr><th scope="row" class="part">MQTT</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Raspberry Pi to ESP32 messaging, Control-system testing</td></tr><tr><th scope="row" class="part">G-code</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Vertical-plane motion, Navigation commands</td></tr><tr><th scope="row" class="part">Arduino</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Sensor integration, Prototype control, Ultrasonic navigation</td></tr><tr><th scope="row" class="part">C++</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Embedded control logic, Hardware integration</td></tr><tr><th scope="row" class="part">Marlin</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Motion-control firmware, Stepper coordination</td></tr></tbody>
+            <tbody><tr class="bom-part" data-projects="DalLegs"><th scope="row" class="part">ESP32</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Motor coordination, MQTT communication, Distributed control</td></tr><tr class="bom-part" data-projects="DalLegs|Lite3 Autonomous Rescue Robot|Induction Motor Speed Control"><th scope="row" class="part">Raspberry Pi 5</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control</button></td><td>Central control, Computer vision, ESP32 coordination, Camera offload, ROS 2 bridging</td></tr><tr class="bom-part" data-projects="DalLegs"><th scope="row" class="part">FluidNC</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>YAML configuration, Two-rope navigation, Web control</td></tr><tr class="bom-part" data-projects="DalLegs"><th scope="row" class="part">MQTT</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Raspberry Pi to ESP32 messaging, Control-system testing</td></tr><tr class="bom-part" data-projects="DalLegs"><th scope="row" class="part">G-code</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Vertical-plane motion, Navigation commands</td></tr><tr class="bom-part" data-projects="DalLegs|The Hive"><th scope="row" class="part">Arduino</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Sensor integration, Prototype control, Ultrasonic navigation</td></tr><tr class="bom-part" data-projects="DalLegs|The Hive"><th scope="row" class="part">C++</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Embedded control logic, Hardware integration</td></tr><tr class="bom-part" data-projects="DalLegs"><th scope="row" class="part">Marlin</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Motion-control firmware, Stepper coordination</td></tr></tbody>
           </table>
           <p class="bom-used">Used across DalLegs, Lite3 Autonomous Rescue Robot, Induction Motor Speed Control, The Hive.</p>
         </div>
@@ -249,14 +262,14 @@
       <details>
         <summary>
           <span class="bom-cat">Electrical &amp; Simulation</span>
-          <span class="bom-parts">CST Studio, Power Budgeting, Circuit Wiring, MATLAB, Power electronics</span>
-          <span class="bom-qty num">5</span>
+          <span class="bom-parts"><span class="bom-part" data-projects="Colonoscopy Antenna Design">CST Studio</span>, <span class="bom-part" data-projects="DalLegs|The Hive">Power Budgeting</span>, <span class="bom-part" data-projects="DalLegs|The Hive">Circuit Wiring</span>, <span class="bom-part" data-projects="The Hive">MATLAB</span>, <span class="bom-part" data-projects="Induction Motor Speed Control">Power electronics</span></span>
+          <span class="bom-qty num" data-total="5">5</span>
         </summary>
         <div class="bom-detail">
           
           <table class="register register--parts">
             <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
-            <tbody><tr><th scope="row" class="part">CST Studio</th><td><button type="button" class="link-btn" data-open-case="colonoscopy-antenna" aria-haspopup="dialog">Colonoscopy Antenna Design</button></td><td>Antenna simulation, S11 analysis, Radiation patterns</td></tr><tr><th scope="row" class="part">Power Budgeting</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Supply sizing, Motor power planning, Solar-PV integration</td></tr><tr><th scope="row" class="part">Circuit Wiring</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>System wiring, Controller integration, Hardware troubleshooting</td></tr><tr><th scope="row" class="part">MATLAB</th><td><button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Engineering calculations, System analysis</td></tr><tr><th scope="row" class="part">Power electronics</th><td><button type="button" class="link-btn" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control</button></td><td>Rectifier and inverter stages, Gate drivers, Dead-time protection</td></tr></tbody>
+            <tbody><tr class="bom-part" data-projects="Colonoscopy Antenna Design"><th scope="row" class="part">CST Studio</th><td><button type="button" class="link-btn" data-open-case="colonoscopy-antenna" aria-haspopup="dialog">Colonoscopy Antenna Design</button></td><td>Antenna simulation, S11 analysis, Radiation patterns</td></tr><tr class="bom-part" data-projects="DalLegs|The Hive"><th scope="row" class="part">Power Budgeting</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Supply sizing, Motor power planning, Solar-PV integration</td></tr><tr class="bom-part" data-projects="DalLegs|The Hive"><th scope="row" class="part">Circuit Wiring</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>System wiring, Controller integration, Hardware troubleshooting</td></tr><tr class="bom-part" data-projects="The Hive"><th scope="row" class="part">MATLAB</th><td><button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Engineering calculations, System analysis</td></tr><tr class="bom-part" data-projects="Induction Motor Speed Control"><th scope="row" class="part">Power electronics</th><td><button type="button" class="link-btn" data-open-case="motor-drive" aria-haspopup="dialog">Induction Motor Speed Control</button></td><td>Rectifier and inverter stages, Gate drivers, Dead-time protection</td></tr></tbody>
           </table>
           <p class="bom-used">Used across Colonoscopy Antenna Design, DalLegs, The Hive, Induction Motor Speed Control.</p>
         </div>
@@ -266,14 +279,14 @@
       <details>
         <summary>
           <span class="bom-cat">Mechanical &amp; CAD</span>
-          <span class="bom-parts">Fusion 360, 3D Printing</span>
-          <span class="bom-qty num">2</span>
+          <span class="bom-parts"><span class="bom-part" data-projects="DalLegs|The Hive">Fusion 360</span>, <span class="bom-part" data-projects="DalLegs|The Hive">3D Printing</span></span>
+          <span class="bom-qty num" data-total="2">2</span>
         </summary>
         <div class="bom-detail">
           
           <table class="register register--parts">
             <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
-            <tbody><tr><th scope="row" class="part">Fusion 360</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Mechanical CAD, Engineering drawings, Prototype assemblies</td></tr><tr><th scope="row" class="part">3D Printing</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Rapid prototyping, Replacement parts, Material testing</td></tr></tbody>
+            <tbody><tr class="bom-part" data-projects="DalLegs|The Hive"><th scope="row" class="part">Fusion 360</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Mechanical CAD, Engineering drawings, Prototype assemblies</td></tr><tr class="bom-part" data-projects="DalLegs|The Hive"><th scope="row" class="part">3D Printing</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button></td><td>Rapid prototyping, Replacement parts, Material testing</td></tr></tbody>
           </table>
           <p class="bom-used">Used across DalLegs, The Hive.</p>
         </div>
@@ -283,14 +296,14 @@
       <details>
         <summary>
           <span class="bom-cat">AI &amp; Computer Vision</span>
-          <span class="bom-parts">Python, PyTorch, YOLO / OpenCV</span>
-          <span class="bom-qty num">3</span>
+          <span class="bom-parts"><span class="bom-part" data-projects="DalLegs|The Hive|Lite3 Autonomous Rescue Robot|PDFbot">Python</span>, <span class="bom-part" data-projects="DalLegs">PyTorch</span>, <span class="bom-part" data-projects="DalLegs|Lite3 Autonomous Rescue Robot">YOLO / OpenCV</span></span>
+          <span class="bom-qty num" data-total="3">3</span>
         </summary>
         <div class="bom-detail">
           
           <table class="register register--parts">
             <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
-            <tbody><tr><th scope="row" class="part">Python</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Vision pipeline, Data processing, Prototype tooling, ROS 2 nodes</td></tr><tr><th scope="row" class="part">PyTorch</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Model training, Inference evaluation</td></tr><tr><th scope="row" class="part">YOLO / OpenCV</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Dirt classification, Camera inference, Model validation, Scene understanding</td></tr></tbody>
+            <tbody><tr class="bom-part" data-projects="DalLegs|The Hive|Lite3 Autonomous Rescue Robot|PDFbot"><th scope="row" class="part">Python</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="thehive" aria-haspopup="dialog">The Hive</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Vision pipeline, Data processing, Prototype tooling, ROS 2 nodes</td></tr><tr class="bom-part" data-projects="DalLegs"><th scope="row" class="part">PyTorch</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Model training, Inference evaluation</td></tr><tr class="bom-part" data-projects="DalLegs|Lite3 Autonomous Rescue Robot"><th scope="row" class="part">YOLO / OpenCV</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button>, <button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Dirt classification, Camera inference, Model validation, Scene understanding</td></tr></tbody>
           </table>
           <p class="bom-used">Used across DalLegs, The Hive, Lite3 Autonomous Rescue Robot, PDFbot.</p>
         </div>
@@ -300,14 +313,14 @@
       <details>
         <summary>
           <span class="bom-cat">AI &amp; LLMs</span>
-          <span class="bom-parts">LLM APIs (Claude, Gemini), RAG pipelines (learning)</span>
-          <span class="bom-qty num">2</span>
+          <span class="bom-parts"><span class="bom-part" data-projects="Lite3 Autonomous Rescue Robot|PDFbot">LLM APIs (Claude, Gemini)</span>, <span class="bom-part" data-projects="PDFbot">RAG pipelines (learning)</span></span>
+          <span class="bom-qty num" data-total="2">2</span>
         </summary>
         <div class="bom-detail">
           <p class="bom-note">Newer ground for me: I’m learning by building.</p>
           <table class="register register--parts">
             <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
-            <tbody><tr><th scope="row" class="part">LLM APIs (Claude, Gemini)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Scene descriptions, Question answering</td></tr><tr><th scope="row" class="part">RAG pipelines <span class="tag">learning</span></th><td><button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Retrieving relevant passages before answering</td></tr></tbody>
+            <tbody><tr class="bom-part" data-projects="Lite3 Autonomous Rescue Robot|PDFbot"><th scope="row" class="part">LLM APIs (Claude, Gemini)</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button>, <button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Scene descriptions, Question answering</td></tr><tr class="bom-part" data-projects="PDFbot"><th scope="row" class="part">RAG pipelines <span class="tag">learning</span></th><td><button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Retrieving relevant passages before answering</td></tr></tbody>
           </table>
           <p class="bom-used">Used across Lite3 Autonomous Rescue Robot, PDFbot.</p>
         </div>
@@ -317,14 +330,14 @@
       <details>
         <summary>
           <span class="bom-cat">Web &amp; Data</span>
-          <span class="bom-parts">HTML / CSS / JS, TypeScript / Next.js, Flask, SQLite</span>
-          <span class="bom-qty num">4</span>
+          <span class="bom-parts"><span class="bom-part" data-projects="DalLegs">HTML / CSS / JS</span>, <span class="bom-part" data-projects="Lite3 Autonomous Rescue Robot">TypeScript / Next.js</span>, <span class="bom-part" data-projects="PDFbot">Flask</span>, <span class="bom-part" data-projects="Lite3 Autonomous Rescue Robot">SQLite</span></span>
+          <span class="bom-qty num" data-total="4">4</span>
         </summary>
         <div class="bom-detail">
           <p class="bom-note">I build these with help from AI coding tools, which I also use to learn what I don’t know yet.</p>
           <table class="register register--parts">
             <thead><tr><th scope="col">Part</th><th scope="col">Used in</th><th scope="col">Applied to</th></tr></thead>
-            <tbody><tr><th scope="row" class="part">HTML / CSS / JS</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Robot control interface, Live system feedback</td></tr><tr><th scope="row" class="part">TypeScript / Next.js</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Real-time monitoring dashboard, Run recording and comparison</td></tr><tr><th scope="row" class="part">Flask</th><td><button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Web app backend, File uploads</td></tr><tr><th scope="row" class="part">SQLite</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Mission logs, Observation records</td></tr></tbody>
+            <tbody><tr class="bom-part" data-projects="DalLegs"><th scope="row" class="part">HTML / CSS / JS</th><td><button type="button" class="link-btn" data-open-case="dallegs" aria-haspopup="dialog">DalLegs</button></td><td>Robot control interface, Live system feedback</td></tr><tr class="bom-part" data-projects="Lite3 Autonomous Rescue Robot"><th scope="row" class="part">TypeScript / Next.js</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Real-time monitoring dashboard, Run recording and comparison</td></tr><tr class="bom-part" data-projects="PDFbot"><th scope="row" class="part">Flask</th><td><button type="button" class="link-btn" data-open-case="pdfbot" aria-haspopup="dialog">PDFbot</button></td><td>Web app backend, File uploads</td></tr><tr class="bom-part" data-projects="Lite3 Autonomous Rescue Robot"><th scope="row" class="part">SQLite</th><td><button type="button" class="link-btn" data-open-case="lite3" aria-haspopup="dialog">Lite3 Autonomous Rescue Robot</button></td><td>Mission logs, Observation records</td></tr></tbody>
           </table>
           <p class="bom-used">Used across DalLegs, Lite3 Autonomous Rescue Robot, PDFbot.</p>
         </div>
